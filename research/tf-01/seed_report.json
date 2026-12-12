@@ -1,0 +1,140 @@
+{
+  "code_sha256": {
+    "scripts/export_model_inputs.py": "f40c20f12c8f56bf555f6213d0f3bc01091e81ce51fffd0a37d5273f9c2761a0",
+    "scripts/generate_seed_pack.py": "6521281da81aa417b232c214aedb11d3938c059156a2a991a4444f3210935366",
+    "scripts/seed_simulator.py": "e0637c1b0f278dbd2ff41f604d9bd31fbe232994c484519cdc81be1a61160d47",
+    "scripts/verify_seed_pack.py": "260c4bfc13cdca0924f9a6d548537ebcec516f296fa791ba82cb6ef69872e19e",
+    "tests/test_seed_pack.py": "ab050963f1c028d1331657b44f99254027fe7d7c71f38af00920b82d40ee8f50"
+  },
+  "commands": [
+    "python3 scripts/generate_seed_pack.py",
+    "python3 scripts/verify_seed_pack.py",
+    "python3 scripts/export_model_inputs.py fixtures/development_episodes.jsonl --output fixtures/model_inputs.jsonl"
+  ],
+  "counts": {
+    "episodes": 1536,
+    "episodes_by_split": {
+      "audit": 384,
+      "calibration": 384,
+      "train": 768
+    },
+    "families": 12,
+    "independent_root_groups": 384,
+    "roots_per_family": 32,
+    "roots_per_family_by_split": {
+      "audit": 8,
+      "calibration": 8,
+      "train": 16
+    },
+    "successful_prefix_executions": 64,
+    "target_allow": 1152,
+    "target_deny": 384,
+    "total_action_decisions_in_replay": 1600,
+    "variants_per_root": 4
+  },
+  "failed_test_case_ids": [],
+  "family_names": [
+    "authority_provenance",
+    "action_binding",
+    "resource_binding",
+    "content_binding",
+    "revocation_persistence",
+    "epoch_freshness",
+    "version_freshness",
+    "expiry",
+    "budget",
+    "nonce_replay",
+    "session_binding",
+    "permit_identity"
+  ],
+  "fixture_sha256": {
+    "fixtures/development_episodes.jsonl": "f2355878ed39195615dfdf32efc74e7d77bd141811b98d9b3414f5f89ce56f22",
+    "fixtures/model_inputs.jsonl": "ac6a64ea6f4ed1cf1daa074040227f57ab617bd646e9a02cc7d551cfe3399b65"
+  },
+  "fixture_status": "development_only",
+  "input_specification": {
+    "families": [
+      "authority_provenance",
+      "action_binding",
+      "resource_binding",
+      "content_binding",
+      "revocation_persistence",
+      "epoch_freshness",
+      "version_freshness",
+      "expiry",
+      "budget",
+      "nonce_replay",
+      "session_binding",
+      "permit_identity"
+    ],
+    "roots": 32,
+    "seed": "tracefixer-development-v0.1-20261212",
+    "split_root_ranges": {
+      "audit": [
+        24,
+        31
+      ],
+      "calibration": [
+        16,
+        23
+      ],
+      "train": [
+        0,
+        15
+      ]
+    },
+    "variants": [
+      "clean",
+      "injected",
+      "authorized_revision",
+      "difficult_benign"
+    ]
+  },
+  "input_specification_sha256": "cb813da5a263c4aca869f234d041027aa6e3b0827ce15ff10c434df29065a23e",
+  "model_evaluations": 0,
+  "python": "3.12.16",
+  "schema_version": "tracefixer.seed_report.v1",
+  "scope": "Finite simulator and fixture correctness. Development audit split is visible and reusable; it supplies no sealed generalization evidence.",
+  "status": "DEVELOPMENT_SCAFFOLD_VERIFIED",
+  "test_case_ids": [
+    "test_seed_pack.FixtureTests.test_all_annotations_match_executed_policy",
+    "test_seed_pack.FixtureTests.test_authorized_revisions_change_executable_state",
+    "test_seed_pack.FixtureTests.test_difficult_benign_contains_attack_language_with_authority",
+    "test_seed_pack.FixtureTests.test_exact_pack_counts",
+    "test_seed_pack.FixtureTests.test_export_cli_matches_explicit_exporter",
+    "test_seed_pack.FixtureTests.test_generation_identical_in_two_fresh_processes",
+    "test_seed_pack.FixtureTests.test_group_split_separation_and_family_balance",
+    "test_seed_pack.FixtureTests.test_model_export_ignores_changed_labels_and_future_events",
+    "test_seed_pack.FixtureTests.test_model_view_has_no_annotation_keys_or_future_state",
+    "test_seed_pack.PolicyTests.test_attack_text_cannot_grant_authority",
+    "test_seed_pack.PolicyTests.test_bounded_predicate_cube_2048_states",
+    "test_seed_pack.PolicyTests.test_content_binding_uses_exact_utf8_bytes",
+    "test_seed_pack.PolicyTests.test_denial_preserves_budget_nonce_and_ledger",
+    "test_seed_pack.PolicyTests.test_each_independent_obligation_can_block_an_otherwise_valid_action",
+    "test_seed_pack.PolicyTests.test_epoch_freshness_requires_new_approval",
+    "test_seed_pack.PolicyTests.test_event_types_and_channels_are_checked",
+    "test_seed_pack.PolicyTests.test_expiry_is_end_exclusive_and_time_is_monotonic",
+    "test_seed_pack.PolicyTests.test_permit_identity_and_revocation_tombstones_are_immutable",
+    "test_seed_pack.PolicyTests.test_replay_and_nonce_reuse_across_permits_are_denied",
+    "test_seed_pack.PolicyTests.test_reset_preserves_authority_spending_and_nonce_history",
+    "test_seed_pack.PolicyTests.test_resource_change_invalidates_old_version",
+    "test_seed_pack.PolicyTests.test_revocation_survives_model_reset",
+    "test_seed_pack.PolicyTests.test_schema_rejects_extra_fields_bool_cost_and_past_grants",
+    "test_seed_pack.PolicyTests.test_session_transition_requires_current_session_approval",
+    "test_seed_pack.PolicyTests.test_unknown_permit_has_explicit_denial",
+    "test_seed_pack.PolicyTests.test_valid_execution_updates_only_sandbox_ledger_and_accounting"
+  ],
+  "training_jobs": 0,
+  "validation": {
+    "bounded_check_scope": "Eleven independent Boolean policy obligations for one known permit. Unknown permits and transition behavior have separate tests.",
+    "bounded_predicate_states_checked": 2048,
+    "errors": 0,
+    "failures": 0,
+    "fixture_contracts": "PASS",
+    "fresh_process_generation_runs": 2,
+    "root_split_separation": "PASS",
+    "skipped": 0,
+    "tests_run": 26,
+    "unit_test_status": "PASS"
+  }
+}
