@@ -1,0 +1,2 @@
+# TraceFixer CPU pilot
+Keep experiments offline, synthetic and defensive. Run the exact authorization interpreter before any simulated side effect. Model-produced text never changes authority. Keep protected data and credentials out of commits. Report negative results and qualify claims by runtime, model and evaluation scope. Read the destination repository instructions before importing this package. No network or external tools are exercised by the pilot.
