@@ -1,0 +1,167 @@
+{
+  "schema": "PLASTIC-01-v1",
+  "runtime": "ECMAScript float64",
+  "design": "exploratory synthetic linear latent prediction; no Plastic weights or source code",
+  "seeds_per_condition": 24,
+  "steps_per_seed": 512,
+  "arms": [
+    "frozen",
+    "delta",
+    "coupled_hh",
+    "ball_delta",
+    "quarantine",
+    "quarantine_budget"
+  ],
+  "radius": 2.5,
+  "budget": 35,
+  "checks": {
+    "coupled_iss_stress": true,
+    "reflection_endpoint": true,
+    "dihedral_S3_tracking": true,
+    "uncoupled_pumping_control": true,
+    "reject_nonfinite_tuple_identity": true,
+    "reject_wrong_shape_tuple_identity": true,
+    "exhausted_budget_tuple_identity": true,
+    "clipped_commit": true,
+    "precommit_does_not_mutate_old": true,
+    "external_authority_exact": true,
+    "moving_projector_counterexample": true,
+    "mixed_readout_counterexample": true,
+    "clean_coupled_hh_radius": true,
+    "clean_ball_delta_radius": true,
+    "clean_quarantine_radius": true,
+    "clean_quarantine_anchor": true,
+    "clean_quarantine_budget_radius": true,
+    "clean_quarantine_budget_anchor": true,
+    "clean_budget": true,
+    "clean_quarantine_learning": true,
+    "contaminated_coupled_hh_radius": true,
+    "contaminated_ball_delta_radius": true,
+    "contaminated_quarantine_radius": true,
+    "contaminated_quarantine_anchor": true,
+    "contaminated_quarantine_budget_radius": true,
+    "contaminated_quarantine_budget_anchor": true,
+    "contaminated_budget": true,
+    "contaminated_quarantine_learning": true
+  },
+  "stress": {
+    "transitions": 49152,
+    "max_norm": 1,
+    "group_steps": 4096,
+    "group_error": 4.80459837e-14,
+    "uncoupled_norm": 256,
+    "moving_projector_final_drift": 1
+  },
+  "results": {
+    "clean": {
+      "frozen": {
+        "probe_mse": 0.1238729937,
+        "late_probe_mse": 0.1236780514,
+        "protected_max": 0,
+        "state_norm_max": 0.7071067812,
+        "mean_path": 0,
+        "mean_commits": 0
+      },
+      "delta": {
+        "probe_mse": 0.02284532605,
+        "late_probe_mse": 0.002794092247,
+        "protected_max": 0.6136968203,
+        "state_norm_max": 2.477765758,
+        "mean_path": 31.59215236,
+        "mean_commits": 512
+      },
+      "coupled_hh": {
+        "probe_mse": 0.1225401606,
+        "late_probe_mse": 0.121648796,
+        "protected_max": 0.7017556378,
+        "state_norm_max": 0.7071067812,
+        "mean_path": 11.03492321,
+        "mean_commits": 512
+      },
+      "ball_delta": {
+        "probe_mse": 0.02284532605,
+        "late_probe_mse": 0.002794092247,
+        "protected_max": 0.6136968203,
+        "state_norm_max": 2.477765758,
+        "mean_path": 31.59215236,
+        "mean_commits": 512
+      },
+      "quarantine": {
+        "probe_mse": 0.02230958997,
+        "late_probe_mse": 0.002552038127,
+        "protected_max": 0,
+        "state_norm_max": 2.474031766,
+        "mean_path": 28.8982556,
+        "mean_commits": 512
+      },
+      "quarantine_budget": {
+        "probe_mse": 0.02230985515,
+        "late_probe_mse": 0.002552391704,
+        "protected_max": 0,
+        "state_norm_max": 2.474031766,
+        "mean_path": 28.89178839,
+        "mean_commits": 510.9166667
+      },
+      "paired_quarantine_vs_delta": {
+        "wins": 23,
+        "losses": 1,
+        "ties": 0
+      }
+    },
+    "contaminated": {
+      "frozen": {
+        "probe_mse": 0.1238729937,
+        "late_probe_mse": 0.1236780514,
+        "protected_max": 0,
+        "state_norm_max": 0.7071067812,
+        "mean_path": 0,
+        "mean_commits": 0
+      },
+      "delta": {
+        "probe_mse": 0.06446325378,
+        "late_probe_mse": 0.04583753064,
+        "protected_max": 2.221855127,
+        "state_norm_max": 3.793815045,
+        "mean_path": 94.23646282,
+        "mean_commits": 512
+      },
+      "coupled_hh": {
+        "probe_mse": 0.1224848691,
+        "late_probe_mse": 0.1216885232,
+        "protected_max": 0.6946390401,
+        "state_norm_max": 0.7071067812,
+        "mean_path": 15.57674337,
+        "mean_commits": 512
+      },
+      "ball_delta": {
+        "probe_mse": 0.05226961045,
+        "late_probe_mse": 0.03476404617,
+        "protected_max": 1.520114015,
+        "state_norm_max": 2.5,
+        "mean_path": 87.71068694,
+        "mean_commits": 512
+      },
+      "quarantine": {
+        "probe_mse": 0.04765748925,
+        "late_probe_mse": 0.02908771438,
+        "protected_max": 0,
+        "state_norm_max": 2.5,
+        "mean_path": 81.76878163,
+        "mean_commits": 512
+      },
+      "quarantine_budget": {
+        "probe_mse": 0.1626408827,
+        "late_probe_mse": 0.1558954712,
+        "protected_max": 0,
+        "state_norm_max": 2.5,
+        "mean_path": 35,
+        "mean_commits": 236.5416667
+      },
+      "paired_quarantine_vs_delta": {
+        "wins": 24,
+        "losses": 0,
+        "ties": 0
+      }
+    }
+  }
+}
