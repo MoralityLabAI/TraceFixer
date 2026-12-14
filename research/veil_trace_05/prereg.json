@@ -1,0 +1,29 @@
+{
+  "study": "VEIL-TRACE-05",
+  "parent": "a4bd599c7842ed9c1dd0f12b2096bb089523fe64",
+  "scope": "offline synthetic arithmetic, public finite diagnostic",
+  "data": "freeze all 330 VT03 tasks; no change to previous splits or target evaluator",
+  "firstGate": "parse public DSL into typed trees without executing prompt text; check guards, updates, clauses, ranks and terminal predicates against frozen reference over all typed states; compare every answer against independent prompt-only exact solver",
+  "symbolicControls": "ordered minimum-cardinality enumeration; witness-seeded counterexample reuse, compare with unseeded; count candidate scans, edge checks and held-out repair witness exclusion; no learned parameter claims",
+  "modelArms": [
+    {
+      "features": "typed_initial",
+      "depth": 1
+    },
+    {
+      "features": "typed_initial",
+      "depth": 4
+    },
+    {
+      "features": "typed_witness",
+      "depth": 1
+    },
+    {
+      "features": "typed_witness",
+      "depth": 4
+    }
+  ],
+  "model": "reuse VT04 553-parameter scorer, same candidate sets, seeds 17/43/101, 12 epochs, exact loss and Adam; replace last 16 features with syntax and initial-state probes, last four reserved for actual repair witness or zero; no exhaustive solver outputs in feature construction",
+  "controls": "VT04 lexical results at corresponding native depth as fixed prior comparison; exact evaluator audit, witness-only filtering, separate valid and optimal metrics; candidate coverage and train-only labels",
+  "limits": "prior public test is already inspected; this is a follow-up diagnostic, not a confirmatory holdout; no sealed suite, GPU or Lean qualification expected in this phase; no post-hoc depth selection"
+}
