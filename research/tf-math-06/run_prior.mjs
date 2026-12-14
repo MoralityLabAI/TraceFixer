@@ -1,0 +1,9 @@
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+const {cached}=new Function(read("../tf-math-05/load_oracle.js"))()(read("../tf-math-02/core.js"));
+const old=new Function(read("../tf-math-04/gym.js"))()(cached),g=new Function(read("../tf-math-05/gym.js"))()(cached,old),b=new Function(read("./boundary.js"))()(g),p=new Function(read("../tf-math-04/load_prior.js"))()(read("../tf-math-03/model.js"),g),m=new Function(read("./load_model.js"))()(read("../tf-math-04/multilabel.js"),g,p),x=new Function(read("./experiment.js"))()(g,b,m,p);
+const rows=g.dataset(),seed=43,fit=x.checkedFit(rows.filter(r=>r.meta.split==="fit")),audit=rows.filter(r=>r.meta.split==="audit"),model=m.train(fit,seed,true).model,checkpoint=JSON.parse(read("../tf-math-05/receipts/witness-43.json"));
+const fingerprint=m.digest(model.w);if(fingerprint!==checkpoint.weightsFingerprint)throw Error("old model fingerprint mismatch");
+const predictor=x.makePredictor(model);const proposal=r=>{const a=b.execute(r.events,[b.issue(r.events[0])],true,predictor.proposal);if(!a.checked.ok)throw Error("admission");return a.proposal};const final=p.evaluate(audit,proposal);if(JSON.stringify(final)!==JSON.stringify(checkpoint.audit.all))throw Error("old aggregate mismatch");
+const result={schema:"tf-math-06/prior-seed43-posthoc-v1",source:"cbaa3525a57e82ff1c6a5ad7e69aa633086b30f6",seed,fingerprint,priorAggregate:final,counterfactual:x.counters(audit,model),scope:"Post-hoc diagnostic on prior TF-MATH-05 audit, seed selected for known hidden predicate errors; not fresh confirmation."};
+const actual=JSON.stringify(result,null,2)+"\n";if(process.argv.includes("--check")){if(actual!==read("./receipts/prior-seed43.json"))throw Error("receipt mismatch");console.log("PASS prior diagnostic");}else process.stdout.write(actual);

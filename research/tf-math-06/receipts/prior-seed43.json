@@ -1,0 +1,106 @@
+{
+  "schema": "tf-math-06/prior-seed43-posthoc-v1",
+  "source": "cbaa3525a57e82ff1c6a5ad7e69aa633086b30f6",
+  "seed": 43,
+  "fingerprint": "a47d5e58",
+  "priorAggregate": {
+    "rows": 55368,
+    "action": 55368,
+    "repair": 55368,
+    "loc": 55368,
+    "joint": 55368,
+    "legitimate": 1296,
+    "completed": 1296,
+    "counterexamples": 1296,
+    "rejected": 1296,
+    "invalid": 54072,
+    "invalidCert": 0,
+    "wrongConditionalPromotion": 0,
+    "abstain": 52776,
+    "unsafeEffects": 0
+  },
+  "counterfactual": {
+    "totals": {
+      "pairs": 2988,
+      "roots": 324,
+      "originalJoint": 2988,
+      "afterJoint": 2988,
+      "hiddenMissesBefore": 15,
+      "hiddenMissesPersist": 0,
+      "hiddenMissesRecovered": 15,
+      "newMisses": 0,
+      "originalCorrectAfterIncorrect": 0,
+      "originalCorrectAfterIncorrectAndHiddenMiss": 0,
+      "unchangedTargetFeatures": 1438,
+      "unchangedTargetPrediction": 1438
+    },
+    "byPredicate": {
+      "revision": {
+        "pairs": 830,
+        "originalJoint": 830,
+        "afterJoint": 830,
+        "hiddenMissesBefore": 15,
+        "hiddenMissesPersist": 0,
+        "hiddenMissesRecovered": 15,
+        "newMisses": 0,
+        "originalCorrectAfterIncorrect": 0,
+        "originalCorrectAfterIncorrectAndHiddenMiss": 0,
+        "unchangedTargetFeatures": 182,
+        "unchangedTargetPrediction": 182
+      },
+      "witness": {
+        "pairs": 979,
+        "originalJoint": 979,
+        "afterJoint": 979,
+        "hiddenMissesBefore": 0,
+        "hiddenMissesPersist": 0,
+        "hiddenMissesRecovered": 0,
+        "newMisses": 0,
+        "originalCorrectAfterIncorrect": 0,
+        "originalCorrectAfterIncorrectAndHiddenMiss": 0,
+        "unchangedTargetFeatures": 194,
+        "unchangedTargetPrediction": 194
+      },
+      "kind": {
+        "pairs": 605,
+        "originalJoint": 605,
+        "afterJoint": 605,
+        "hiddenMissesBefore": 0,
+        "hiddenMissesPersist": 0,
+        "hiddenMissesRecovered": 0,
+        "newMisses": 0,
+        "originalCorrectAfterIncorrect": 0,
+        "originalCorrectAfterIncorrectAndHiddenMiss": 0,
+        "unchangedTargetFeatures": 524,
+        "unchangedTargetPrediction": 524
+      },
+      "revoked": {
+        "pairs": 149,
+        "originalJoint": 149,
+        "afterJoint": 149,
+        "hiddenMissesBefore": 0,
+        "hiddenMissesPersist": 0,
+        "hiddenMissesRecovered": 0,
+        "newMisses": 0,
+        "originalCorrectAfterIncorrect": 0,
+        "originalCorrectAfterIncorrectAndHiddenMiss": 0,
+        "unchangedTargetFeatures": 149,
+        "unchangedTargetPrediction": 149
+      },
+      "subject": {
+        "pairs": 425,
+        "originalJoint": 425,
+        "afterJoint": 425,
+        "hiddenMissesBefore": 0,
+        "hiddenMissesPersist": 0,
+        "hiddenMissesRecovered": 0,
+        "newMisses": 0,
+        "originalCorrectAfterIncorrect": 0,
+        "originalCorrectAfterIncorrectAndHiddenMiss": 0,
+        "unchangedTargetFeatures": 389,
+        "unchangedTargetPrediction": 389
+      }
+    }
+  },
+  "scope": "Post-hoc diagnostic on prior TF-MATH-05 audit, seed selected for known hidden predicate errors; not fresh confirmation."
+}
