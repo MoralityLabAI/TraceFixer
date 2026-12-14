@@ -2054,10 +2054,14 @@
     "mainFactorized43ByteIdentical": true,
     "prefixSixByteIdentical": true,
     "prefixExactByteIdentical": true,
-    "otherFourMainRunsIndependentlyReplayed": false,
+    "otherFourMainRunsIndependentlyReplayed": true,
     "independentAuthor": false,
     "leanQualified": false,
-    "standaloneGitBundle": false
+    "standaloneGitBundle": false,
+    "allSixMainModelsByteIdentical": true,
+    "allFifteenReceiptsByteIdentical": true,
+    "receiptTreeMatches": 15,
+    "fullReplaySourceCommit": "617e256a1532f2dade7c3d718a3864e61082978c"
   },
   "verdict": "SHARED_LOCAL_STRONG_DEVELOPMENT_PASS; FACTORIZED_STRONG_GATE_FAILED; PREFIX_CONTEXT_NECESSITY_PASS"
 }

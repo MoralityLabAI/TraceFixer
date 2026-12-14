@@ -81,4 +81,4 @@ for mode in local context; do
 done
 ```
 
-All twelve models and fifteen receipts executed and committed. Independent remote replay passed the main freeze, exact control, evidence algebra, shared seed 29, factorized seed 43, all six prefix models and prefix exact control. Four main-model runs were executed but not independently rerun in this handoff. No Lean/Lake/elan executable, independent reviewer, fresh clone or standalone Git bundle. See VERIFICATION.md and NEXT_TF_MATH_08.md.
+All twelve models and fifteen receipts executed and committed. Independent remote-source replay passed all twelve model receipts, the main freeze, exact control, evidence algebra, and prefix exact control. All fifteen receipts reproduced byte-for-byte in the V8 tool runtime. No Lean/Lake/elan executable, independent reviewer, fresh clone or standalone Git bundle. See VERIFICATION.md and NEXT_TF_MATH_08.md.
