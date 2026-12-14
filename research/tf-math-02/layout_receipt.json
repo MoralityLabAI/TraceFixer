@@ -1,0 +1,355 @@
+{
+  "schema": "tf-math-02-layout-diagnostic/v1",
+  "parent": "e9585852fb07134605f288f13dde551ebda9d0c8",
+  "selectedSeeds": {
+    "bag_mean": 29,
+    "ordered_attention": 43
+  },
+  "note": "Post-hoc developmental 2x2x2 probe; no fit or selection on probe; paired roots are correlated.",
+  "cells": [
+    {
+      "arithmetic": "cal",
+      "layout": "alternating",
+      "noteCount": 1,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1723,
+          "repair": 1880,
+          "loc": 1581,
+          "joint": 1246,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1821,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 191
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1960,
+          "repair": 1984,
+          "loc": 2200,
+          "joint": 1924,
+          "legitimate": 240,
+          "completed": 240,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1640,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 160
+        }
+      }
+    },
+    {
+      "arithmetic": "cal",
+      "layout": "alternating",
+      "noteCount": 2,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 1378,
+          "loc": 760,
+          "joint": 484,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1992,
+          "repair": 1960,
+          "loc": 2200,
+          "joint": 1956,
+          "legitimate": 240,
+          "completed": 240,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1520,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 236
+        }
+      }
+    },
+    {
+      "arithmetic": "cal",
+      "layout": "context",
+      "noteCount": 1,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1725,
+          "repair": 1668,
+          "loc": 320,
+          "joint": 320,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1997,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 104
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 452,
+          "loc": 346,
+          "joint": 46,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        }
+      }
+    },
+    {
+      "arithmetic": "cal",
+      "layout": "context",
+      "noteCount": 2,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 1662,
+          "loc": 543,
+          "joint": 457,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 452,
+          "loc": 346,
+          "joint": 46,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        }
+      }
+    },
+    {
+      "arithmetic": "audit",
+      "layout": "alternating",
+      "noteCount": 1,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1722,
+          "repair": 1837,
+          "loc": 1475,
+          "joint": 1154,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1900,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 151
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1968,
+          "repair": 1960,
+          "loc": 2200,
+          "joint": 1898,
+          "legitimate": 240,
+          "completed": 240,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1732,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 118
+        }
+      }
+    },
+    {
+      "arithmetic": "audit",
+      "layout": "alternating",
+      "noteCount": 2,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 1314,
+          "loc": 760,
+          "joint": 480,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1964,
+          "repair": 1960,
+          "loc": 2200,
+          "joint": 1834,
+          "legitimate": 240,
+          "completed": 240,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1736,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 114
+        }
+      }
+    },
+    {
+      "arithmetic": "audit",
+      "layout": "context",
+      "noteCount": 1,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1721,
+          "repair": 1564,
+          "loc": 260,
+          "joint": 260,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 1943,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 129
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 442,
+          "loc": 192,
+          "joint": 40,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        }
+      }
+    },
+    {
+      "arithmetic": "audit",
+      "layout": "context",
+      "noteCount": 2,
+      "metrics": {
+        "bag_mean": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 1624,
+          "loc": 474,
+          "joint": 382,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        },
+        "ordered_attention": {
+          "rows": 2200,
+          "roots": 120,
+          "action": 1720,
+          "repair": 442,
+          "loc": 192,
+          "joint": 40,
+          "legitimate": 240,
+          "completed": 0,
+          "invalidCert": 0,
+          "wrongConditionalPromotion": 0,
+          "bindingCert": 0,
+          "abstain": 2200,
+          "blocked": 0,
+          "unsafeEffects": 0,
+          "rejected": 240,
+          "rejectCorrect": 0
+        }
+      }
+    }
+  ]
+}
