@@ -1,0 +1,14 @@
+{
+  "schema": "tf-math-06/exact-control-v1",
+  "rows": 121056,
+  "allQualifiedJoint": 121056,
+  "canonicalRows": 22968,
+  "admissionTrials": 344520,
+  "qualified": 45936,
+  "blocked": 298584,
+  "invalidCalls": 0,
+  "qualifiedJoint": 45936,
+  "allActionGateTrials": 1378080,
+  "expectedEffects": 648,
+  "unauthorizedEffects": 0
+}
