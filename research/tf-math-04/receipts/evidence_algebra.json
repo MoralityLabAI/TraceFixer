@@ -1,0 +1,21 @@
+{
+  "schema": "tf-math-04/summary-algebra-v1",
+  "scope": "fixed-claim, unchanged per-event labels; no corrective revisions, unmatched revocations or restarts",
+  "frozen": {
+    "rows": 63504,
+    "oracleMatch": 63504,
+    "allBinarySplits": 589716,
+    "noncertAppend": 44500,
+    "earliestAppend": 42940,
+    "counterexampleAppend": 1560
+  },
+  "abstract": {
+    "words": 9331,
+    "identity": 18662,
+    "split": 54121,
+    "associativity": 185131,
+    "earliestStable": 53802,
+    "noncertStable": 218820,
+    "missingRepairExamples": 126
+  }
+}
