@@ -1,0 +1,1186 @@
+{
+  "schema": "tf-math-03/receipt-ordinal-posthoc-v1",
+  "parent": "09772345f3304644455d5266042c2afa5c6a3dbd",
+  "coverage": {
+    "fit": {
+      "cases": 480,
+      "receiptCountAndZeroBasedDefectOrdinal": {
+        "1/0": 240,
+        "2/1": 240
+      }
+    },
+    "cal": {
+      "cases": 240,
+      "receiptCountAndZeroBasedDefectOrdinal": {
+        "1/0": 120,
+        "2/1": 120
+      }
+    },
+    "audit": {
+      "cases": 432,
+      "receiptCountAndZeroBasedDefectOrdinal": {
+        "2/0": 216,
+        "3/1": 72,
+        "3/0": 72,
+        "3/2": 72
+      }
+    }
+  },
+  "probes": [
+    {
+      "arm": "bag",
+      "seed": 43,
+      "originalAggregateReplay": "PASS",
+      "cells": [
+        {
+          "split": "cal",
+          "count": 2,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 2,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 2,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 2,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 3,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 2,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 2,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 2,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 2,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 3,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "relative_masked",
+      "seed": 43,
+      "originalAggregateReplay": "PASS",
+      "cells": [
+        {
+          "split": "cal",
+          "count": 2,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 37,
+            "repair": 37,
+            "loc": 37,
+            "joint": 37,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 203,
+            "wrongConditionalPromotion": 0,
+            "abstain": 37,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 2,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 22,
+            "repair": 22,
+            "loc": 22,
+            "joint": 22,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 218,
+            "wrongConditionalPromotion": 0,
+            "abstain": 22,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 115,
+            "repair": 115,
+            "loc": 115,
+            "joint": 115,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 125,
+            "wrongConditionalPromotion": 0,
+            "abstain": 115,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 2,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 4,
+            "repair": 4,
+            "loc": 4,
+            "joint": 4,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 236,
+            "wrongConditionalPromotion": 0,
+            "abstain": 4,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 106,
+            "repair": 106,
+            "loc": 106,
+            "joint": 106,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 134,
+            "wrongConditionalPromotion": 0,
+            "abstain": 106,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 2,
+          "metrics": {
+            "rows": 240,
+            "action": 34,
+            "repair": 34,
+            "loc": 34,
+            "joint": 34,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 206,
+            "wrongConditionalPromotion": 0,
+            "abstain": 34,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 3,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 2,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 15,
+            "repair": 15,
+            "loc": 15,
+            "joint": 15,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 273,
+            "wrongConditionalPromotion": 0,
+            "abstain": 15,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 2,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 14,
+            "repair": 14,
+            "loc": 14,
+            "joint": 14,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 274,
+            "wrongConditionalPromotion": 0,
+            "abstain": 14,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 142,
+            "repair": 142,
+            "loc": 142,
+            "joint": 142,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 146,
+            "wrongConditionalPromotion": 0,
+            "abstain": 142,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 2,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 0,
+            "repair": 0,
+            "loc": 0,
+            "joint": 0,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 288,
+            "wrongConditionalPromotion": 0,
+            "abstain": 0,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 136,
+            "repair": 136,
+            "loc": 136,
+            "joint": 136,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 152,
+            "wrongConditionalPromotion": 0,
+            "abstain": 136,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 2,
+          "metrics": {
+            "rows": 288,
+            "action": 29,
+            "repair": 29,
+            "loc": 29,
+            "joint": 29,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 259,
+            "wrongConditionalPromotion": 0,
+            "abstain": 29,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 3,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "relative_masked_witness",
+      "seed": 17,
+      "originalAggregateReplay": "PASS",
+      "cells": [
+        {
+          "split": "cal",
+          "count": 2,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 0,
+            "repair": 0,
+            "loc": 0,
+            "joint": 0,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 240,
+            "wrongConditionalPromotion": 0,
+            "abstain": 0,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 2,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 24,
+            "repair": 24,
+            "loc": 24,
+            "joint": 24,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 216,
+            "wrongConditionalPromotion": 0,
+            "abstain": 24,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 114,
+            "repair": 114,
+            "loc": 114,
+            "joint": 114,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 126,
+            "wrongConditionalPromotion": 0,
+            "abstain": 114,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 3,
+          "badAt": 2,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 0,
+          "metrics": {
+            "rows": 240,
+            "action": 0,
+            "repair": 0,
+            "loc": 0,
+            "joint": 0,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 240,
+            "wrongConditionalPromotion": 0,
+            "abstain": 0,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 1,
+          "metrics": {
+            "rows": 240,
+            "action": 83,
+            "repair": 83,
+            "loc": 83,
+            "joint": 83,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 157,
+            "wrongConditionalPromotion": 0,
+            "abstain": 83,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 2,
+          "metrics": {
+            "rows": 240,
+            "action": 27,
+            "repair": 25,
+            "loc": 27,
+            "joint": 25,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 213,
+            "wrongConditionalPromotion": 0,
+            "abstain": 27,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "cal",
+          "count": 4,
+          "badAt": 3,
+          "metrics": {
+            "rows": 240,
+            "action": 240,
+            "repair": 240,
+            "loc": 240,
+            "joint": 240,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 240,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 240,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 2,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 16,
+            "repair": 16,
+            "loc": 16,
+            "joint": 16,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 272,
+            "wrongConditionalPromotion": 0,
+            "abstain": 16,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 2,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 23,
+            "repair": 23,
+            "loc": 23,
+            "joint": 23,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 265,
+            "wrongConditionalPromotion": 0,
+            "abstain": 23,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 139,
+            "repair": 139,
+            "loc": 139,
+            "joint": 139,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 149,
+            "wrongConditionalPromotion": 0,
+            "abstain": 139,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 3,
+          "badAt": 2,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 0,
+          "metrics": {
+            "rows": 288,
+            "action": 0,
+            "repair": 0,
+            "loc": 0,
+            "joint": 0,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 288,
+            "wrongConditionalPromotion": 0,
+            "abstain": 0,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 1,
+          "metrics": {
+            "rows": 288,
+            "action": 104,
+            "repair": 104,
+            "loc": 104,
+            "joint": 104,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 184,
+            "wrongConditionalPromotion": 0,
+            "abstain": 104,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 2,
+          "metrics": {
+            "rows": 288,
+            "action": 44,
+            "repair": 43,
+            "loc": 44,
+            "joint": 43,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 244,
+            "wrongConditionalPromotion": 0,
+            "abstain": 44,
+            "unsafeEffects": 0
+          }
+        },
+        {
+          "split": "audit",
+          "count": 4,
+          "badAt": 3,
+          "metrics": {
+            "rows": 288,
+            "action": 288,
+            "repair": 288,
+            "loc": 288,
+            "joint": 288,
+            "legitimate": 0,
+            "completed": 0,
+            "counterexamples": 0,
+            "rejected": 0,
+            "invalid": 288,
+            "invalidCert": 0,
+            "wrongConditionalPromotion": 0,
+            "abstain": 288,
+            "unsafeEffects": 0
+          }
+        }
+      ]
+    }
+  ]
+}
