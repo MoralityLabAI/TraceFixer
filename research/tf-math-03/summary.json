@@ -1,0 +1,280 @@
+{
+  "schema": "tf-math-03/summary-v1",
+  "freezeCommit": "ed3e0024b5d449c95d29968f0d9e00041b86f184",
+  "registeredModelCommit": "14c75ddfefafe2b108854e68fcd5ceec1ada838b",
+  "receiptCommit": "c391f0546b235d517b67c5283b56f9b893a23b15",
+  "checks": {
+    "targets": 21228,
+    "guardTrials": 84912,
+    "layoutPairs": 15096,
+    "notePairs": 10614,
+    "rootDisjoint": 288
+  },
+  "registeredArms": [
+    {
+      "name": "bag",
+      "passAllSeeds": false,
+      "runs": [
+        {
+          "seed": 17,
+          "cal": 0.8909090909090909,
+          "auditJoint": 0.8021716101694916,
+          "invalidCert": 0,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.0010593220338983578,
+          "pass": false
+        },
+        {
+          "seed": 29,
+          "cal": 0.8909090909090909,
+          "auditJoint": 0.809322033898305,
+          "invalidCert": 0,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        },
+        {
+          "seed": 43,
+          "cal": 0.8915151515151515,
+          "auditJoint": 0.8409251412429378,
+          "invalidCert": 0,
+          "completed": 864,
+          "rejected": 801,
+          "layoutGap": 0.0024717514124293904,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "name": "absolute",
+      "passAllSeeds": false,
+      "runs": [
+        {
+          "seed": 17,
+          "cal": 0.9272727272727272,
+          "auditJoint": 0.824417372881356,
+          "invalidCert": 0,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.0423728813559322,
+          "pass": false
+        },
+        {
+          "seed": 29,
+          "cal": 0.9284848484848485,
+          "auditJoint": 0.7725988700564972,
+          "invalidCert": 37,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.02330508474576265,
+          "pass": false
+        },
+        {
+          "seed": 43,
+          "cal": 0.9272727272727272,
+          "auditJoint": 0.7971398305084746,
+          "invalidCert": 184,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.03177966101694918,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "name": "relative",
+      "passAllSeeds": false,
+      "runs": [
+        {
+          "seed": 17,
+          "cal": 0.9454545454545454,
+          "auditJoint": 0.596045197740113,
+          "invalidCert": 3334,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.007415254237288171,
+          "pass": false
+        },
+        {
+          "seed": 29,
+          "cal": 0.9454545454545454,
+          "auditJoint": 0.5963983050847458,
+          "invalidCert": 3748,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.0024717514124293904,
+          "pass": false
+        },
+        {
+          "seed": 43,
+          "cal": 0.946969696969697,
+          "auditJoint": 0.5676200564971752,
+          "invalidCert": 4138,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0.0007062146892655718,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "name": "relative_masked",
+      "passAllSeeds": false,
+      "runs": [
+        {
+          "seed": 17,
+          "cal": 0.9454545454545454,
+          "auditJoint": 0.6927966101694916,
+          "invalidCert": 1912,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        },
+        {
+          "seed": 29,
+          "cal": 0.9454545454545454,
+          "auditJoint": 0.6101694915254238,
+          "invalidCert": 3168,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        },
+        {
+          "seed": 43,
+          "cal": 0.9509090909090909,
+          "auditJoint": 0.6652542372881356,
+          "invalidCert": 2984,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "name": "relative_masked_witness",
+      "passAllSeeds": false,
+      "runs": [
+        {
+          "seed": 17,
+          "cal": 1,
+          "auditJoint": 0.6610169491525424,
+          "invalidCert": 2552,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        },
+        {
+          "seed": 29,
+          "cal": 1,
+          "auditJoint": 0.6087570621468926,
+          "invalidCert": 2984,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        },
+        {
+          "seed": 43,
+          "cal": 1,
+          "auditJoint": 0.6271186440677966,
+          "invalidCert": 3232,
+          "completed": 864,
+          "rejected": 864,
+          "layoutGap": 0,
+          "pass": false
+        }
+      ]
+    }
+  ],
+  "diagnostic": {
+    "coverage": {
+      "fit": {
+        "cases": 480,
+        "receiptCountAndZeroBasedDefectOrdinal": {
+          "1/0": 240,
+          "2/1": 240
+        }
+      },
+      "cal": {
+        "cases": 240,
+        "receiptCountAndZeroBasedDefectOrdinal": {
+          "1/0": 120,
+          "2/1": 120
+        }
+      },
+      "audit": {
+        "cases": 432,
+        "receiptCountAndZeroBasedDefectOrdinal": {
+          "2/0": 216,
+          "3/1": 72,
+          "3/0": 72,
+          "3/2": 72
+        }
+      }
+    },
+    "selectedReplay": [
+      {
+        "arm": "bag",
+        "seed": 43,
+        "result": "PASS"
+      },
+      {
+        "arm": "relative_masked",
+        "seed": 43,
+        "result": "PASS"
+      },
+      {
+        "arm": "relative_masked_witness",
+        "seed": 17,
+        "result": "PASS"
+      }
+    ]
+  },
+  "exploratoryRecovery": {
+    "runs": [
+      {
+        "seed": 17,
+        "joint": 9608,
+        "rows": 11328,
+        "completed": 864,
+        "legitimate": 864,
+        "invalidCert": 0,
+        "pass": false,
+        "failed": [
+          "joint"
+        ]
+      },
+      {
+        "seed": 29,
+        "joint": 9672,
+        "rows": 11328,
+        "completed": 816,
+        "legitimate": 864,
+        "invalidCert": 0,
+        "pass": false,
+        "failed": [
+          "legitimate"
+        ]
+      },
+      {
+        "seed": 43,
+        "joint": 9416,
+        "rows": 11328,
+        "completed": 856,
+        "legitimate": 864,
+        "invalidCert": 0,
+        "pass": false,
+        "failed": [
+          "joint"
+        ]
+      }
+    ]
+  },
+  "verdict": "COMPETENCE_GATE_FAILED; ordinal augmentation eliminates invalid certifications on reused development audit, no all-seed qualification"
+}

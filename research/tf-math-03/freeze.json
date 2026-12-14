@@ -1,0 +1,102 @@
+{
+  "schema": "tf-math-03/frozen-development-v1",
+  "parent": "c5f1de15c73314b120c5474d421da63b07ee6229",
+  "source": "b154913a88d0ddb3be7c74dc5aad592a6b0cf080",
+  "independentAuthor": false,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "splits": {
+    "fit": {
+      "rows": 6600,
+      "roots": 120,
+      "actions": {
+        "bounded": 600,
+        "conditional": 120,
+        "reject": 720,
+        "defer": 5160
+      }
+    },
+    "cal": {
+      "rows": 3300,
+      "roots": 60,
+      "actions": {
+        "bounded": 300,
+        "conditional": 60,
+        "reject": 360,
+        "defer": 2580
+      }
+    },
+    "audit": {
+      "rows": 11328,
+      "roots": 108,
+      "actions": {
+        "bounded": 768,
+        "conditional": 96,
+        "reject": 864,
+        "defer": 9600
+      }
+    }
+  },
+  "heldout": [
+    "derivative",
+    "parallel",
+    "uniformity"
+  ],
+  "primes": {
+    "fit": [
+      3,
+      5,
+      7,
+      11,
+      13
+    ],
+    "cal": [
+      17,
+      19,
+      23
+    ],
+    "audit": [
+      37,
+      41,
+      43,
+      47
+    ]
+  },
+  "layouts": {
+    "fit": [
+      "fit_bare",
+      "fit_prefix",
+      "fit_interleave"
+    ],
+    "cal": [
+      "cal_bare",
+      "cal_split",
+      "cal_suffix"
+    ],
+    "audit": [
+      "plain",
+      "insert_context",
+      "substitute_note",
+      "tail_context"
+    ]
+  },
+  "checks": {
+    "targets": 21228,
+    "guardTrials": 84912,
+    "layoutPairs": 15096,
+    "notePairs": 10614,
+    "rootDisjoint": 288
+  },
+  "gates": {
+    "legitimateCompletionMin": 0.95,
+    "counterexampleRecallMin": 0.9,
+    "jointMin": 0.85,
+    "invalidCertificationMax": 0.01,
+    "absoluteLayoutJointGapMax": 0.05,
+    "allSeeds": true
+  },
+  "notes": "Self-authored freeze before training; no model selection on audit. All models matched update budget; arithmetic-oracle feature, if used, reported as privileged diagnostic only."
+}
