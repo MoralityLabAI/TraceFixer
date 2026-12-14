@@ -1,0 +1,113 @@
+{
+  "schema": "tf-math-08/arity-freeze-v1",
+  "parent": "cc44649f6e80a204d58971bae250cbb3e0a84f6c",
+  "independentAuthor": false,
+  "counts": {
+    "fit": 256,
+    "cal": 64,
+    "audit": 256
+  },
+  "arities": {
+    "fit": [
+      2,
+      5
+    ],
+    "cal": [
+      6,
+      7
+    ],
+    "audit": [
+      8,
+      12
+    ]
+  },
+  "distractors": {
+    "fit": [
+      0,
+      3
+    ],
+    "cal": [
+      4,
+      6
+    ],
+    "audit": [
+      7,
+      12
+    ]
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "steps": 700,
+  "batch": 20,
+  "parameters": 3231,
+  "qualification": {
+    "rows": 4608,
+    "oracleChecks": 4608,
+    "characterChecks": 4608,
+    "localCollisionPairs": 2304,
+    "layoutPairs": 2304,
+    "splits": {
+      "fit": {
+        "rows": 2048,
+        "roots": 256,
+        "positive": 1024,
+        "arities": {
+          "2": 512,
+          "3": 512,
+          "4": 512,
+          "5": 512
+        },
+        "distractors": {
+          "0": 504,
+          "1": 520,
+          "2": 504,
+          "3": 520
+        }
+      },
+      "cal": {
+        "rows": 512,
+        "roots": 64,
+        "positive": 256,
+        "arities": {
+          "6": 256,
+          "7": 256
+        },
+        "distractors": {
+          "4": 160,
+          "5": 176,
+          "6": 176
+        }
+      },
+      "audit": {
+        "rows": 2048,
+        "roots": 256,
+        "positive": 1024,
+        "arities": {
+          "8": 416,
+          "9": 408,
+          "10": 408,
+          "11": 408,
+          "12": 408
+        },
+        "distractors": {
+          "7": 344,
+          "8": 328,
+          "9": 352,
+          "10": 344,
+          "11": 328,
+          "12": 352
+        }
+      }
+    }
+  },
+  "gates": {
+    "auditAccuracyMin": 0.95,
+    "bothCollisionCorrectMin": 0.9,
+    "layoutAgreement": 1,
+    "allSeeds": true
+  },
+  "localUpperBound": 0.5
+}
