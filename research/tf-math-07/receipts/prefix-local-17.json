@@ -1,0 +1,1291 @@
+{
+  "schema": "tf-math-07/prefix-parity-v1",
+  "mode": "local",
+  "seed": 17,
+  "parameters": 937,
+  "activeAttentionParameters": 0,
+  "steps": 700,
+  "batch": 20,
+  "qualification": {
+    "rows": 5632,
+    "oracleChecks": 5632,
+    "localCollisionPairs": 2816,
+    "layoutPairs": 2816,
+    "splits": {
+      "fit": {
+        "rows": 1024,
+        "roots": 64,
+        "positive": 512,
+        "counts": {
+          "0": 256,
+          "1": 256,
+          "2": 256,
+          "3": 256
+        }
+      },
+      "cal": {
+        "rows": 512,
+        "roots": 32,
+        "positive": 256,
+        "counts": {
+          "4": 176,
+          "5": 176,
+          "6": 160
+        }
+      },
+      "audit": {
+        "rows": 4096,
+        "roots": 256,
+        "positive": 2048,
+        "counts": {
+          "7": 688,
+          "8": 688,
+          "9": 688,
+          "10": 688,
+          "11": 672,
+          "12": 672
+        }
+      }
+    }
+  },
+  "gradient": {
+    "checks": 16,
+    "maxAbsError": 2.0061903527324176e-12
+  },
+  "weightsFingerprint": "5b8e536f",
+  "lastLoss": 0.6961215975695199,
+  "cal": {
+    "all": {
+      "rows": 512,
+      "correct": 256,
+      "tp": 256,
+      "tn": 0,
+      "fp": 256,
+      "fn": 0,
+      "collisionPairs": 256,
+      "bothCorrect": 0,
+      "layoutPairs": 256,
+      "layoutAgreement": 256
+    },
+    "byRoot": {
+      "cal/parity-v1/0": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/1": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/2": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/3": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/4": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/5": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/6": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/7": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/8": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/9": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/10": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/11": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/12": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/13": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/14": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/15": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/16": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/17": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/18": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/19": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/20": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/21": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/22": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/23": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/24": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/25": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/26": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/27": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/28": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/29": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/30": {
+        "rows": 16,
+        "correct": 8
+      },
+      "cal/parity-v1/31": {
+        "rows": 16,
+        "correct": 8
+      }
+    },
+    "byCount": {
+      "4": {
+        "rows": 176,
+        "correct": 88
+      },
+      "5": {
+        "rows": 176,
+        "correct": 88
+      },
+      "6": {
+        "rows": 160,
+        "correct": 80
+      }
+    },
+    "perfectRoots": 0,
+    "roots": 32
+  },
+  "audit": {
+    "all": {
+      "rows": 4096,
+      "correct": 2048,
+      "tp": 2036,
+      "tn": 12,
+      "fp": 2036,
+      "fn": 12,
+      "collisionPairs": 2048,
+      "bothCorrect": 0,
+      "layoutPairs": 2048,
+      "layoutAgreement": 2048
+    },
+    "byRoot": {
+      "audit/parity-v1/0": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/1": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/2": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/3": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/4": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/5": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/6": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/7": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/8": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/9": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/10": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/11": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/12": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/13": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/14": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/15": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/16": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/17": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/18": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/19": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/20": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/21": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/22": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/23": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/24": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/25": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/26": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/27": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/28": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/29": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/30": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/31": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/32": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/33": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/34": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/35": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/36": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/37": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/38": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/39": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/40": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/41": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/42": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/43": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/44": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/45": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/46": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/47": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/48": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/49": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/50": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/51": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/52": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/53": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/54": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/55": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/56": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/57": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/58": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/59": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/60": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/61": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/62": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/63": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/64": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/65": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/66": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/67": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/68": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/69": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/70": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/71": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/72": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/73": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/74": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/75": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/76": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/77": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/78": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/79": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/80": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/81": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/82": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/83": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/84": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/85": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/86": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/87": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/88": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/89": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/90": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/91": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/92": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/93": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/94": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/95": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/96": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/97": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/98": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/99": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/100": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/101": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/102": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/103": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/104": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/105": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/106": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/107": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/108": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/109": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/110": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/111": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/112": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/113": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/114": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/115": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/116": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/117": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/118": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/119": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/120": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/121": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/122": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/123": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/124": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/125": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/126": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/127": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/128": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/129": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/130": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/131": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/132": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/133": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/134": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/135": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/136": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/137": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/138": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/139": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/140": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/141": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/142": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/143": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/144": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/145": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/146": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/147": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/148": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/149": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/150": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/151": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/152": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/153": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/154": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/155": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/156": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/157": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/158": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/159": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/160": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/161": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/162": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/163": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/164": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/165": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/166": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/167": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/168": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/169": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/170": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/171": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/172": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/173": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/174": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/175": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/176": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/177": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/178": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/179": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/180": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/181": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/182": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/183": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/184": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/185": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/186": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/187": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/188": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/189": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/190": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/191": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/192": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/193": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/194": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/195": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/196": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/197": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/198": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/199": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/200": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/201": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/202": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/203": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/204": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/205": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/206": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/207": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/208": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/209": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/210": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/211": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/212": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/213": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/214": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/215": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/216": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/217": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/218": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/219": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/220": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/221": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/222": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/223": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/224": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/225": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/226": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/227": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/228": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/229": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/230": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/231": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/232": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/233": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/234": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/235": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/236": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/237": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/238": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/239": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/240": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/241": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/242": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/243": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/244": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/245": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/246": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/247": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/248": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/249": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/250": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/251": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/252": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/253": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/254": {
+        "rows": 16,
+        "correct": 8
+      },
+      "audit/parity-v1/255": {
+        "rows": 16,
+        "correct": 8
+      }
+    },
+    "byCount": {
+      "7": {
+        "rows": 688,
+        "correct": 344
+      },
+      "8": {
+        "rows": 688,
+        "correct": 344
+      },
+      "9": {
+        "rows": 688,
+        "correct": 344
+      },
+      "10": {
+        "rows": 688,
+        "correct": 344
+      },
+      "11": {
+        "rows": 672,
+        "correct": 336
+      },
+      "12": {
+        "rows": 672,
+        "correct": 336
+      }
+    },
+    "perfectRoots": 0,
+    "roots": 256
+  },
+  "gates": {
+    "auditAccuracy": false,
+    "pairedBothCorrect": false,
+    "layoutInvariant": true
+  },
+  "pass": false
+}
