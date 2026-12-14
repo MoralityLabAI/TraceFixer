@@ -1,0 +1,9 @@
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+const {original,cached}=new Function(read("../tf-math-05/load_oracle.js"))()(read("../tf-math-02/core.js"));const old=new Function(read("../tf-math-04/gym.js"))()(cached),g=new Function(read("./gym.js"))()(cached,old),b=new Function(read("../tf-math-06/boundary.js"))()(g),p=new Function(read("../tf-math-04/load_prior.js"))()(read("../tf-math-03/model.js"),g),l=new Function(read("../tf-math-06/load_model.js"))()(read("../tf-math-04/multilabel.js"),g,p);
+const [mode,seed,...flags]=process.argv.slice(2);
+if(mode==="--check-gym"){const rows=g.dataset(),q=g.qualify(rows,original),f=JSON.parse(read("./freeze.json"));if(JSON.stringify(q)!==JSON.stringify(f.qualification)||rows.length!==f.validAdmissionChecks||rows.some(r=>!b.admit(r.events,[b.issue(r.events[0])],true).ok))throw Error("freeze mismatch");console.log("PASS freeze");}
+else if(mode==="exact"){const result=new Function(read("../tf-math-06/exact_control.js"))()(g,b).run();check("exact",result);}
+else if(mode==="algebra"){const result=new Function(read("../tf-math-04/evidence_algebra.js"))()(g).run();check("algebra",result);}
+else {if(!["shared","factorized"].includes(mode)||![17,29,43].includes(Number(seed)))throw Error("mode/seed");const m=mode==="shared"?l:new Function(read("./factorized.js"))()(g,l),x=new Function(read("./load_strong.js"))()(read("../tf-math-06/experiment.js"),g,b,m,p);const a=x.run(Number(seed));if(mode==="factorized")a.isolation=m.isolationCheck(x.checkedFit(g.dataset().filter(r=>r.meta.split==="fit").slice(0,1))[0]);a.mode=mode;check(mode+"-"+seed,a);}
+function check(name,value){const actual=JSON.stringify(value,null,2)+"\n";if([seed,...flags].includes("--check")){if(actual!==read("./receipts/"+name+".json"))throw Error("receipt mismatch");console.log("PASS "+name);}else process.stdout.write(actual);}
