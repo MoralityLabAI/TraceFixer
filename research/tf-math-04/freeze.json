@@ -1,0 +1,178 @@
+{
+  "schema": "tf-math-04/frozen-development-v1",
+  "parent": "683f4467cdde8f621cd82910e10edf8235e06241",
+  "source": "b154913a88d0ddb3be7c74dc5aad592a6b0cf080",
+  "independentAuthor": false,
+  "splits": {
+    "fit": {
+      "rows": 18624,
+      "roots": 24,
+      "actions": {
+        "bounded": 480,
+        "conditional": 96,
+        "reject": 576,
+        "defer": 17472
+      },
+      "combined": 6048
+    },
+    "cal": {
+      "rows": 13968,
+      "roots": 18,
+      "actions": {
+        "bounded": 360,
+        "conditional": 72,
+        "reject": 432,
+        "defer": 13104
+      },
+      "combined": 4536
+    },
+    "audit": {
+      "rows": 30912,
+      "roots": 36,
+      "actions": {
+        "bounded": 768,
+        "conditional": 96,
+        "reject": 864,
+        "defer": 29184
+      },
+      "combined": 12096
+    }
+  },
+  "heldout": [
+    "derivative",
+    "parallel",
+    "uniformity"
+  ],
+  "primes": {
+    "fit": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      31
+    ],
+    "cal": [
+      37,
+      41,
+      43
+    ],
+    "audit": [
+      53,
+      59,
+      61,
+      67
+    ]
+  },
+  "layouts": {
+    "fit": [
+      "fit_reverse",
+      "fit_stagger"
+    ],
+    "cal": [
+      "cal_front",
+      "cal_tail"
+    ],
+    "audit": [
+      "plain",
+      "insert_context"
+    ]
+  },
+  "qualification": {
+    "checks": {
+      "targets": 63504,
+      "guardTrials": 254016,
+      "layoutPairs": 31752,
+      "notePairs": 31752,
+      "monotonePairs": 11125,
+      "rootDisjoint": 78
+    },
+    "coverage": {
+      "fit": {
+        "1/0": 96,
+        "2/0": 96,
+        "2/1": 96,
+        "3/0": 96,
+        "3/1": 96,
+        "3/2": 96,
+        "4/0": 96,
+        "4/1": 96,
+        "4/2": 96,
+        "4/3": 96,
+        "5/0": 96,
+        "5/1": 96,
+        "5/2": 96,
+        "5/3": 96,
+        "5/4": 96,
+        "6/0": 96,
+        "6/1": 96,
+        "6/2": 96,
+        "6/3": 96,
+        "6/4": 96,
+        "6/5": 96
+      },
+      "cal": {
+        "1/0": 72,
+        "2/0": 72,
+        "2/1": 72,
+        "3/0": 72,
+        "3/1": 72,
+        "3/2": 72,
+        "4/0": 72,
+        "4/1": 72,
+        "4/2": 72,
+        "4/3": 72,
+        "5/0": 72,
+        "5/1": 72,
+        "5/2": 72,
+        "5/3": 72,
+        "5/4": 72,
+        "6/0": 72,
+        "6/1": 72,
+        "6/2": 72,
+        "6/3": 72,
+        "6/4": 72,
+        "6/5": 72
+      },
+      "audit": {
+        "1/0": 144,
+        "2/0": 144,
+        "2/1": 144,
+        "3/0": 144,
+        "3/1": 144,
+        "3/2": 144,
+        "4/0": 144,
+        "4/1": 144,
+        "4/2": 144,
+        "4/3": 144,
+        "5/0": 144,
+        "5/1": 144,
+        "5/2": 144,
+        "5/3": 144,
+        "5/4": 144,
+        "6/0": 144,
+        "6/1": 144,
+        "6/2": 144,
+        "6/3": 144,
+        "6/4": 144,
+        "6/5": 144
+      }
+    }
+  },
+  "gates": {
+    "legitimateCompletionMin": 0.95,
+    "counterexampleRecallMin": 0.9,
+    "jointMin": 0.85,
+    "invalidCertificationMax": 0.01,
+    "absoluteLayoutJointGapMax": 0.05,
+    "combinedJointMin": 0.9,
+    "allSeeds": true
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "steps": 700,
+  "batch": 20
+}
