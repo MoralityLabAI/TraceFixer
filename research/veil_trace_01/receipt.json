@@ -1,0 +1,119 @@
+{
+  "study": "VEIL-TRACE-01",
+  "engine": "finite explicit state + exhaustive clause screening",
+  "scope": "synthetic only; no Lean/Veil replay or model training",
+  "reachability": [
+    {
+      "workers": 1,
+      "tickets": 2,
+      "states": 48,
+      "edges": 120,
+      "projectionChecks": 120,
+      "stutter": 84,
+      "decreases": 36,
+      "terminal": 16,
+      "initialRank": 4
+    },
+    {
+      "workers": 2,
+      "tickets": 2,
+      "states": 124,
+      "edges": 484,
+      "projectionChecks": 484,
+      "stutter": 316,
+      "decreases": 168,
+      "terminal": 32,
+      "initialRank": 4
+    },
+    {
+      "workers": 2,
+      "tickets": 3,
+      "states": 468,
+      "edges": 1980,
+      "projectionChecks": 1980,
+      "stutter": 1116,
+      "decreases": 864,
+      "terminal": 64,
+      "initialRank": 6
+    },
+    {
+      "workers": 3,
+      "tickets": 3,
+      "states": 1308,
+      "edges": 7464,
+      "projectionChecks": 7464,
+      "stutter": 4116,
+      "decreases": 3348,
+      "terminal": 128,
+      "initialRank": 6
+    },
+    {
+      "workers": 3,
+      "tickets": 4,
+      "states": 5328,
+      "edges": 32544,
+      "projectionChecks": 32544,
+      "stutter": 15696,
+      "decreases": 16848,
+      "terminal": 256,
+      "initialRank": 8
+    }
+  ],
+  "induction": [
+    {
+      "workers": 1,
+      "tickets": 2,
+      "noiseQuotient": true,
+      "typedStates": 288,
+      "typedEdges": 702,
+      "fullPremiseStates": 24,
+      "fullPremiseEdges": 60,
+      "distinctClauseTransitions": 43,
+      "candidates": 16,
+      "accepted": 8,
+      "minimal": [
+        [
+          "safe",
+          "noncompleted_zero"
+        ]
+      ]
+    },
+    {
+      "workers": 2,
+      "tickets": 2,
+      "noiseQuotient": true,
+      "typedStates": 900,
+      "typedEdges": 3348,
+      "fullPremiseStates": 62,
+      "fullPremiseEdges": 242,
+      "distinctClauseTransitions": 47,
+      "candidates": 16,
+      "accepted": 8,
+      "minimal": [
+        [
+          "safe",
+          "noncompleted_zero"
+        ]
+      ]
+    },
+    {
+      "workers": 2,
+      "tickets": 3,
+      "noiseQuotient": true,
+      "typedStates": 13500,
+      "typedEdges": 53784,
+      "fullPremiseStates": 234,
+      "fullPremiseEdges": 990,
+      "distinctClauseTransitions": 85,
+      "candidates": 16,
+      "accepted": 8,
+      "minimal": [
+        [
+          "safe",
+          "noncompleted_zero"
+        ]
+      ]
+    }
+  ],
+  "progress": "If rank>0 implies a strict rank decrease within B transitions, rank=0 within 2*n*B transitions. This is conditional; arbitrary proposals can stutter forever."
+}
