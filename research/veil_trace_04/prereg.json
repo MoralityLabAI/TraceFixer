@@ -1,0 +1,41 @@
+{
+  "study": "VEIL-TRACE-04",
+  "parent": "ba9603724ae7c5c6d7a2f49329988326410e58b5",
+  "scope": "offline CPU diagnostic; no language model, GPU or external actions",
+  "data": "unchanged VEIL-TRACE-03, 180/66/84 tasks, public family-disjoint splits",
+  "model": "candidate scorer, 32 public-text/structural features, 12 hidden units, shared tanh recurrence, 553 parameters including bias; actual count asserted in code",
+  "arms": [
+    {
+      "name": "one",
+      "trainDepth": 1,
+      "epochs": 12
+    },
+    {
+      "name": "four",
+      "trainDepth": 4,
+      "epochs": 12
+    },
+    {
+      "name": "four_budget",
+      "trainDepth": 4,
+      "epochs": 3
+    }
+  ],
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-8
+  },
+  "loss": "0.35*(-log P(valid)) + 0.65*(-log P(optimal)); per-task structurally legal candidate set; all labels from frozen train evaluator",
+  "metrics": "per-split/per-type valid and optimal top-1 accuracy; uniform structurally legal expected score, frozen initialization, existing heuristic; recurrence depth 1/2/4 evaluation; all seeds, no test-based model selection",
+  "features": "deterministic text hashes, candidate size, query type, lexical overlap; no family name, task id, answer labels or predicate execution during feature encoding",
+  "budget": "equal examples for one/four; four_budget has 1/4 examples, approximate recurrent-update budget match only; actual FLOPs not measured",
+  "gates": "remote replay exact JSON, train labels only, finite evaluator unchanged, malformed and leakage controls; no threshold for positive result; disclose negative or mixed results"
+}
