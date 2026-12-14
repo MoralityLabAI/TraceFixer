@@ -44,7 +44,7 @@ With four receipts, the two masked models certify all 288 first-defect cases inc
 
 ## Exploratory recovery after audit
 
-Expanded only fit single-defect cases across every position in one through four receipts. Repeated unchanged fit rows ten times to hold the original mutation/action distribution fixed, giving 66,000 multiset rows from the same 120 fit roots; identical 14,000 sampled updates/examples per seed (700 ×20). The existing audit was reused; these are exploratory results, not a new preregistered test. Only the masked relative unassisted architecture was rerun, with the same optimizer and seed list.
+Expanded only fit single-defect cases across every position in one through four receipts. Repeated unchanged fit rows ten times to hold the original mutation/action distribution fixed, giving 66,000 multiset rows from the same 120 fit roots; identical 700 optimizer updates and 14,000 sampled examples per seed (700 ×20). The existing audit was reused; these are exploratory results, not a new preregistered test. Only the masked relative unassisted architecture was rerun, with the same optimizer and seed list.
 
 | Seed | Original joint | Augmented joint | Invalid certs | Legitimate completion | Registered gates |
 |---|---:|---:|---:|---:|---|
