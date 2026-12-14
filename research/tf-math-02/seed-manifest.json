@@ -1,0 +1,34 @@
+{
+  "source": "b154913a88d0ddb3be7c74dc5aad592a6b0cf080",
+  "parent": "19c5214562a216988416a60de890fc9b41d5606d",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "steps": 420,
+  "batch": 24,
+  "heldout": [
+    "derivative",
+    "parallel",
+    "uniformity"
+  ],
+  "fitPrimes": [
+    3,
+    5,
+    7,
+    11
+  ],
+  "calPrimes": [
+    13,
+    17
+  ],
+  "auditPrimes": [
+    19,
+    23,
+    29,
+    31
+  ],
+  "runtime": "V8 tool isolate, Float64",
+  "confirmation": false
+}

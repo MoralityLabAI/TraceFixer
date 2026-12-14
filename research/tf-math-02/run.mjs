@@ -1,0 +1,3 @@
+import {readFileSync,writeFileSync} from "node:fs";
+const api=new Function(readFileSync(new URL("./core.js",import.meta.url),"utf8"))();
+if(process.argv[2]==="--export"){const p=process.argv[3];if(!p)throw Error("path required");writeFileSync(p,api.dataset().map(x=>JSON.stringify(x)).join("\n")+"\n",{flag:"wx"});}else{const actual=JSON.stringify(api.run(),null,2)+"\n";if(process.argv.includes("--check")){const recorded=JSON.parse(readFileSync(new URL("./receipt.json",import.meta.url),"utf8"));if(JSON.stringify(JSON.parse(actual))!==JSON.stringify(recorded))throw Error("receipt mismatch: compare runtime/math rounding");console.log("PASS: deterministic receipt replay");}else process.stdout.write(actual);}
