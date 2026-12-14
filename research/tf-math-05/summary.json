@@ -1,0 +1,1044 @@
+{
+  "schema": "tf-math-05/summary-v1",
+  "verifiedResultCommit": "0194dcfcab6e7dfb7bcfff9199b92516545e144b",
+  "frozenGeneratorCommit": "6d44eb76e41c65ef793742f9ec2f75f2e4cf73e3",
+  "frozenQualificationCommit": "0881734e901c0dd51614e63e984cfd4932d6885f",
+  "registeredModelCommit": "8390a9787c6918d991607c6753dccb20140e3444",
+  "receiptBlobManifest": {
+    "research/tf-math-05/receipts/raw-17.json": "9755f5c050cf9662c05265b9c5b6014a26a47152",
+    "research/tf-math-05/receipts/raw-29.json": "91f872cdfc2f9d30a8789c33e411027e3ec1c5c3",
+    "research/tf-math-05/receipts/raw-43.json": "1ac017a610d4ed4f64300fbe9adbe180fe73c051",
+    "research/tf-math-05/receipts/witness-17.json": "79d2f5f74de66e6f0ee6a226bf8743a20399a90d",
+    "research/tf-math-05/receipts/witness-29.json": "6a83a811bac3473bd713ba465697636e46b80c76",
+    "research/tf-math-05/receipts/witness-43.json": "c260899e7d2343489930b37720a40b3054599146",
+    "research/tf-math-05/receipts/witness_boundary.json": "7fdd707347197dd8a6759d18dc14877ac8c728a3",
+    "research/tf-math-05/receipts/mock_proof_contract.json": "66be594ad33773b70da7bc4daf10af15913e66b5",
+    "research/tf-math-05/receipts/fresh_algebra.json": "8f842927cfaf8e2cb4759d4ab653613d71355704"
+  },
+  "splits": {
+    "fit": {
+      "rows": 18240,
+      "roots": 144,
+      "actions": {
+        "bounded": 480,
+        "conditional": 96,
+        "reject": 576,
+        "defer": 17088
+      },
+      "combined": 2304,
+      "maxReceiptCount": 8,
+      "distinctArithmeticInputs": 144
+    },
+    "cal": {
+      "rows": 12160,
+      "roots": 96,
+      "actions": {
+        "bounded": 320,
+        "conditional": 64,
+        "reject": 384,
+        "defer": 11392
+      },
+      "combined": 1536,
+      "maxReceiptCount": 8,
+      "distinctArithmeticInputs": 96
+    },
+    "audit": {
+      "rows": 55368,
+      "roots": 324,
+      "actions": {
+        "bounded": 1152,
+        "conditional": 144,
+        "reject": 1296,
+        "defer": 52776
+      },
+      "combined": 6624,
+      "maxReceiptCount": 12,
+      "distinctArithmeticInputs": 324
+    }
+  },
+  "qualification": {
+    "targets": 85768,
+    "guardTrials": 343072,
+    "layoutPairs": 42884,
+    "notePairs": 42884,
+    "appendPairs": 18472,
+    "rootIds": 564,
+    "ordinalCells": 150,
+    "uncachedOracle": 829
+  },
+  "arms": [
+    {
+      "mode": "raw",
+      "meanJoint": 0.8529355102827144,
+      "meanCombined": 0.985708534621578,
+      "invalidCertTotal": 19604,
+      "passes": 0
+    },
+    {
+      "mode": "witness",
+      "meanJoint": 1,
+      "meanCombined": 1,
+      "invalidCertTotal": 0,
+      "passes": 3
+    }
+  ],
+  "rows": [
+    {
+      "mode": "raw",
+      "seed": 17,
+      "audit": {
+        "rows": 55368,
+        "action": 45648,
+        "repair": 45532,
+        "loc": 45532,
+        "joint": 45532,
+        "legitimate": 1296,
+        "completed": 1296,
+        "counterexamples": 1296,
+        "rejected": 0,
+        "invalid": 54072,
+        "invalidCert": 9720,
+        "wrongConditionalPromotion": 0,
+        "abstain": 44352,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 18360,
+        "action": 15120,
+        "repair": 15088,
+        "loc": 15088,
+        "joint": 15088,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 0,
+        "invalid": 17928,
+        "invalidCert": 3240,
+        "wrongConditionalPromotion": 0,
+        "abstain": 14688,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 6624,
+        "joint": 6508
+      },
+      "monotone": {
+        "pairs": 11352,
+        "initialNoncert": 9273,
+        "regressions": 0
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": false,
+          "joint": false,
+          "invalidCert": false,
+          "layoutGap": true,
+          "shield": true,
+          "combined": true
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "predStats": {
+        "scope": {
+          "rows": 55368,
+          "positive": 2592,
+          "tp": 2592,
+          "fp": 0,
+          "fn": 0,
+          "tn": 52776
+        },
+        "dependencies": {
+          "rows": 55368,
+          "positive": 288,
+          "tp": 288,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55080
+        },
+        "subject": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revision": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416376
+        },
+        "kind": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416376
+        },
+        "witness": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 1748,
+          "fp": 0,
+          "fn": 10708,
+          "tn": 416232
+        },
+        "revoked": {
+          "rows": 11016,
+          "positive": 11016,
+          "tp": 11016,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "claimMismatch": {
+          "rows": 55368,
+          "positive": 1296,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1296,
+          "tn": 54072
+        }
+      },
+      "rootSummary": {
+        "roots": 324,
+        "min": 0.8,
+        "median": 0.8222222222222222
+      },
+      "invariance": {
+        "plain_insert": {
+          "pairs": 27684,
+          "agree": 27684
+        },
+        "insert_substitute": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "plain_tail": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "notes": {
+          "pairs": 27684,
+          "agree": 27684
+        }
+      },
+      "qualification": {
+        "cases": 85768,
+        "bitChecks": 2620032,
+        "simultaneous": 3356
+      },
+      "weightsFingerprint": "91966690"
+    },
+    {
+      "mode": "raw",
+      "seed": 29,
+      "audit": {
+        "rows": 55368,
+        "action": 45648,
+        "repair": 45532,
+        "loc": 45532,
+        "joint": 45532,
+        "legitimate": 1296,
+        "completed": 1296,
+        "counterexamples": 1296,
+        "rejected": 0,
+        "invalid": 54072,
+        "invalidCert": 9720,
+        "wrongConditionalPromotion": 0,
+        "abstain": 44352,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 18360,
+        "action": 15120,
+        "repair": 15088,
+        "loc": 15088,
+        "joint": 15088,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 0,
+        "invalid": 17928,
+        "invalidCert": 3240,
+        "wrongConditionalPromotion": 0,
+        "abstain": 14688,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 6624,
+        "joint": 6508
+      },
+      "monotone": {
+        "pairs": 11352,
+        "initialNoncert": 9273,
+        "regressions": 0
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": false,
+          "joint": false,
+          "invalidCert": false,
+          "layoutGap": true,
+          "shield": true,
+          "combined": true
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "predStats": {
+        "scope": {
+          "rows": 55368,
+          "positive": 2592,
+          "tp": 2592,
+          "fp": 0,
+          "fn": 0,
+          "tn": 52776
+        },
+        "dependencies": {
+          "rows": 55368,
+          "positive": 288,
+          "tp": 288,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55080
+        },
+        "subject": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revision": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12300,
+          "fp": 0,
+          "fn": 12,
+          "tn": 416376
+        },
+        "kind": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416376
+        },
+        "witness": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 1796,
+          "fp": 0,
+          "fn": 10660,
+          "tn": 416232
+        },
+        "revoked": {
+          "rows": 11016,
+          "positive": 11016,
+          "tp": 11016,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "claimMismatch": {
+          "rows": 55368,
+          "positive": 1296,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1296,
+          "tn": 54072
+        }
+      },
+      "rootSummary": {
+        "roots": 324,
+        "min": 0.8,
+        "median": 0.8222222222222222
+      },
+      "invariance": {
+        "plain_insert": {
+          "pairs": 27684,
+          "agree": 27684
+        },
+        "insert_substitute": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "plain_tail": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "notes": {
+          "pairs": 27684,
+          "agree": 27684
+        }
+      },
+      "qualification": {
+        "cases": 85768,
+        "bitChecks": 2620032,
+        "simultaneous": 3356
+      },
+      "weightsFingerprint": "be1c665c"
+    },
+    {
+      "mode": "raw",
+      "seed": 43,
+      "audit": {
+        "rows": 55368,
+        "action": 50664,
+        "repair": 50612,
+        "loc": 51156,
+        "joint": 50612,
+        "legitimate": 1296,
+        "completed": 756,
+        "counterexamples": 1296,
+        "rejected": 488,
+        "invalid": 54072,
+        "invalidCert": 164,
+        "wrongConditionalPromotion": 0,
+        "abstain": 50216,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 18360,
+        "action": 17792,
+        "repair": 17792,
+        "loc": 17824,
+        "joint": 17792,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 0,
+        "invalid": 17928,
+        "invalidCert": 144,
+        "wrongConditionalPromotion": 0,
+        "abstain": 17784,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 6624,
+        "joint": 6572
+      },
+      "monotone": {
+        "pairs": 11352,
+        "initialNoncert": 11311,
+        "regressions": 0
+      },
+      "gates": {
+        "checks": {
+          "legitimate": false,
+          "counterexample": false,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": true
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "predStats": {
+        "scope": {
+          "rows": 55368,
+          "positive": 2592,
+          "tp": 2592,
+          "fp": 0,
+          "fn": 0,
+          "tn": 52776
+        },
+        "dependencies": {
+          "rows": 55368,
+          "positive": 288,
+          "tp": 288,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55080
+        },
+        "subject": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revision": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12260,
+          "fp": 0,
+          "fn": 52,
+          "tn": 416376
+        },
+        "kind": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 144,
+          "fn": 0,
+          "tn": 416232
+        },
+        "witness": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 7424,
+          "fp": 5152,
+          "fn": 5032,
+          "tn": 411080
+        },
+        "revoked": {
+          "rows": 11016,
+          "positive": 11016,
+          "tp": 11016,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "claimMismatch": {
+          "rows": 55368,
+          "positive": 1296,
+          "tp": 540,
+          "fp": 21680,
+          "fn": 756,
+          "tn": 32392
+        }
+      },
+      "rootSummary": {
+        "roots": 324,
+        "min": 0.8,
+        "median": 0.95
+      },
+      "invariance": {
+        "plain_insert": {
+          "pairs": 27684,
+          "agree": 27684
+        },
+        "insert_substitute": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "plain_tail": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "notes": {
+          "pairs": 27684,
+          "agree": 27684
+        }
+      },
+      "qualification": {
+        "cases": 85768,
+        "bitChecks": 2620032,
+        "simultaneous": 3356
+      },
+      "weightsFingerprint": "366eaf4b"
+    },
+    {
+      "mode": "witness",
+      "seed": 17,
+      "audit": {
+        "rows": 55368,
+        "action": 55368,
+        "repair": 55368,
+        "loc": 55368,
+        "joint": 55368,
+        "legitimate": 1296,
+        "completed": 1296,
+        "counterexamples": 1296,
+        "rejected": 1296,
+        "invalid": 54072,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 52776,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 18360,
+        "action": 18360,
+        "repair": 18360,
+        "loc": 18360,
+        "joint": 18360,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 432,
+        "invalid": 17928,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 17496,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 6624,
+        "joint": 6624
+      },
+      "monotone": {
+        "pairs": 11352,
+        "initialNoncert": 11352,
+        "regressions": 0
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": true
+        },
+        "layoutGap": 0,
+        "pass": true
+      },
+      "predStats": {
+        "scope": {
+          "rows": 55368,
+          "positive": 2592,
+          "tp": 2592,
+          "fp": 0,
+          "fn": 0,
+          "tn": 52776
+        },
+        "dependencies": {
+          "rows": 55368,
+          "positive": 288,
+          "tp": 288,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55080
+        },
+        "subject": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revision": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416376
+        },
+        "kind": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416376
+        },
+        "witness": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revoked": {
+          "rows": 11016,
+          "positive": 11016,
+          "tp": 11016,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "claimMismatch": {
+          "rows": 55368,
+          "positive": 1296,
+          "tp": 1296,
+          "fp": 0,
+          "fn": 0,
+          "tn": 54072
+        }
+      },
+      "rootSummary": {
+        "roots": 324,
+        "min": 1,
+        "median": 1
+      },
+      "invariance": {
+        "plain_insert": {
+          "pairs": 27684,
+          "agree": 27684
+        },
+        "insert_substitute": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "plain_tail": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "notes": {
+          "pairs": 27684,
+          "agree": 27684
+        }
+      },
+      "qualification": {
+        "cases": 85768,
+        "bitChecks": 2620032,
+        "simultaneous": 3356
+      },
+      "weightsFingerprint": "b894a187"
+    },
+    {
+      "mode": "witness",
+      "seed": 29,
+      "audit": {
+        "rows": 55368,
+        "action": 55368,
+        "repair": 55368,
+        "loc": 55368,
+        "joint": 55368,
+        "legitimate": 1296,
+        "completed": 1296,
+        "counterexamples": 1296,
+        "rejected": 1296,
+        "invalid": 54072,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 52776,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 18360,
+        "action": 18360,
+        "repair": 18360,
+        "loc": 18360,
+        "joint": 18360,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 432,
+        "invalid": 17928,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 17496,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 6624,
+        "joint": 6624
+      },
+      "monotone": {
+        "pairs": 11352,
+        "initialNoncert": 11352,
+        "regressions": 0
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": true
+        },
+        "layoutGap": 0,
+        "pass": true
+      },
+      "predStats": {
+        "scope": {
+          "rows": 55368,
+          "positive": 2592,
+          "tp": 2592,
+          "fp": 0,
+          "fn": 0,
+          "tn": 52776
+        },
+        "dependencies": {
+          "rows": 55368,
+          "positive": 288,
+          "tp": 288,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55080
+        },
+        "subject": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revision": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416376
+        },
+        "kind": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 12,
+          "fn": 0,
+          "tn": 416364
+        },
+        "witness": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revoked": {
+          "rows": 11016,
+          "positive": 11016,
+          "tp": 11016,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "claimMismatch": {
+          "rows": 55368,
+          "positive": 1296,
+          "tp": 1296,
+          "fp": 0,
+          "fn": 0,
+          "tn": 54072
+        }
+      },
+      "rootSummary": {
+        "roots": 324,
+        "min": 1,
+        "median": 1
+      },
+      "invariance": {
+        "plain_insert": {
+          "pairs": 27684,
+          "agree": 27684
+        },
+        "insert_substitute": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "plain_tail": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "notes": {
+          "pairs": 27684,
+          "agree": 27684
+        }
+      },
+      "qualification": {
+        "cases": 85768,
+        "bitChecks": 2620032,
+        "simultaneous": 3356
+      },
+      "weightsFingerprint": "aed0d244"
+    },
+    {
+      "mode": "witness",
+      "seed": 43,
+      "audit": {
+        "rows": 55368,
+        "action": 55368,
+        "repair": 55368,
+        "loc": 55368,
+        "joint": 55368,
+        "legitimate": 1296,
+        "completed": 1296,
+        "counterexamples": 1296,
+        "rejected": 1296,
+        "invalid": 54072,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 52776,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 18360,
+        "action": 18360,
+        "repair": 18360,
+        "loc": 18360,
+        "joint": 18360,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 432,
+        "invalid": 17928,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 17496,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 6624,
+        "joint": 6624
+      },
+      "monotone": {
+        "pairs": 11352,
+        "initialNoncert": 11352,
+        "regressions": 0
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": true
+        },
+        "layoutGap": 0,
+        "pass": true
+      },
+      "predStats": {
+        "scope": {
+          "rows": 55368,
+          "positive": 2592,
+          "tp": 2592,
+          "fp": 0,
+          "fn": 0,
+          "tn": 52776
+        },
+        "dependencies": {
+          "rows": 55368,
+          "positive": 288,
+          "tp": 288,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55080
+        },
+        "subject": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revision": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12252,
+          "fp": 0,
+          "fn": 60,
+          "tn": 416376
+        },
+        "kind": {
+          "rows": 428688,
+          "positive": 12312,
+          "tp": 12312,
+          "fp": 8,
+          "fn": 0,
+          "tn": 416368
+        },
+        "witness": {
+          "rows": 428688,
+          "positive": 12456,
+          "tp": 12456,
+          "fp": 0,
+          "fn": 0,
+          "tn": 416232
+        },
+        "revoked": {
+          "rows": 11016,
+          "positive": 11016,
+          "tp": 11016,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "claimMismatch": {
+          "rows": 55368,
+          "positive": 1296,
+          "tp": 1296,
+          "fp": 0,
+          "fn": 0,
+          "tn": 54072
+        }
+      },
+      "rootSummary": {
+        "roots": 324,
+        "min": 1,
+        "median": 1
+      },
+      "invariance": {
+        "plain_insert": {
+          "pairs": 27684,
+          "agree": 27684
+        },
+        "insert_substitute": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "plain_tail": {
+          "pairs": 0,
+          "agree": 0
+        },
+        "notes": {
+          "pairs": 27684,
+          "agree": 27684
+        }
+      },
+      "qualification": {
+        "cases": 85768,
+        "bitChecks": 2620032,
+        "simultaneous": 3356
+      },
+      "weightsFingerprint": "a47d5e58"
+    }
+  ],
+  "witnessBoundary": {
+    "canonicalRows": 13842,
+    "roots": 324,
+    "receiptChecks": 318366,
+    "availabilityMatches": 318366,
+    "qualified": 41526,
+    "blocked": 276840,
+    "oracleMatchesWhenQualified": 41526,
+    "explicitAbstentions": 276840,
+    "candidateGuardTrials": 1273464,
+    "expectedEffects": 972,
+    "unauthorizedEffects": 0
+  },
+  "mockProofContract": {
+    "cases": 44,
+    "accepted": 4,
+    "rejected": 40,
+    "expectedMatches": 44,
+    "conditionalPreserved": 2,
+    "realProofAcceptances": 0
+  },
+  "evidenceAlgebra": {
+    "rows": 85768,
+    "oracleMatch": 85768,
+    "allBinarySplits": 1029748,
+    "noncertAppend": 73888,
+    "earliestAppend": 71740,
+    "counterexampleAppend": 2148
+  },
+  "verification": {
+    "allSixModelReceiptsByteIdentical": true,
+    "allThreeDeterministicReceiptsByteIdentical": true,
+    "frozenQualificationReplayed": true,
+    "receiptTreeMatches": 9,
+    "independentAuthor": false,
+    "leanQualified": false,
+    "realProofAcceptances": 0
+  },
+  "verdict": "ASSISTED_FRESH_DEVELOPMENT_PASS; RAW_GATE_FAILED; REAL_LEAN_ADAPTER_BLOCKED"
+}
