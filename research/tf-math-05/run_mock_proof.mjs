@@ -1,0 +1,2 @@
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");const p=new Function(read("./mock_proof_contract.js"))()();const actual=JSON.stringify(p.run(),null,2)+"\n";if(process.argv.includes("--check")){if(actual!==read("./receipts/mock_proof_contract.json"))throw Error("receipt mismatch");console.log("PASS mock proof contract");}else process.stdout.write(actual);
