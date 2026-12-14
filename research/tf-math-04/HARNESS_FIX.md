@@ -1,0 +1,2 @@
+# Pre-training harness fix
+The first baseline run failed `note pair`: TF-MATH-03's evaluator grouped notes by root/variant/layout, which merges TF-MATH-04's different receipt counts and defect ordinals. The loader now uses the frozen case key plus layout. Exact string replacement affects only evaluator grouping; model features, gradients, sampling, architecture, frozen cases, targets, and gates are unchanged. No training had occurred. Original failure and fix are preserved.
