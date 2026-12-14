@@ -224,3 +224,5 @@ if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===mod
   }
   fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");
 }
+
+if(typeof module!=="undefined")module.exports={spec,compile,scoreTask,build,splitFamilies};
