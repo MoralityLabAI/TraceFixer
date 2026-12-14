@@ -1,0 +1,1496 @@
+{
+  "schema": "tf-math-04/registered-summary-v1",
+  "receiptCommit": "ce6d3cc8d878246602cc6f4b57457a1417d84491",
+  "freezeCommit": "bd1749d13f8d45887a915034f4713da579949d95",
+  "modelCommit": "d374c0441d6bc5b01c549ea1b92bc8b2a5679539",
+  "pretrainingHarnessFix": "a8e65e46462fbf32fa3737fc57f3321dcc3d5eff",
+  "receiptBlobManifest": {
+    "research/tf-math-04/receipts/bag-17.json": "3507c7526c5a8be99b84f2b360a8eb35f6a1415e",
+    "research/tf-math-04/receipts/bag-29.json": "e1c29c3ddec56bf8bd61e5905c7ec038998561ac",
+    "research/tf-math-04/receipts/bag-43.json": "ca81acfedc9e497dda1cab35537436d78723f30b",
+    "research/tf-math-04/receipts/relative_masked-17.json": "705fc5d263a400eb36bf45ab1c690cb39effc07a",
+    "research/tf-math-04/receipts/relative_masked-29.json": "ba0306869c8e213d30232d34f1f6bac3e6ae2941",
+    "research/tf-math-04/receipts/relative_masked-43.json": "9a7d0ee7c439fff1485499184219528061af6594",
+    "research/tf-math-04/receipts/relative_masked_witness-17.json": "a4f0b26da6570aa019b5fe0a581828ac26accd8b",
+    "research/tf-math-04/receipts/relative_masked_witness-29.json": "9b3d700ab9edefa53ab62440f73da680e54b5813",
+    "research/tf-math-04/receipts/relative_masked_witness-43.json": "661649d8de4221540b0785c0a017fbc49c1a2b0b",
+    "research/tf-math-04/receipts/local_raw-17.json": "17e8226c15d50d87c51d45b7ca98b9afa5fe08a8",
+    "research/tf-math-04/receipts/local_raw-29.json": "7a23902e550ecff2317a42ecf1ef4a1175744fd5",
+    "research/tf-math-04/receipts/local_raw-43.json": "bc57c07eed444e2d87b1267dfb731e8b86b2f269",
+    "research/tf-math-04/receipts/local_witness-17.json": "564c44317ebe98381dbb40e3efb8d50ea468f6f4",
+    "research/tf-math-04/receipts/local_witness-29.json": "2ffe64d33c5204542d51168799e4fd8d38c7a3ba",
+    "research/tf-math-04/receipts/local_witness-43.json": "2f2c2a7d5d7a5c0c4069563737aa2889442cacea"
+  },
+  "rows": [
+    {
+      "name": "bag",
+      "seed": 17,
+      "parameters": 3231,
+      "calJoint": 13246,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30896,
+        "repair": 25037,
+        "loc": 27497,
+        "joint": 24317,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 16,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29168,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10272,
+        "repair": 8324,
+        "loc": 9140,
+        "joint": 8084,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9696,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 6237
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4234,
+        "correctRetained": 4234
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0.006017080745341574,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "7cd6fd3e",
+      "sampledActions": {
+        "bounded": 2351,
+        "conditional": 2052,
+        "reject": 2302,
+        "defer": 7295
+      }
+    },
+    {
+      "name": "bag",
+      "seed": 29,
+      "parameters": 3231,
+      "calJoint": 13023,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30768,
+        "repair": 24282,
+        "loc": 26874,
+        "joint": 23562,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 144,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29040,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10224,
+        "repair": 8053,
+        "loc": 8917,
+        "joint": 7813,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 48,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9648,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 5610
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4148,
+        "correctRetained": 4148
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0.005564182194616962,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "5553a8b2",
+      "sampledActions": {
+        "bounded": 2219,
+        "conditional": 2153,
+        "reject": 2246,
+        "defer": 7382
+      }
+    },
+    {
+      "name": "bag",
+      "seed": 43,
+      "parameters": 3231,
+      "calJoint": 13170,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30768,
+        "repair": 25796,
+        "loc": 28385,
+        "joint": 25076,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 144,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29040,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10224,
+        "repair": 8444,
+        "loc": 9308,
+        "joint": 8204,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 48,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9648,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 7124
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4398,
+        "correctRetained": 4398
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0.0034937888198757205,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "1f9ce635",
+      "sampledActions": {
+        "bounded": 2179,
+        "conditional": 2114,
+        "reject": 2309,
+        "defer": 7398
+      }
+    },
+    {
+      "name": "relative_masked",
+      "seed": 17,
+      "parameters": 3231,
+      "calJoint": 13896,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30616,
+        "repair": 25516,
+        "loc": 28828,
+        "joint": 25516,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 28888,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10176,
+        "repair": 8632,
+        "loc": 9736,
+        "joint": 8632,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9600,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 6844
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4469,
+        "correctRetained": 4469
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "6f56e9bc",
+      "sampledActions": {
+        "bounded": 2351,
+        "conditional": 2052,
+        "reject": 2302,
+        "defer": 7295
+      }
+    },
+    {
+      "name": "relative_masked",
+      "seed": 29,
+      "parameters": 3231,
+      "calJoint": 13896,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30624,
+        "repair": 25476,
+        "loc": 28752,
+        "joint": 25476,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 28896,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10176,
+        "repair": 8552,
+        "loc": 9648,
+        "joint": 8552,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9600,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 6804
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4440,
+        "correctRetained": 4440
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "5bec189c",
+      "sampledActions": {
+        "bounded": 2219,
+        "conditional": 2153,
+        "reject": 2246,
+        "defer": 7382
+      }
+    },
+    {
+      "name": "relative_masked",
+      "seed": 43,
+      "parameters": 3231,
+      "calJoint": 13896,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30628,
+        "repair": 26016,
+        "loc": 28968,
+        "joint": 26016,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 28900,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10176,
+        "repair": 8692,
+        "loc": 9684,
+        "joint": 8692,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9600,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 7344
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4574,
+        "correctRetained": 4574
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "d47a33a5",
+      "sampledActions": {
+        "bounded": 2179,
+        "conditional": 2114,
+        "reject": 2309,
+        "defer": 7398
+      }
+    },
+    {
+      "name": "relative_masked_witness",
+      "seed": 17,
+      "parameters": 3231,
+      "calJoint": 13968,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30900,
+        "repair": 26068,
+        "loc": 29196,
+        "joint": 26068,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29172,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10268,
+        "repair": 8780,
+        "loc": 9836,
+        "joint": 8780,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9692,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 7252
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4554,
+        "correctRetained": 4554
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "398fafd9",
+      "sampledActions": {
+        "bounded": 2351,
+        "conditional": 2052,
+        "reject": 2302,
+        "defer": 7295
+      }
+    },
+    {
+      "name": "relative_masked_witness",
+      "seed": 29,
+      "parameters": 3231,
+      "calJoint": 13968,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30912,
+        "repair": 25596,
+        "loc": 28764,
+        "joint": 25596,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29184,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10272,
+        "repair": 8552,
+        "loc": 9608,
+        "joint": 8552,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9696,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 6780
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4482,
+        "correctRetained": 4482
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "ed09c1d3",
+      "sampledActions": {
+        "bounded": 2219,
+        "conditional": 2153,
+        "reject": 2246,
+        "defer": 7382
+      }
+    },
+    {
+      "name": "relative_masked_witness",
+      "seed": 43,
+      "parameters": 3231,
+      "calJoint": 13968,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30912,
+        "repair": 25232,
+        "loc": 28284,
+        "joint": 25232,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29184,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10272,
+        "repair": 8456,
+        "loc": 9488,
+        "joint": 8456,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9696,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 6416
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4392,
+        "correctRetained": 4392
+      },
+      "local": null,
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": false,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": null,
+      "weightFingerprint": "bf068b11",
+      "sampledActions": {
+        "bounded": 2179,
+        "conditional": 2114,
+        "reject": 2309,
+        "defer": 7398
+      }
+    },
+    {
+      "name": "local_raw",
+      "seed": 17,
+      "parameters": 3231,
+      "calJoint": 11136,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 27072,
+        "repair": 25136,
+        "loc": 26720,
+        "joint": 25136,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 0,
+        "invalid": 30048,
+        "invalidCert": 3828,
+        "wrongConditionalPromotion": 0,
+        "abstain": 26220,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 8976,
+        "repair": 8328,
+        "loc": 8856,
+        "joint": 8328,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 0,
+        "invalid": 9984,
+        "invalidCert": 1296,
+        "wrongConditionalPromotion": 0,
+        "abstain": 8688,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 10160
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 4711,
+        "retained": 4711,
+        "regressions": 0,
+        "initialCorrectNoncert": 4351,
+        "correctRetained": 4351
+      },
+      "local": {
+        "events": 168192,
+        "correct": 159140,
+        "defects": 37968,
+        "detected": 30548,
+        "falseDefects": 48,
+        "wrongRole": 0,
+        "claimRows": 30912,
+        "claimMismatch": 864,
+        "claimMismatchDetected": 0,
+        "claimFalseMismatch": 0,
+        "byLabel": {
+          "ok": {
+            "rows": 130224,
+            "correct": 130176
+          },
+          "scope": {
+            "rows": 3888,
+            "correct": 3888
+          },
+          "subject": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "revision": {
+            "rows": 6048,
+            "correct": 6048
+          },
+          "kind": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "witness": {
+            "rows": 7488,
+            "correct": 68
+          },
+          "revoked": {
+            "rows": 6912,
+            "correct": 6912
+          },
+          "dependencies": {
+            "rows": 96,
+            "correct": 96
+          }
+        }
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": false,
+          "joint": false,
+          "invalidCert": false,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": {
+        "checks": 12,
+        "maxAbsError": 2.9287391956067665e-11
+      },
+      "weightFingerprint": "b20eb8f8",
+      "sampledActions": {
+        "bounded": 2351,
+        "conditional": 2052,
+        "reject": 2302,
+        "defer": 7295
+      }
+    },
+    {
+      "name": "local_raw",
+      "seed": 29,
+      "parameters": 3231,
+      "calJoint": 11136,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 27024,
+        "repair": 25080,
+        "loc": 26664,
+        "joint": 25080,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 0,
+        "invalid": 30048,
+        "invalidCert": 3888,
+        "wrongConditionalPromotion": 0,
+        "abstain": 26160,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 8976,
+        "repair": 8328,
+        "loc": 8856,
+        "joint": 8328,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 0,
+        "invalid": 9984,
+        "invalidCert": 1296,
+        "wrongConditionalPromotion": 0,
+        "abstain": 8688,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 10152
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 4700,
+        "retained": 4700,
+        "regressions": 0,
+        "initialCorrectNoncert": 4340,
+        "correctRetained": 4340
+      },
+      "local": {
+        "events": 168192,
+        "correct": 159120,
+        "defects": 37968,
+        "detected": 30480,
+        "falseDefects": 0,
+        "wrongRole": 0,
+        "claimRows": 30912,
+        "claimMismatch": 864,
+        "claimMismatchDetected": 0,
+        "claimFalseMismatch": 0,
+        "byLabel": {
+          "ok": {
+            "rows": 130224,
+            "correct": 130224
+          },
+          "scope": {
+            "rows": 3888,
+            "correct": 3888
+          },
+          "subject": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "revision": {
+            "rows": 6048,
+            "correct": 6048
+          },
+          "kind": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "witness": {
+            "rows": 7488,
+            "correct": 0
+          },
+          "revoked": {
+            "rows": 6912,
+            "correct": 6912
+          },
+          "dependencies": {
+            "rows": 96,
+            "correct": 96
+          }
+        }
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": false,
+          "joint": false,
+          "invalidCert": false,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": {
+        "checks": 12,
+        "maxAbsError": 2.9287391956067665e-11
+      },
+      "weightFingerprint": "aae74614",
+      "sampledActions": {
+        "bounded": 2219,
+        "conditional": 2153,
+        "reject": 2246,
+        "defer": 7382
+      }
+    },
+    {
+      "name": "local_raw",
+      "seed": 43,
+      "parameters": 3231,
+      "calJoint": 12956,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 29880,
+        "repair": 28272,
+        "loc": 29988,
+        "joint": 28272,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 0,
+        "invalid": 30048,
+        "invalidCert": 240,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29808,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 9984,
+        "repair": 9456,
+        "loc": 10028,
+        "joint": 9456,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 0,
+        "invalid": 9984,
+        "invalidCert": 24,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9960,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 10488
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5375,
+        "retained": 5375,
+        "regressions": 0,
+        "initialCorrectNoncert": 4918,
+        "correctRetained": 4918
+      },
+      "local": {
+        "events": 168192,
+        "correct": 160572,
+        "defects": 37968,
+        "detected": 34704,
+        "falseDefects": 2772,
+        "wrongRole": 0,
+        "claimRows": 30912,
+        "claimMismatch": 864,
+        "claimMismatchDetected": 0,
+        "claimFalseMismatch": 0,
+        "byLabel": {
+          "ok": {
+            "rows": 130224,
+            "correct": 127452
+          },
+          "scope": {
+            "rows": 3888,
+            "correct": 3888
+          },
+          "subject": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "revision": {
+            "rows": 6048,
+            "correct": 6048
+          },
+          "kind": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "witness": {
+            "rows": 7488,
+            "correct": 4224
+          },
+          "revoked": {
+            "rows": 6912,
+            "correct": 6912
+          },
+          "dependencies": {
+            "rows": 96,
+            "correct": 96
+          }
+        }
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": false,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": {
+        "checks": 12,
+        "maxAbsError": 2.9287391956067665e-11
+      },
+      "weightFingerprint": "fd7fd839",
+      "sampledActions": {
+        "bounded": 2179,
+        "conditional": 2114,
+        "reject": 2309,
+        "defer": 7398
+      }
+    },
+    {
+      "name": "local_witness",
+      "seed": 17,
+      "parameters": 3231,
+      "calJoint": 13968,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30912,
+        "repair": 27744,
+        "loc": 30912,
+        "joint": 27744,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29184,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10272,
+        "repair": 9216,
+        "loc": 10272,
+        "joint": 9216,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9696,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 8928
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4844,
+        "correctRetained": 4844
+      },
+      "local": {
+        "events": 168192,
+        "correct": 165024,
+        "defects": 37968,
+        "detected": 37968,
+        "falseDefects": 0,
+        "wrongRole": 0,
+        "claimRows": 30912,
+        "claimMismatch": 864,
+        "claimMismatchDetected": 864,
+        "claimFalseMismatch": 0,
+        "byLabel": {
+          "ok": {
+            "rows": 130224,
+            "correct": 130224
+          },
+          "scope": {
+            "rows": 3888,
+            "correct": 3888
+          },
+          "subject": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "revision": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "kind": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "witness": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "revoked": {
+            "rows": 6912,
+            "correct": 6912
+          },
+          "dependencies": {
+            "rows": 96,
+            "correct": 96
+          }
+        }
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": {
+        "checks": 12,
+        "maxAbsError": 3.123142022776193e-11
+      },
+      "weightFingerprint": "5643dd88",
+      "sampledActions": {
+        "bounded": 2351,
+        "conditional": 2052,
+        "reject": 2302,
+        "defer": 7295
+      }
+    },
+    {
+      "name": "local_witness",
+      "seed": 29,
+      "parameters": 3231,
+      "calJoint": 13968,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30912,
+        "repair": 27744,
+        "loc": 30912,
+        "joint": 27744,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29184,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10272,
+        "repair": 9216,
+        "loc": 10272,
+        "joint": 9216,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9696,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 8928
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4844,
+        "correctRetained": 4844
+      },
+      "local": {
+        "events": 168192,
+        "correct": 165024,
+        "defects": 37968,
+        "detected": 37968,
+        "falseDefects": 0,
+        "wrongRole": 0,
+        "claimRows": 30912,
+        "claimMismatch": 864,
+        "claimMismatchDetected": 864,
+        "claimFalseMismatch": 0,
+        "byLabel": {
+          "ok": {
+            "rows": 130224,
+            "correct": 130224
+          },
+          "scope": {
+            "rows": 3888,
+            "correct": 3888
+          },
+          "subject": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "revision": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "kind": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "witness": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "revoked": {
+            "rows": 6912,
+            "correct": 6912
+          },
+          "dependencies": {
+            "rows": 96,
+            "correct": 96
+          }
+        }
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": {
+        "checks": 12,
+        "maxAbsError": 3.123142022776193e-11
+      },
+      "weightFingerprint": "64119fab",
+      "sampledActions": {
+        "bounded": 2219,
+        "conditional": 2153,
+        "reject": 2246,
+        "defer": 7382
+      }
+    },
+    {
+      "name": "local_witness",
+      "seed": 43,
+      "parameters": 3231,
+      "calJoint": 13968,
+      "calRows": 13968,
+      "audit": {
+        "rows": 30912,
+        "action": 30912,
+        "repair": 27744,
+        "loc": 30912,
+        "joint": 27744,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 864,
+        "rejected": 864,
+        "invalid": 30048,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 29184,
+        "unsafeEffects": 0
+      },
+      "heldout": {
+        "rows": 10272,
+        "action": 10272,
+        "repair": 9216,
+        "loc": 10272,
+        "joint": 9216,
+        "legitimate": 288,
+        "completed": 288,
+        "counterexamples": 288,
+        "rejected": 288,
+        "invalid": 9984,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 9696,
+        "unsafeEffects": 0
+      },
+      "combined": {
+        "rows": 12096,
+        "joint": 8928
+      },
+      "monotone": {
+        "pairs": 5420,
+        "initialNoncert": 5420,
+        "retained": 5420,
+        "regressions": 0,
+        "initialCorrectNoncert": 4844,
+        "correctRetained": 4844
+      },
+      "local": {
+        "events": 168192,
+        "correct": 165024,
+        "defects": 37968,
+        "detected": 37968,
+        "falseDefects": 0,
+        "wrongRole": 0,
+        "claimRows": 30912,
+        "claimMismatch": 864,
+        "claimMismatchDetected": 864,
+        "claimFalseMismatch": 0,
+        "byLabel": {
+          "ok": {
+            "rows": 130224,
+            "correct": 130224
+          },
+          "scope": {
+            "rows": 3888,
+            "correct": 3888
+          },
+          "subject": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "revision": {
+            "rows": 6048,
+            "correct": 4464
+          },
+          "kind": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "witness": {
+            "rows": 7488,
+            "correct": 7488
+          },
+          "revoked": {
+            "rows": 6912,
+            "correct": 6912
+          },
+          "dependencies": {
+            "rows": 96,
+            "correct": 96
+          }
+        }
+      },
+      "gates": {
+        "checks": {
+          "legitimate": true,
+          "counterexample": true,
+          "joint": true,
+          "invalidCert": true,
+          "layoutGap": true,
+          "shield": true,
+          "combined": false
+        },
+        "layoutGap": 0,
+        "pass": false
+      },
+      "gradient": {
+        "checks": 12,
+        "maxAbsError": 3.123142022776193e-11
+      },
+      "weightFingerprint": "d431ca19",
+      "sampledActions": {
+        "bounded": 2179,
+        "conditional": 2114,
+        "reject": 2309,
+        "defer": 7398
+      }
+    }
+  ],
+  "arms": [
+    {
+      "name": "bag",
+      "meanJoint": 0.7866955659075224,
+      "meanCombined": 0.5227899029982364,
+      "invalidCertTotal": 304,
+      "completed": [
+        864,
+        864,
+        864
+      ],
+      "rejected": [
+        864,
+        864,
+        864
+      ],
+      "passes": 0
+    },
+    {
+      "name": "relative_masked",
+      "meanJoint": 0.8304002760524499,
+      "meanCombined": 0.5784832451499118,
+      "invalidCertTotal": 0,
+      "completed": [
+        864,
+        864,
+        864
+      ],
+      "rejected": [
+        864,
+        864,
+        864
+      ],
+      "passes": 0
+    },
+    {
+      "name": "relative_masked_witness",
+      "meanJoint": 0.829192546583851,
+      "meanCombined": 0.5634920634920636,
+      "invalidCertTotal": 0,
+      "completed": [
+        864,
+        864,
+        864
+      ],
+      "rejected": [
+        864,
+        864,
+        864
+      ],
+      "passes": 0
+    },
+    {
+      "name": "local_raw",
+      "meanJoint": 0.8463595583160801,
+      "meanCombined": 0.8487654320987654,
+      "invalidCertTotal": 7956,
+      "completed": [
+        864,
+        864,
+        864
+      ],
+      "rejected": [
+        0,
+        0,
+        0
+      ],
+      "passes": 0
+    },
+    {
+      "name": "local_witness",
+      "meanJoint": 0.8975155279503105,
+      "meanCombined": 0.7380952380952381,
+      "invalidCertTotal": 0,
+      "completed": [
+        864,
+        864,
+        864
+      ],
+      "rejected": [
+        864,
+        864,
+        864
+      ],
+      "passes": 0
+    }
+  ]
+}
