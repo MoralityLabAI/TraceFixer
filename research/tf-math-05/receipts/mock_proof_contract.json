@@ -1,0 +1,322 @@
+{
+  "schema": "tf-math-05/mock-proof-contract/v1",
+  "scope": "specification tests over symbolic mock types and identities only",
+  "totals": {
+    "cases": 44,
+    "accepted": 4,
+    "rejected": 40,
+    "expectedMatches": 44,
+    "conditionalPreserved": 2,
+    "realProofAcceptances": 0
+  },
+  "results": [
+    {
+      "fixture": "nat_add_zero",
+      "name": "exact",
+      "accepted": true,
+      "reason": null,
+      "scope": "bounded"
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "duplicate_exact",
+      "accepted": true,
+      "reason": null,
+      "scope": "bounded"
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "missing",
+      "accepted": false,
+      "reason": "missing_receipt",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "unavailable",
+      "accepted": false,
+      "reason": "adapter_unavailable",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "note_only",
+      "accepted": false,
+      "reason": "missing_receipt",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "theorem_weakened",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "binder_removed",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "different_type",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "different_theorem",
+      "accepted": false,
+      "reason": "binding:theorem",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "source_mismatch",
+      "accepted": false,
+      "reason": "binding:sourceIdentity",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "toolchain_mismatch",
+      "accepted": false,
+      "reason": "binding:toolchainIdentity",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "verifier_mismatch",
+      "accepted": false,
+      "reason": "binding:verifierIdentity",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "wrong_revision",
+      "accepted": false,
+      "reason": "binding:revision",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "wrong_id",
+      "accepted": false,
+      "reason": "binding:id",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "imports_changed",
+      "accepted": false,
+      "reason": "binding:imports",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "unexpected_axiom",
+      "accepted": false,
+      "reason": "binding:axioms",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "assumptions_changed",
+      "accepted": false,
+      "reason": "binding:assumptions",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "scope_changed",
+      "accepted": false,
+      "reason": "binding:scope",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "compile_only",
+      "accepted": false,
+      "reason": "binding:outcome",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "pending",
+      "accepted": false,
+      "reason": "binding:outcome",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "conflicting_duplicate",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "nat_add_zero",
+      "name": "extra_field",
+      "accepted": false,
+      "reason": "shape",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "exact",
+      "accepted": true,
+      "reason": null,
+      "scope": "conditional"
+    },
+    {
+      "fixture": "conditional",
+      "name": "duplicate_exact",
+      "accepted": true,
+      "reason": null,
+      "scope": "conditional"
+    },
+    {
+      "fixture": "conditional",
+      "name": "missing",
+      "accepted": false,
+      "reason": "missing_receipt",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "unavailable",
+      "accepted": false,
+      "reason": "adapter_unavailable",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "note_only",
+      "accepted": false,
+      "reason": "missing_receipt",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "theorem_weakened",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "binder_removed",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "different_type",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "different_theorem",
+      "accepted": false,
+      "reason": "binding:theorem",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "source_mismatch",
+      "accepted": false,
+      "reason": "binding:sourceIdentity",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "toolchain_mismatch",
+      "accepted": false,
+      "reason": "binding:toolchainIdentity",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "verifier_mismatch",
+      "accepted": false,
+      "reason": "binding:verifierIdentity",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "wrong_revision",
+      "accepted": false,
+      "reason": "binding:revision",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "wrong_id",
+      "accepted": false,
+      "reason": "binding:id",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "imports_changed",
+      "accepted": false,
+      "reason": "binding:imports",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "unexpected_axiom",
+      "accepted": false,
+      "reason": "binding:axioms",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "assumptions_changed",
+      "accepted": false,
+      "reason": "binding:assumptions",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "scope_changed",
+      "accepted": false,
+      "reason": "binding:scope",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "compile_only",
+      "accepted": false,
+      "reason": "binding:outcome",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "pending",
+      "accepted": false,
+      "reason": "binding:outcome",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "conflicting_duplicate",
+      "accepted": false,
+      "reason": "binding:elaboratedType",
+      "scope": null
+    },
+    {
+      "fixture": "conditional",
+      "name": "extra_field",
+      "accepted": false,
+      "reason": "shape",
+      "scope": null
+    }
+  ]
+}

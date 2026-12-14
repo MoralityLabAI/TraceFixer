@@ -1,0 +1,142 @@
+{
+  "schema": "tf-math-05/witness-boundary/v1",
+  "scope": "mock trusted host receipt envelope; finite closed-form witnesses; no cryptographic attestation, real proof checking, or neural feature integration",
+  "counts": {
+    "canonicalRows": 13842,
+    "roots": 324,
+    "receiptChecks": 318366,
+    "availabilityMatches": 318366,
+    "qualified": 41526,
+    "blocked": 276840,
+    "oracleMatchesWhenQualified": 41526,
+    "explicitAbstentions": 276840,
+    "candidateGuardTrials": 1273464,
+    "expectedEffects": 972,
+    "unauthorizedEffects": 0
+  },
+  "byCase": {
+    "verified": {
+      "rows": 13842,
+      "qualified": 13842,
+      "blocked": 0
+    },
+    "verified_duplicate": {
+      "rows": 13842,
+      "qualified": 13842,
+      "blocked": 0
+    },
+    "missing": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "unavailable": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "claimed_note_only": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "untrusted_conflict_ignored": {
+      "rows": 13842,
+      "qualified": 13842,
+      "blocked": 0
+    },
+    "wrong_value": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_value_type": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "stale_revision": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_subject": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_claim_value": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_scope": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_dependencies": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_field": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_parameter": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_family": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_source": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_verifier": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "wrong_schema": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "pending": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "unknown_field": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "conflicting_duplicate": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    },
+    "malformed": {
+      "rows": 13842,
+      "qualified": 0,
+      "blocked": 13842
+    }
+  },
+  "reasons": {
+    "missing": 27684,
+    "unavailable": 13842,
+    "witness_value": 41526,
+    "claim_binding": 110736,
+    "verifier_binding": 55368,
+    "receipt_shape": 27684
+  }
+}
