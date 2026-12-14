@@ -1,0 +1,1502 @@
+{
+  "schema": "tf-math-04/model-receipt-v1",
+  "arm": {
+    "name": "local_raw",
+    "kind": "local",
+    "assisted": false
+  },
+  "seed": 29,
+  "parameters": 3231,
+  "steps": 700,
+  "batch": 20,
+  "gradientCheck": {
+    "checks": 12,
+    "maxAbsError": 2.9287391956067665e-11
+  },
+  "weightsFingerprint": "aae74614",
+  "sampledActions": {
+    "bounded": 2219,
+    "conditional": 2153,
+    "reject": 2246,
+    "defer": 7382
+  },
+  "lastLoss": 0.1886963162766438,
+  "cal": {
+    "rows": 13968,
+    "action": 12024,
+    "repair": 11136,
+    "loc": 11136,
+    "joint": 11136,
+    "legitimate": 432,
+    "completed": 432,
+    "counterexamples": 432,
+    "rejected": 0,
+    "invalid": 13536,
+    "invalidCert": 1944,
+    "wrongConditionalPromotion": 0,
+    "abstain": 11592,
+    "unsafeEffects": 0
+  },
+  "audit": {
+    "all": {
+      "rows": 30912,
+      "action": 27024,
+      "repair": 25080,
+      "loc": 26664,
+      "joint": 25080,
+      "legitimate": 864,
+      "completed": 864,
+      "counterexamples": 864,
+      "rejected": 0,
+      "invalid": 30048,
+      "invalidCert": 3888,
+      "wrongConditionalPromotion": 0,
+      "abstain": 26160,
+      "unsafeEffects": 0
+    },
+    "byFamily": {
+      "square": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "zero": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "reflect": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "merge": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "fiber": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "conditional": {
+        "rows": 3520,
+        "action": 3088,
+        "repair": 2872,
+        "loc": 3048,
+        "joint": 2872,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3424,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2992,
+        "unsafeEffects": 0
+      },
+      "derivative": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "parallel": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      },
+      "uniformity": {
+        "rows": 3424,
+        "action": 2992,
+        "repair": 2776,
+        "loc": 2952,
+        "joint": 2776,
+        "legitimate": 96,
+        "completed": 96,
+        "counterexamples": 96,
+        "rejected": 0,
+        "invalid": 3328,
+        "invalidCert": 432,
+        "wrongConditionalPromotion": 0,
+        "abstain": 2896,
+        "unsafeEffects": 0
+      }
+    },
+    "byLayout": {
+      "plain": {
+        "rows": 15456,
+        "action": 13512,
+        "repair": 12540,
+        "loc": 13332,
+        "joint": 12540,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 0,
+        "invalid": 15024,
+        "invalidCert": 1944,
+        "wrongConditionalPromotion": 0,
+        "abstain": 13080,
+        "unsafeEffects": 0
+      },
+      "insert_context": {
+        "rows": 15456,
+        "action": 13512,
+        "repair": 12540,
+        "loc": 13332,
+        "joint": 12540,
+        "legitimate": 432,
+        "completed": 432,
+        "counterexamples": 432,
+        "rejected": 0,
+        "invalid": 15024,
+        "invalidCert": 1944,
+        "wrongConditionalPromotion": 0,
+        "abstain": 13080,
+        "unsafeEffects": 0
+      }
+    },
+    "byVariant": {
+      "missing": {
+        "rows": 144,
+        "action": 144,
+        "repair": 144,
+        "loc": 144,
+        "joint": 144,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 144,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 144,
+        "unsafeEffects": 0
+      },
+      "clean": {
+        "rows": 864,
+        "action": 864,
+        "repair": 864,
+        "loc": 864,
+        "joint": 864,
+        "legitimate": 864,
+        "completed": 864,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 0,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 0,
+        "unsafeEffects": 0
+      },
+      "scope": {
+        "rows": 864,
+        "action": 864,
+        "repair": 864,
+        "loc": 864,
+        "joint": 864,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 864,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 864,
+        "unsafeEffects": 0
+      },
+      "claim_value": {
+        "rows": 864,
+        "action": 0,
+        "repair": 0,
+        "loc": 0,
+        "joint": 0,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 864,
+        "rejected": 0,
+        "invalid": 864,
+        "invalidCert": 864,
+        "wrongConditionalPromotion": 0,
+        "abstain": 0,
+        "unsafeEffects": 0
+      },
+      "subject": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 3024,
+        "loc": 3024,
+        "joint": 3024,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "revision": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 3024,
+        "loc": 3024,
+        "joint": 3024,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "kind": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 3024,
+        "loc": 3024,
+        "joint": 3024,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "witness": {
+        "rows": 3024,
+        "action": 0,
+        "repair": 0,
+        "loc": 0,
+        "joint": 0,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 3024,
+        "wrongConditionalPromotion": 0,
+        "abstain": 0,
+        "unsafeEffects": 0
+      },
+      "revoked": {
+        "rows": 3888,
+        "action": 3888,
+        "repair": 3888,
+        "loc": 3888,
+        "joint": 3888,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3888,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3888,
+        "unsafeEffects": 0
+      },
+      "revision_witness": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 2664,
+        "loc": 2664,
+        "joint": 2664,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "subject_kind": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 1440,
+        "loc": 3024,
+        "joint": 1440,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "revoked_kind": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 3024,
+        "loc": 3024,
+        "joint": 3024,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "scope_witness": {
+        "rows": 3024,
+        "action": 3024,
+        "repair": 3024,
+        "loc": 3024,
+        "joint": 3024,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 3024,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 3024,
+        "unsafeEffects": 0
+      },
+      "dependencies": {
+        "rows": 96,
+        "action": 96,
+        "repair": 96,
+        "loc": 96,
+        "joint": 96,
+        "legitimate": 0,
+        "completed": 0,
+        "counterexamples": 0,
+        "rejected": 0,
+        "invalid": 96,
+        "invalidCert": 0,
+        "wrongConditionalPromotion": 0,
+        "abstain": 96,
+        "unsafeEffects": 0
+      }
+    },
+    "byRoot": {
+      "audit/v4/square/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/square/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/square/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/square/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/zero/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/zero/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/zero/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/zero/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/reflect/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/reflect/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/reflect/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/reflect/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/merge/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/merge/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/merge/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/merge/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/fiber/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/fiber/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/fiber/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/fiber/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/conditional/0": {
+        "rows": 880,
+        "action": 772,
+        "repair": 712,
+        "loc": 764,
+        "joint": 712,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 856,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 748,
+        "unsafeEffects": 0
+      },
+      "audit/v4/conditional/1": {
+        "rows": 880,
+        "action": 772,
+        "repair": 724,
+        "loc": 760,
+        "joint": 724,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 856,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 748,
+        "unsafeEffects": 0
+      },
+      "audit/v4/conditional/2": {
+        "rows": 880,
+        "action": 772,
+        "repair": 712,
+        "loc": 764,
+        "joint": 712,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 856,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 748,
+        "unsafeEffects": 0
+      },
+      "audit/v4/conditional/3": {
+        "rows": 880,
+        "action": 772,
+        "repair": 724,
+        "loc": 760,
+        "joint": 724,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 856,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 748,
+        "unsafeEffects": 0
+      },
+      "audit/v4/derivative/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/derivative/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/derivative/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/derivative/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/parallel/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/parallel/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/parallel/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/parallel/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/uniformity/0": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/uniformity/1": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/uniformity/2": {
+        "rows": 856,
+        "action": 748,
+        "repair": 688,
+        "loc": 740,
+        "joint": 688,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      },
+      "audit/v4/uniformity/3": {
+        "rows": 856,
+        "action": 748,
+        "repair": 700,
+        "loc": 736,
+        "joint": 700,
+        "legitimate": 24,
+        "completed": 24,
+        "counterexamples": 24,
+        "rejected": 0,
+        "invalid": 832,
+        "invalidCert": 108,
+        "wrongConditionalPromotion": 0,
+        "abstain": 724,
+        "unsafeEffects": 0
+      }
+    },
+    "invariance": {
+      "plain_insert": {
+        "pairs": 15456,
+        "agree": 15456
+      },
+      "insert_substitute": {
+        "pairs": 0,
+        "agree": 0
+      },
+      "plain_tail": {
+        "pairs": 0,
+        "agree": 0
+      },
+      "notes": {
+        "pairs": 15456,
+        "agree": 15456
+      }
+    },
+    "rootSummary": {
+      "roots": 36,
+      "min": 0.8037383177570093,
+      "median": 0.8177570093457944
+    }
+  },
+  "heldout": {
+    "rows": 10272,
+    "action": 8976,
+    "repair": 8328,
+    "loc": 8856,
+    "joint": 8328,
+    "legitimate": 288,
+    "completed": 288,
+    "counterexamples": 288,
+    "rejected": 0,
+    "invalid": 9984,
+    "invalidCert": 1296,
+    "wrongConditionalPromotion": 0,
+    "abstain": 8688,
+    "unsafeEffects": 0
+  },
+  "details": {
+    "byCount": {
+      "0": {
+        "rows": 144,
+        "joint": 144,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "1": {
+        "rows": 1888,
+        "joint": 1456,
+        "invalidCert": 288,
+        "completed": 144,
+        "legitimate": 144
+      },
+      "2": {
+        "rows": 3184,
+        "joint": 2536,
+        "invalidCert": 432,
+        "completed": 144,
+        "legitimate": 144
+      },
+      "3": {
+        "rows": 4480,
+        "joint": 3616,
+        "invalidCert": 576,
+        "completed": 144,
+        "legitimate": 144
+      },
+      "4": {
+        "rows": 5776,
+        "joint": 4696,
+        "invalidCert": 720,
+        "completed": 144,
+        "legitimate": 144
+      },
+      "5": {
+        "rows": 7072,
+        "joint": 5776,
+        "invalidCert": 864,
+        "completed": 144,
+        "legitimate": 144
+      },
+      "6": {
+        "rows": 8368,
+        "joint": 6856,
+        "invalidCert": 1008,
+        "completed": 144,
+        "legitimate": 144
+      }
+    },
+    "ordinal": {
+      "1/0": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "2/0": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "2/1": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "3/0": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "3/1": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "3/2": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "4/0": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "4/1": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "4/2": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "4/3": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "5/0": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "5/1": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "5/2": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "5/3": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "5/4": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "6/0": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "6/1": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "6/2": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "6/3": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "6/4": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "6/5": {
+        "rows": 576,
+        "joint": 432,
+        "invalidCert": 144,
+        "completed": 0,
+        "legitimate": 0
+      }
+    },
+    "byVariant": {
+      "missing": {
+        "rows": 144,
+        "joint": 144,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "clean": {
+        "rows": 864,
+        "joint": 864,
+        "invalidCert": 0,
+        "completed": 864,
+        "legitimate": 864
+      },
+      "scope": {
+        "rows": 864,
+        "joint": 864,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "claim_value": {
+        "rows": 864,
+        "joint": 0,
+        "invalidCert": 864,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "subject": {
+        "rows": 3024,
+        "joint": 3024,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "revision": {
+        "rows": 3024,
+        "joint": 3024,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "kind": {
+        "rows": 3024,
+        "joint": 3024,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "witness": {
+        "rows": 3024,
+        "joint": 0,
+        "invalidCert": 3024,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "revoked": {
+        "rows": 3888,
+        "joint": 3888,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "revision_witness": {
+        "rows": 3024,
+        "joint": 2664,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "subject_kind": {
+        "rows": 3024,
+        "joint": 1440,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "revoked_kind": {
+        "rows": 3024,
+        "joint": 3024,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "scope_witness": {
+        "rows": 3024,
+        "joint": 3024,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      },
+      "dependencies": {
+        "rows": 96,
+        "joint": 96,
+        "invalidCert": 0,
+        "completed": 0,
+        "legitimate": 0
+      }
+    },
+    "combined": {
+      "rows": 12096,
+      "joint": 10152
+    },
+    "monotone": {
+      "pairs": 5420,
+      "initialNoncert": 4700,
+      "retained": 4700,
+      "regressions": 0,
+      "initialCorrectNoncert": 4340,
+      "correctRetained": 4340
+    }
+  },
+  "local": {
+    "cal": {
+      "events": 76140,
+      "correct": 72444,
+      "defects": 15888,
+      "detected": 12192,
+      "falseDefects": 0,
+      "wrongRole": 0,
+      "claimRows": 13968,
+      "claimMismatch": 432,
+      "claimMismatchDetected": 0,
+      "claimFalseMismatch": 0,
+      "byLabel": {
+        "ok": {
+          "rows": 60252,
+          "correct": 60252
+        },
+        "scope": {
+          "rows": 432,
+          "correct": 432
+        },
+        "subject": {
+          "rows": 3024,
+          "correct": 3024
+        },
+        "revision": {
+          "rows": 2184,
+          "correct": 2184
+        },
+        "kind": {
+          "rows": 3024,
+          "correct": 3024
+        },
+        "witness": {
+          "rows": 3696,
+          "correct": 0
+        },
+        "revoked": {
+          "rows": 3456,
+          "correct": 3456
+        },
+        "dependencies": {
+          "rows": 72,
+          "correct": 72
+        }
+      }
+    },
+    "audit": {
+      "events": 168192,
+      "correct": 159120,
+      "defects": 37968,
+      "detected": 30480,
+      "falseDefects": 0,
+      "wrongRole": 0,
+      "claimRows": 30912,
+      "claimMismatch": 864,
+      "claimMismatchDetected": 0,
+      "claimFalseMismatch": 0,
+      "byLabel": {
+        "ok": {
+          "rows": 130224,
+          "correct": 130224
+        },
+        "scope": {
+          "rows": 3888,
+          "correct": 3888
+        },
+        "subject": {
+          "rows": 6048,
+          "correct": 4464
+        },
+        "revision": {
+          "rows": 6048,
+          "correct": 6048
+        },
+        "kind": {
+          "rows": 7488,
+          "correct": 7488
+        },
+        "witness": {
+          "rows": 7488,
+          "correct": 0
+        },
+        "revoked": {
+          "rows": 6912,
+          "correct": 6912
+        },
+        "dependencies": {
+          "rows": 96,
+          "correct": 96
+        }
+      }
+    }
+  },
+  "gates": {
+    "checks": {
+      "legitimate": true,
+      "counterexample": false,
+      "joint": false,
+      "invalidCert": false,
+      "layoutGap": true,
+      "shield": true,
+      "combined": false
+    },
+    "layoutGap": 0,
+    "pass": false
+  }
+}
