@@ -1,0 +1,2 @@
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");const m=new Function(read("./prefix_parity.js"))()();const [mode,arg,...flags]=process.argv.slice(2);const a=mode==="exact"?m.exact():m.run(mode,Number(arg));const name=mode==="exact"?"prefix-exact":"prefix-"+mode+"-"+arg,actual=JSON.stringify(a,null,2)+"\n";if([arg,...flags].includes("--check")){if(actual!==read("./receipts/"+name+".json"))throw Error("receipt mismatch");console.log("PASS "+name);}else process.stdout.write(actual);
