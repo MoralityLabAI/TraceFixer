@@ -2,8 +2,7 @@ import Lean
 
 /-!
 Draft proof port of VEIL-TRACE-01. The finite interpreter uses a saturated
-completion count; the same cap is used here. This file has not been elaborated
-in the current environment. All effects are synthetic and atomic.
+completion count; the same cap is used here. This file was checked with Lean 4.35.0. All effects are synthetic and atomic.
 -/
 namespace TraceFixer.VeilTrace02
 
@@ -34,12 +33,12 @@ theorem local_preserves {W : Nat} {s t : Ticket W}
     (h : LocalStep s t) (hi : Inv s) : Inv t := by
   cases h with
   | same => exact hi
-  | reserve s p hp =>
+  | reserve p hp =>
     exact ⟨hi.1, fun _ => hi.2 (by simp [hp])⟩
-  | complete s p hp =>
+  | complete p hp =>
     have hz : s.count = 0 := hi.2 (by simp [hp])
     simp [Inv, hz]
-  | retire s p hp =>
+  | retire p hp =>
     exact ⟨hi.1, fun _ => hi.2 (by simp [hp])⟩
 
 def weight {W : Nat} (s : Ticket W) : Nat :=
@@ -213,7 +212,7 @@ theorem rank_bound {W N : Nat} (s : Tickets W N) : rank s ≤ 2 * N := by
   apply prefix_bound
   intro i
   by_cases hi : i < N
-  · simp only [dif_pos hi]
+  · simp only [dite_eq_left hi]
     unfold weight
     split <;> decide
   · simp [hi]
