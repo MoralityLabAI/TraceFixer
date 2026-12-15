@@ -1,0 +1,281 @@
+{
+  "scope": {
+    "list_alphabet": [
+      0,
+      1,
+      2
+    ],
+    "list_max_length": 3,
+    "list_inputs": 40,
+    "list_outputs": 40,
+    "pairs": 1600,
+    "trace_alphabet": [
+      "begin",
+      "review",
+      "finish",
+      "cancel"
+    ],
+    "trace_max_length": 4,
+    "traces": 341
+  },
+  "sort": {
+    "ordered": {
+      "status": "REFUTED_BOUNDED",
+      "total_function_exists": true,
+      "admissible_pairs": 800,
+      "obligations": {
+        "ordered": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "bag": {
+          "status": "REFUTED_BOUNDED",
+          "witness": {
+            "x": [],
+            "y": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    "ordered_length": {
+      "status": "REFUTED_BOUNDED",
+      "total_function_exists": true,
+      "admissible_pairs": 334,
+      "obligations": {
+        "ordered": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "bag": {
+          "status": "REFUTED_BOUNDED",
+          "witness": {
+            "x": [
+              0
+            ],
+            "y": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "ordered_length_support": {
+      "status": "REFUTED_BOUNDED",
+      "total_function_exists": true,
+      "admissible_pairs": 58,
+      "obligations": {
+        "ordered": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "bag": {
+          "status": "REFUTED_BOUNDED",
+          "witness": {
+            "x": [
+              0,
+              0,
+              1
+            ],
+            "y": [
+              0,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "full": {
+      "status": "CERTIFIED_BOUNDED",
+      "total_function_exists": true,
+      "admissible_pairs": 40,
+      "obligations": {
+        "ordered": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "bag": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "redundant": {
+      "status": "CERTIFIED_BOUNDED",
+      "total_function_exists": true,
+      "admissible_pairs": 40,
+      "obligations": {
+        "ordered": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "bag": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "bag_only": {
+      "status": "REFUTED_BOUNDED",
+      "total_function_exists": true,
+      "admissible_pairs": 112,
+      "obligations": {
+        "ordered": {
+          "status": "REFUTED_BOUNDED",
+          "witness": {
+            "x": [
+              0,
+              1
+            ],
+            "y": [
+              1,
+              0
+            ]
+          }
+        },
+        "bag": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "impossible": {
+      "status": "INCONSISTENT",
+      "total_function_exists": false,
+      "admissible_pairs": 0,
+      "obligations": {
+        "ordered": {
+          "status": "INCONSISTENT"
+        },
+        "bag": {
+          "status": "INCONSISTENT"
+        }
+      }
+    }
+  },
+  "trace": {
+    "full": {
+      "status": "CERTIFIED_BOUNDED",
+      "admissible_traces": 129,
+      "positive_control": true,
+      "obligations": {
+        "reviewed": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "not_canceled": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "once": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "omit_review": {
+      "status": "REFUTED_BOUNDED",
+      "admissible_traces": 211,
+      "positive_control": true,
+      "obligations": {
+        "reviewed": {
+          "status": "REFUTED_BOUNDED",
+          "witness": [
+            "finish"
+          ]
+        },
+        "not_canceled": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "once": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "omit_cancel": {
+      "status": "REFUTED_BOUNDED",
+      "admissible_traces": 132,
+      "positive_control": true,
+      "obligations": {
+        "reviewed": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "not_canceled": {
+          "status": "REFUTED_BOUNDED",
+          "witness": [
+            "begin",
+            "review",
+            "cancel",
+            "finish"
+          ]
+        },
+        "once": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "omit_once": {
+      "status": "REFUTED_BOUNDED",
+      "admissible_traces": 130,
+      "positive_control": true,
+      "obligations": {
+        "reviewed": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "not_canceled": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "once": {
+          "status": "REFUTED_BOUNDED",
+          "witness": [
+            "begin",
+            "review",
+            "finish",
+            "finish"
+          ]
+        }
+      }
+    },
+    "stronger": {
+      "status": "CERTIFIED_BOUNDED",
+      "admissible_traces": 38,
+      "positive_control": true,
+      "obligations": {
+        "reviewed": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "not_canceled": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "once": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "block_completion": {
+      "status": "CERTIFIED_BOUNDED",
+      "admissible_traces": 121,
+      "positive_control": false,
+      "obligations": {
+        "reviewed": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "not_canceled": {
+          "status": "CERTIFIED_BOUNDED"
+        },
+        "once": {
+          "status": "CERTIFIED_BOUNDED"
+        }
+      }
+    },
+    "impossible": {
+      "status": "INCONSISTENT",
+      "admissible_traces": 0,
+      "positive_control": false,
+      "obligations": {
+        "reviewed": {
+          "status": "INCONSISTENT"
+        },
+        "not_canceled": {
+          "status": "INCONSISTENT"
+        },
+        "once": {
+          "status": "INCONSISTENT"
+        }
+      }
+    }
+  },
+  "checks": 70,
+  "verdict": "PASS_BOUNDED_PILOT"
+}
