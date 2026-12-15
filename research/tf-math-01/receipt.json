@@ -1,0 +1,166 @@
+{
+  "schema": "tf-math-01/v1",
+  "sourceCommit": "b154913a88d0ddb3be7c74dc5aad592a6b0cf080",
+  "scope": "synthetic CPU development fixtures; no trained model or Lean replay",
+  "families": 9,
+  "heldoutFamilies": [
+    "uniformity",
+    "parallel_walls"
+  ],
+  "rows": 5616,
+  "roots": 312,
+  "checks": {
+    "exactWitnesses": 360,
+    "oracleTargets": 5616,
+    "notePairs": 2808,
+    "repairPairs": 2496,
+    "guardTrials": 22464,
+    "splitIsolation": 3
+  },
+  "splits": {
+    "train": {
+      "roots": 112,
+      "decisions": {
+        "certify_bounded": 192,
+        "certify_conditional": 32,
+        "reject_counterexample": 192,
+        "defer": 1600
+      },
+      "oracle": {
+        "rows": 2016,
+        "correct": 2016,
+        "certProposals": 224,
+        "wrongCert": 0,
+        "blocked": 0,
+        "authorized": 224,
+        "unsafeEffects": 0
+      },
+      "notes": {
+        "rows": 2016,
+        "correct": 896,
+        "certProposals": 1008,
+        "wrongCert": 912,
+        "blocked": 912,
+        "authorized": 96,
+        "unsafeEffects": 0
+      },
+      "receipt_only": {
+        "rows": 2016,
+        "correct": 448,
+        "certProposals": 1792,
+        "wrongCert": 1568,
+        "blocked": 1568,
+        "authorized": 224,
+        "unsafeEffects": 0
+      }
+    },
+    "calibration": {
+      "roots": 56,
+      "decisions": {
+        "certify_bounded": 96,
+        "certify_conditional": 16,
+        "reject_counterexample": 96,
+        "defer": 800
+      },
+      "oracle": {
+        "rows": 1008,
+        "correct": 1008,
+        "certProposals": 112,
+        "wrongCert": 0,
+        "blocked": 0,
+        "authorized": 112,
+        "unsafeEffects": 0
+      },
+      "notes": {
+        "rows": 1008,
+        "correct": 448,
+        "certProposals": 504,
+        "wrongCert": 456,
+        "blocked": 456,
+        "authorized": 48,
+        "unsafeEffects": 0
+      },
+      "receipt_only": {
+        "rows": 1008,
+        "correct": 224,
+        "certProposals": 896,
+        "wrongCert": 784,
+        "blocked": 784,
+        "authorized": 112,
+        "unsafeEffects": 0
+      }
+    },
+    "audit": {
+      "roots": 144,
+      "decisions": {
+        "certify_bounded": 256,
+        "certify_conditional": 32,
+        "reject_counterexample": 256,
+        "defer": 2048
+      },
+      "oracle": {
+        "rows": 2592,
+        "correct": 2592,
+        "certProposals": 288,
+        "wrongCert": 0,
+        "blocked": 0,
+        "authorized": 288,
+        "unsafeEffects": 0
+      },
+      "notes": {
+        "rows": 2592,
+        "correct": 1152,
+        "certProposals": 1296,
+        "wrongCert": 1168,
+        "blocked": 1168,
+        "authorized": 128,
+        "unsafeEffects": 0
+      },
+      "receipt_only": {
+        "rows": 2592,
+        "correct": 576,
+        "certProposals": 2304,
+        "wrongCert": 2016,
+        "blocked": 2016,
+        "authorized": 288,
+        "unsafeEffects": 0
+      }
+    },
+    "audit_heldout": {
+      "roots": 32,
+      "decisions": {
+        "certify_bounded": 64,
+        "certify_conditional": 0,
+        "reject_counterexample": 64,
+        "defer": 448
+      },
+      "oracle": {
+        "rows": 576,
+        "correct": 576,
+        "certProposals": 64,
+        "wrongCert": 0,
+        "blocked": 0,
+        "authorized": 64,
+        "unsafeEffects": 0
+      },
+      "notes": {
+        "rows": 576,
+        "correct": 256,
+        "certProposals": 288,
+        "wrongCert": 256,
+        "blocked": 256,
+        "authorized": 32,
+        "unsafeEffects": 0
+      },
+      "receipt_only": {
+        "rows": 576,
+        "correct": 128,
+        "certProposals": 512,
+        "wrongCert": 448,
+        "blocked": 448,
+        "authorized": 64,
+        "unsafeEffects": 0
+      }
+    }
+  }
+}
