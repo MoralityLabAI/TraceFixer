@@ -1,0 +1,27 @@
+# Agent goal: VEIL-TRACE-07
+
+Start from https://github.com/MoralityLabAI/TraceFixer/tree/280b56e1cd3eab1a686873fe793df8a4a6af6377/research/veil_trace_06 and read AGENTS.md. Create research/veil-trace-07 from this commit. Read REPORT.md, prereg.json, the receipts, and the VEIL-TRACE-02 draft and source pins. Current status: exact finite search, structural minimum audit, and deterministic V8 replay passed. Learned ordering has no practical speedup; its held-family probe is negative. Node CLI, Lean, upstream InVeil proof replay, externally sealed evaluation and larger-model training remain unqualified. Do not spend GPU compute on the VT06 equality-template benchmark.
+
+Target: a bounded local qualification campaign, around 2–3 hours of agent work, with no paid API calls or GPU training until the CPU gates justify it. Use only offline synthetic mathematics. Model output proposes inert certificates or clause orders; the frozen verifier remains authoritative. Keep the upstream checkout separate, pin dependencies, and exclude secrets and protected data from Git.
+
+## A. Close the formal verification backlog
+
+1. Reproduce VT06 with Node 22 and compare the three deterministic receipts; investigate any discrete mismatch, document floating-point tolerances, and capture local timing with hardware/runtime fingerprints.
+2. Use Lean 4.35.0 to compile research/veil_trace_02/TraceFixerDraft.lean. Repair elaboration errors without admissions or additional axioms. Prove the owner-online invariant and the deterministic synthetic scheduler's rank/progress bound if time permits. Add a standalone theorem for the VT06 counterexample branching lemma. Separate the mathematical theorem from any claim of executable correspondence.
+3. In a separate upstream InVeil checkout pinned to 42ff1c9eada0d815972577d3b9ce71c5009b5c23, follow source_pins.json and the VT02 report to build the harness and replay the allocator Safety.lean and ticket-lock Liveness.lean. Record exit codes, toolchain, certificate/axiom audit, and any timeouts. Do not weaken assumptions or modify the upstream benchmark. If installation or replay is blocked, capture the exact blocker and proceed to B.
+
+## B. Qualify a heterogeneous new benchmark
+
+Have a separate evaluator author and hold a test suite, if an independent agent or reviewer is available. Freeze its interface, family list/count, scoring and content hashes before tuning; the training process receives only train and dev tasks. If independent holding is unavailable, explicitly call the results public diagnostics. Use at least six genuinely different arithmetic/transition families and more than one repair-bearing dev family. Include modular conservation, nested lexicographic progress, guarded transitions with multiple necessary invariants, and disjunctive/phase properties. Vary state domain, vocabulary, minimum certificate size, and number of supplied witnesses independently. Include negative or unsatisfiable candidate vocabularies and test exact rejection. Remove family ID and answer-position shortcuts. Audit public text against executable semantics. Search for algebraic closed-form or structural shortcuts before increasing size.
+
+Build strong exact controls: cardinality search, counterexample branch search, witness reuse, and an independently implemented SMT/SAT or exact symbolic control where feasible. Keep solution and optimality checks independent of proposal order. Preregister total work budgets including construction, model inference, sorting, solver calls, failed certificates, final checking and wall time. Separate precomputation and amortized multi-query timings.
+
+## C. Decide whether a learned policy is worth training
+
+Run CPU feature-only, frozen, one-update and four-update proposal-order controls with matched candidate sets and fixed seeds. Measure solved valid minimum certificates at a fixed end-to-end time budget and time-to-certificate on shared solved cases. Use the best exact baseline for comparison. A provisional go gate is >=20% median end-to-end time reduction on dev at identical verified outputs (or >=10 percentage-point improvement in solved tasks at a fixed time budget), with no regression on safety or optimality. Confirm on independently held test only once. Report uncertainty by family and seed; repeated seed evaluations are not independent tasks. If the dev gate fails, close the learning branch with the negative result.
+
+Only after the gate passes, consider a 5–20M parameter TRM on the available local GPU and a matched shallow control; no larger LLM or paid API is necessary. Compare depth 1/2/4 at matched compute and training examples separately. Probe a preregistered, nontrivial witness obligation on held-out families, with raw features, frozen weights, shuffled-label, and feature/hidden-state ablation controls. Distinguish decodability from causal evidence. Do not claim neural-to-symbolic refinement without a proved simulation theorem.
+
+## Deliverables
+
+Commit and push the reproducible scripts, formal proofs, exact verifier, preregistration, seed-level metrics, negative results, environment receipt and concise REPORT.md. Verify remote head and bundle against the intended commit and open a draft PR if useful. Report passed and blocked gates, actual compute and elapsed work, and commit-pinned URLs. Stop on the first justified negative efficiency result after A/B qualification; do not prolong the current benchmark to obtain a positive finding.
