@@ -1,0 +1,57 @@
+{
+  "scope": "V8 tool elapsed wall milliseconds, exploratory shared runtime, not CPU time or Node benchmark",
+  "training": {
+    "depth1": 375,
+    "depth4": 920
+  },
+  "repetitions": {
+    "graph": "32 graphs per sample",
+    "search": "3 x 8 test instances per sample",
+    "verify": "10 x 8 test certificates per sample"
+  },
+  "samples": {
+    "graph": [
+      114,
+      94,
+      94,
+      80,
+      82
+    ],
+    "natural": [
+      12,
+      7,
+      8,
+      7,
+      7
+    ],
+    "hits": [
+      23,
+      16,
+      22,
+      17,
+      16
+    ],
+    "learned1": [
+      167,
+      177,
+      151,
+      163,
+      162
+    ],
+    "learned4": [
+      262,
+      283,
+      242,
+      265,
+      270
+    ],
+    "verify": [
+      49,
+      50,
+      46,
+      58,
+      48
+    ]
+  },
+  "checksum": 2360
+}
