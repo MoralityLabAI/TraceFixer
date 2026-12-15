@@ -1,0 +1,428 @@
+{
+  "study": "VEIL-TRACE-06",
+  "scope": "post hoc structural shortcut",
+  "splits": {
+    "train": [
+      {
+        "id": "chainCopy-4-3-10",
+        "answer": 25,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 15
+        },
+        "lowerMasks": 10,
+        "steps": 11,
+        "maxSteps": 2
+      },
+      {
+        "id": "chainCopy-5-2-14",
+        "answer": 4260,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 12
+        },
+        "lowerMasks": 92,
+        "steps": 95,
+        "maxSteps": 2
+      },
+      {
+        "id": "chainCopy-5-3-16",
+        "answer": 4234,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 121,
+        "steps": 131,
+        "maxSteps": 3
+      },
+      {
+        "id": "chainCopy-6-3-18",
+        "answer": 66433,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 834,
+        "steps": 853,
+        "maxSteps": 2
+      },
+      {
+        "id": "cyclicRotate-4-3-10",
+        "answer": 35,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 9
+        },
+        "lowerMasks": 10,
+        "steps": 10,
+        "maxSteps": 1
+      },
+      {
+        "id": "cyclicRotate-5-2-14",
+        "answer": 2817,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 6
+        },
+        "lowerMasks": 92,
+        "steps": 104,
+        "maxSteps": 3
+      },
+      {
+        "id": "cyclicRotate-5-3-16",
+        "answer": 37152,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 9
+        },
+        "lowerMasks": 121,
+        "steps": 125,
+        "maxSteps": 2
+      },
+      {
+        "id": "cyclicRotate-6-3-18",
+        "answer": 231428,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 9
+        },
+        "lowerMasks": 834,
+        "steps": 877,
+        "maxSteps": 3
+      },
+      {
+        "id": "starSwap-4-3-10",
+        "answer": 772,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 15
+        },
+        "lowerMasks": 10,
+        "steps": 10,
+        "maxSteps": 1
+      },
+      {
+        "id": "starSwap-5-2-14",
+        "answer": 10260,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 12
+        },
+        "lowerMasks": 92,
+        "steps": 92,
+        "maxSteps": 1
+      },
+      {
+        "id": "starSwap-5-3-16",
+        "answer": 1043,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 121,
+        "steps": 121,
+        "maxSteps": 1
+      },
+      {
+        "id": "starSwap-6-3-18",
+        "answer": 20928,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 834,
+        "steps": 834,
+        "maxSteps": 1
+      },
+      {
+        "id": "maxPropagation-4-3-10",
+        "answer": 656,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 15
+        },
+        "lowerMasks": 10,
+        "steps": 11,
+        "maxSteps": 2
+      },
+      {
+        "id": "maxPropagation-5-2-14",
+        "answer": 4544,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 12
+        },
+        "lowerMasks": 92,
+        "steps": 98,
+        "maxSteps": 3
+      },
+      {
+        "id": "maxPropagation-5-3-16",
+        "answer": 4613,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 121,
+        "steps": 121,
+        "maxSteps": 1
+      },
+      {
+        "id": "maxPropagation-6-3-18",
+        "answer": 30728,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 834,
+        "steps": 845,
+        "maxSteps": 2
+      }
+    ],
+    "dev": [
+      {
+        "id": "minPropagation-4-3-10",
+        "answer": 352,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 15
+        },
+        "lowerMasks": 10,
+        "steps": 10,
+        "maxSteps": 1
+      },
+      {
+        "id": "minPropagation-5-2-14",
+        "answer": 1046,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 12
+        },
+        "lowerMasks": 92,
+        "steps": 95,
+        "maxSteps": 2
+      },
+      {
+        "id": "minPropagation-5-3-16",
+        "answer": 2321,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 121,
+        "steps": 138,
+        "maxSteps": 3
+      },
+      {
+        "id": "minPropagation-6-3-18",
+        "answer": 17248,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 834,
+        "steps": 834,
+        "maxSteps": 1
+      },
+      {
+        "id": "reverseCopy-4-3-10",
+        "answer": 524,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 10,
+        "steps": 15,
+        "maxSteps": 2
+      },
+      {
+        "id": "reverseCopy-5-2-14",
+        "answer": 1412,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 14
+        },
+        "lowerMasks": 92,
+        "steps": 151,
+        "maxSteps": 3
+      },
+      {
+        "id": "reverseCopy-5-3-16",
+        "answer": 49665,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 121,
+        "steps": 197,
+        "maxSteps": 3
+      },
+      {
+        "id": "reverseCopy-6-3-18",
+        "answer": 302,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 24
+        },
+        "lowerMasks": 834,
+        "steps": 1346,
+        "maxSteps": 4
+      }
+    ],
+    "test": [
+      {
+        "id": "pairSort-4-3-10",
+        "answer": 400,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 15
+        },
+        "lowerMasks": 10,
+        "steps": 10,
+        "maxSteps": 1
+      },
+      {
+        "id": "pairSort-5-2-14",
+        "answer": 11392,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 12
+        },
+        "lowerMasks": 92,
+        "steps": 95,
+        "maxSteps": 2
+      },
+      {
+        "id": "pairSort-5-3-16",
+        "answer": 2186,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 121,
+        "steps": 136,
+        "maxSteps": 3
+      },
+      {
+        "id": "pairSort-6-3-18",
+        "answer": 132260,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 834,
+        "steps": 863,
+        "maxSteps": 2
+      },
+      {
+        "id": "neighborMix-4-3-10",
+        "answer": 137,
+        "size": 3,
+        "clauseVisits": 10,
+        "direct": {
+          "valid": true,
+          "checks": 18
+        },
+        "lowerMasks": 10,
+        "steps": 10,
+        "maxSteps": 1
+      },
+      {
+        "id": "neighborMix-5-2-14",
+        "answer": 2224,
+        "size": 4,
+        "clauseVisits": 14,
+        "direct": {
+          "valid": true,
+          "checks": 14
+        },
+        "lowerMasks": 92,
+        "steps": 97,
+        "maxSteps": 2
+      },
+      {
+        "id": "neighborMix-5-3-16",
+        "answer": 106,
+        "size": 4,
+        "clauseVisits": 16,
+        "direct": {
+          "valid": true,
+          "checks": 21
+        },
+        "lowerMasks": 121,
+        "steps": 128,
+        "maxSteps": 2
+      },
+      {
+        "id": "neighborMix-6-3-18",
+        "answer": 166408,
+        "size": 5,
+        "clauseVisits": 18,
+        "direct": {
+          "valid": true,
+          "checks": 24
+        },
+        "lowerMasks": 834,
+        "steps": 842,
+        "maxSteps": 2
+      }
+    ]
+  }
+}
