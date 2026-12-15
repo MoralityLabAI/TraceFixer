@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "repo": "MoralityLabAI/TraceFixer",
+    "commit": "21b7303d2a2489f91275c2f944d281ad0c557e37"
+  },
+  "upstream": {
+    "repo": "verse-lab/InVeil",
+    "commit": "42ff1c9eada0d815972577d3b9ce71c5009b5c23",
+    "leanToolchain": "leanprover/lean4:v4.35.0",
+    "manifestBlob": "c47f64f5fe4fc53b353bfc657c3c7b0c7772f4b5",
+    "allocator": {
+      "path": "results/TLAPS-Bench/proofs/allocator-chain/Safety.lean",
+      "blob": "14f83f197d52c548407ad10a81013f986edae4c8"
+    },
+    "ticketLock": {
+      "path": "results/TLAPS-Bench/proofs/ticket-lock/Liveness.lean",
+      "blob": "3ce9a8c84de77e017635bc3cf53ee8fe442cfc9b"
+    },
+    "veil": "fc8cbdc4111f25b8f34e5d6d7744fd7282120277",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "smgmt": "b43dce937b0421b7f8ca2101916c68f1e1cda520"
+  }
+}
