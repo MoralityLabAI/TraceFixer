@@ -88,6 +88,9 @@ function run(search,model){
   }
   return out;
 }
-if(typeof module!=="undefined")module.exports={run};
+function compact(rr){
+  return {...rr,runs:rr.runs.map(x=>({...x,arms:Object.fromEntries(Object.entries(x.arms).map(([k,v])=>[k,{summary:v.summary,instances:Object.fromEntries(Object.entries(v.instances).map(([s,rs])=>[s,rs.map(t=>[t.id,t.answer,t.size,t.stats.pairChecks,t.stats.candidates,t.stats.featureEvaluations,t.stats.recurrentUpdates,t.direct.checks])]))}]))}))};
+}
+if(typeof module!=="undefined")module.exports={run,compact};
 if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===module)
-  console.log(JSON.stringify(run(require("./search.js"),require("../veil_trace_04/pilot.js")),null,2));
+  console.log(JSON.stringify(compact(run(require("./search.js"),require("../veil_trace_04/pilot.js")))));
