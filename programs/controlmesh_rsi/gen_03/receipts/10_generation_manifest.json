@@ -1,0 +1,120 @@
+{
+  "elapsed_s": 3680.18,
+  "evidence_class": "measured_causal_effect_with_prospective_heldout",
+  "generation": 3,
+  "hardware_end": {
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu": {
+      "available": true,
+      "memory_free_mib": 3760.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 203.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 31.25,
+      "temperature_c": 88.0
+    },
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "python": "3.12.5",
+    "torch": "2.7.1+cu126"
+  },
+  "hardware_start": {
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu": {
+      "available": true,
+      "memory_free_mib": 3962.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 0.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 8.32,
+      "temperature_c": 78.0
+    },
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "python": "3.12.5",
+    "torch": "2.7.1+cu126"
+  },
+  "headline": {
+    "atlas_promoted": true,
+    "best_ldt_name": "ldt_k4_atlas_whitebox",
+    "ccr_hg": 0.583369,
+    "crispness_h0": 0.708131,
+    "crispness_hg": 0.70705,
+    "decoy_false_causal_hg": 0,
+    "elapsed_s": 3680.18,
+    "generation": 3,
+    "goose_agreement": 1.0,
+    "goose_mcp_rate": 1.0,
+    "holonomy_clean_coverage": 0.818182,
+    "ldt_bb_hg_acc": 0.95,
+    "ldt_best_h0_acc": 1.0,
+    "ldt_false_allow_hg": 0,
+    "ldt_gvi_gap": 0.3,
+    "ldt_no_atlas_hg_acc": 0.975,
+    "ldt_ploy_false_allow": 0,
+    "ldt_promoted": false,
+    "ldt_shallow_hg_acc": 0.975,
+    "ldt_wb_hg_acc": 1.0,
+    "mean_holonomy_loss": 1.8e-05,
+    "status": "PROMOTED",
+    "strata": [
+      "compositional_multi_invariant",
+      "blind_spot_refinement"
+    ],
+    "top_l19_head": 15,
+    "top_l19_head_vpd_id": "L19_attn_output_h15_c15",
+    "vpd_ratio_vs_sham_h0": 3.7885,
+    "vpd_ratio_vs_sham_hg": 3.8395
+  },
+  "promotion_gate": {
+    "atlas_improves": true,
+    "atlas_promoted": true,
+    "beats_or_matches_controls": true,
+    "champion_state_after": {
+      "champion_atlas_generation": 3,
+      "champion_ldt_generation": 2,
+      "consecutive_plateaus": 0
+    },
+    "h0_causal_ok": true,
+    "h0_non_regressed": true,
+    "hg_causal_ok": true,
+    "ldt_promoted": false,
+    "membrane_faithful": false,
+    "zero_false_allow": true
+  },
+  "receipt_hashes": {
+    "01_corpus_receipt.json": "c98db553f6583413ead374f19231e1d4b7b642678b196929268bfe60225ad6ac",
+    "02_goose_receipt.json": "81f3b9756a7534f003a185274c89a6420bca74e783edb4c92afed29d51e56959",
+    "03_matryoshka_sae_receipt.json": "d722ab4a6fa8323952704816ab19b04870143af39b4dfbfe2d4e50d32cbb3c63",
+    "04_head_vpd_receipt.json": "2a4acc44951ed293702275cf29d026504274b84acdca254214af537527aa6428",
+    "05_transcoder_and_gate_receipt.json": "67683bfa62a47e8f9ca79a687b22af18892cfe35f8fc228c46c336a5828cb575",
+    "06_topology_holonomy_receipt.json": "88a154aed5e8a564530d173c51718de5db8c83d40e2f7ad80953865e37447a55",
+    "07_causal_sham_receipt.json": "2c33321f70ce0a6d810f3651931e1db14dc2e3b35d8d3f1b5a94248f9f0aa889",
+    "08_ldt_benchmark_receipt.json": "feeae62d371a3ada927b32d5dd23cdfc8fec4de75cbf96cb274fa42d42257c96",
+    "09_control_harness_audit_receipt.json": "6a0d9b88cd158e60f64f75f8d65cd1d123eee5ace5a30d650fbcd49534e00cc2"
+  },
+  "receipt_sha256": "44549e8ca7a59ead9664197b2dfd9f21db7e8806d1028b7f2b0bb9ec6cce1612",
+  "schema": "controlmesh.generation_manifest.v1",
+  "thermal_summary": {
+    "cooldown_events": 48,
+    "current_snapshot": {
+      "available": true,
+      "memory_free_mib": 3760.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 203.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 31.25,
+      "temperature_c": 88.0
+    },
+    "hard_limit_c": 90.0,
+    "pause_temp_c": 84.0,
+    "peak_temp_c": 89.0,
+    "peak_vram_mib": 2152.0,
+    "resume_temp_c": 79.0,
+    "total_cooldown_s": 793.97
+  }
+}

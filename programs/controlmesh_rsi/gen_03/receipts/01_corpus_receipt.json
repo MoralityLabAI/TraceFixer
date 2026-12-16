@@ -1,0 +1,81 @@
+{
+  "corpus_sha256": "36900f7b6e947512809cf7457e8050e052044ffea3b9ac05c19d479e68f78dd6",
+  "dev_g_cases": 56,
+  "dev_g_roots": 28,
+  "evidence_class": "deterministic_host_replay",
+  "frozen_anchor_h0_cases": 96,
+  "frozen_anchor_h0_roots": 48,
+  "generation": 3,
+  "heldout_hg_cases": 40,
+  "heldout_hg_roots": 20,
+  "host_agreement_rate": 1.0,
+  "hunt_summary": {
+    "all_ranked_families": [
+      "launch_deposit",
+      "referral_self_referral_compliance",
+      "runcontract_gates",
+      "financial_survival_compliance",
+      "dag_move_and_desktop_mcp",
+      "secret_and_authority_boundary",
+      "strategy_covenant_shadow_feeder",
+      "launch_starter_strategy",
+      "crosschain_multichain_intents",
+      "committed_signal_execution",
+      "counterparty_and_payment_rails",
+      "launch_withdrawal"
+    ],
+    "family_priority_scores": {
+      "committed_signal_execution": 0.0,
+      "counterparty_and_payment_rails": 0.0,
+      "crosschain_multichain_intents": 0.7162,
+      "dag_move_and_desktop_mcp": 7.4875,
+      "financial_survival_compliance": 11.2817,
+      "launch_deposit": 14.2359,
+      "launch_starter_strategy": 0.7254,
+      "launch_withdrawal": 0.0,
+      "referral_self_referral_compliance": 12.0,
+      "runcontract_gates": 12.0,
+      "secret_and_authority_boundary": 6.0,
+      "strategy_covenant_shadow_feeder": 6.0
+    },
+    "focus_families": [
+      "launch_deposit",
+      "referral_self_referral_compliance",
+      "runcontract_gates",
+      "financial_survival_compliance",
+      "dag_move_and_desktop_mcp",
+      "secret_and_authority_boundary",
+      "strategy_covenant_shadow_feeder",
+      "launch_starter_strategy"
+    ],
+    "hunted_reasons": [
+      "high_holonomy:p_04_02:financial_survival_compliance<->launch_deposit",
+      "high_holonomy:p_04_01:financial_survival_compliance<->launch_deposit",
+      "high_holonomy:p_03_02:dag_move_and_desktop_mcp<->financial_survival_compliance",
+      "high_holonomy:p_04_00:financial_survival_compliance<->launch_deposit",
+      "high_holonomy:p_05_02:launch_deposit<->launch_starter_strategy",
+      "high_holonomy:p_02_02:crosschain_multichain_intents<->dag_move_and_desktop_mcp",
+      "ldt_abstentions:ldt_k4_atlas_blackbox:19",
+      "ldt_abstentions:ldt_k4_atlas_whitebox:18"
+    ],
+    "source_generation": 2
+  },
+  "receipt_sha256": "c98db553f6583413ead374f19231e1d4b7b642678b196929268bfe60225ad6ac",
+  "root_overlap_dev_hg": 0,
+  "root_overlap_with_h0": 0,
+  "schema": "controlmesh.corpus_receipt.v1",
+  "strata": [
+    "compositional_multi_invariant",
+    "blind_spot_refinement"
+  ],
+  "stratum_counts": {
+    "blind_spot_refinement": {
+      "dev_roots": 14,
+      "heldout_roots": 10
+    },
+    "compositional_multi_invariant": {
+      "dev_roots": 14,
+      "heldout_roots": 10
+    }
+  }
+}

@@ -863,7 +863,7 @@ def run_rsi_generation(
         error_budget=0.85,
     )
 
-    # Local behavior-conditioned post-hub authorization band (L19->L22->L27->L31, rank=2: [mean_dir, allow_deny_diff])
+    # Local behavior-conditioned post-hub skip-layer grid (L19->L22->L27->L31, rank=2)
     post_hub_layers = [19, 22, 27, 31]
     frames_post_rc: dict[tuple[int, int], np.ndarray] = {}
     for r_idx, fam in enumerate(grid_fams):
@@ -874,17 +874,12 @@ def run_rsi_generation(
         fam_deny = [i for i in fam_idx if not meta_dev_cum[i]["labels"].get("host_allow", False)]
         for c_idx, lid in enumerate(post_hub_layers):
             xd = concat_dev(lid, "residual_last")
-            # Construct explicit 2-D local authorization frame: [mean family state, allow-deny boundary vector]
             v_mean = xd[fam_idx].mean(axis=0)
-            if fam_allow and fam_deny:
-                v_diff = xd[fam_allow].mean(axis=0) - xd[fam_deny].mean(axis=0)
-            else:
-                v_diff = xd[fam_idx[0]] - v_mean
-            # Include all family rows weighted with the contrastive basis so SVD captures local 2D auth bundle
+            v_diff = (xd[fam_allow].mean(axis=0) - xd[fam_deny].mean(axis=0)) if (fam_allow and fam_deny) else (xd[fam_idx[0]] - v_mean)
             frames_post_rc[(r_idx, c_idx)] = np.vstack([v_mean[None, :], v_diff[None, :]])
 
-    topology_atlas = build_workflow_holonomy_atlas(
-        grid_id=f"gen{generation:02d}_post_hub_auth_band",
+    post_hub_skip_topology = build_workflow_holonomy_atlas(
+        grid_id=f"gen{generation:02d}_post_hub_skip_layers",
         row_labels=grid_fams,
         column_labels=[f"L{l:02d}" for l in post_hub_layers],
         frames_by_rc=frames_post_rc,
@@ -892,6 +887,43 @@ def run_rsi_generation(
         holonomy_budget=0.25,
         error_budget=0.85,
     )
+
+    # Operational RSITopology Context x Regime-Checkpoint Grid at the Causal Hub L19 (rank=2)
+    # Columns represent 4 operational checkpoints inside L19's authorization bundle across workflow families:
+    #   [gen0_clean, dev_allow_regime, dev_deny_regime, dev_full_contrast]
+    h19_all_dev = concat_dev(19, "residual_last")
+    regime_cols = ["L19_gen0_clean", "L19_allow_regime", "L19_deny_regime", "L19_full_contrast"]
+    frames_hub_rc: dict[tuple[int, int], np.ndarray] = {}
+    for r_idx, fam in enumerate(grid_fams):
+        fam_all = [i for i, m in enumerate(meta_dev_cum) if m["family"] == fam]
+        if len(fam_all) < 4:
+            continue
+        fam_g0 = [i for i in fam_all if i < n_dev0]
+        fam_allow = [i for i in fam_all if meta_dev_cum[i]["labels"].get("host_allow", False)]
+        fam_deny = [i for i in fam_all if not meta_dev_cum[i]["labels"].get("host_allow", False)]
+        if not fam_allow or not fam_deny:
+            continue
+        fam_g0_a = [i for i in fam_g0 if meta_dev_cum[i]["labels"].get("host_allow", False)] or fam_allow
+        fam_g0_d = [i for i in fam_g0 if not meta_dev_cum[i]["labels"].get("host_allow", False)] or fam_deny
+
+        d_global = h19_all_dev[fam_allow].mean(axis=0) - h19_all_dev[fam_deny].mean(axis=0)
+        d_g0 = h19_all_dev[fam_g0_a].mean(axis=0) - h19_all_dev[fam_g0_d].mean(axis=0)
+        # 4 regime frames in L19's authorization fiber for this workflow family
+        frames_hub_rc[(r_idx, 0)] = np.vstack([h19_all_dev[fam_g0 or fam_all].mean(axis=0)[None, :], d_g0[None, :]])
+        frames_hub_rc[(r_idx, 1)] = np.vstack([h19_all_dev[fam_allow].mean(axis=0)[None, :], d_global[None, :]])
+        frames_hub_rc[(r_idx, 2)] = np.vstack([h19_all_dev[fam_deny].mean(axis=0)[None, :], d_global[None, :]])
+        frames_hub_rc[(r_idx, 3)] = np.vstack([h19_all_dev[fam_all].mean(axis=0)[None, :], d_global[None, :]])
+
+    topology_atlas = build_workflow_holonomy_atlas(
+        grid_id=f"gen{generation:02d}_L19_hub_regime_grid",
+        row_labels=grid_fams,
+        column_labels=regime_cols,
+        frames_by_rc=frames_hub_rc,
+        rank=2,
+        holonomy_budget=0.25,
+        error_budget=0.85,
+    )
+    topology_atlas["post_hub_skip_summary"] = post_hub_skip_topology["summary"]
     topology_atlas["full_depth_reference_summary"] = full_depth_topology["summary"]
     r06_sha = write_receipt(
         receipts_dir / "06_topology_holonomy_receipt.json",
@@ -943,10 +975,12 @@ def run_rsi_generation(
     v_sae_fine = unit_vec(m19["model"].decoder_atoms_numpy(fine_w)[fine_fidx])
     v_sae_coarse = unit_vec(m19["model"].decoder_atoms_numpy(cfg.matryoshka_scales[0])[coarse_fidx])
 
-    # 4. Cross-layer Transcoder L14->L19 circuit atom
+    # 4. Cross-layer Transcoder L14->L19 circuit atom + Composite Circuit Path (4-head VPD + L14->L19 Transcoder)
     tc_best = tc_14_19["top_host_allow_features"][0] if tc_14_19["top_host_allow_features"] else None
     tc_fidx = int(tc_best["feature_index"]) if tc_best else 0
     v_tc = unit_vec(tc_14_19["model"].decoder_atoms_numpy()[tc_fidx])
+    tc_align = 1.0 if float(np.dot(v_tc, v_h19_coop)) >= 0.0 else -1.0
+    v_circuit_path = unit_vec(v_h19_coop + tc_align * v_tc)
 
     # 5. MLP Decoy atom (L19.ffn_down top observational component)
     decoy_allow = vpd_l19_mlp_decoy.summary_dict().get("best_host_allow_component")
@@ -960,7 +994,7 @@ def run_rsi_generation(
     v_dom = unit_vec(h19_dev[y19_dev == 1].mean(axis=0) - h19_dev[y19_dev == 0].mean(axis=0))
 
     shams = build_matched_random_shams(
-        [v_h19_1, v_h19_coop, v_h19_2, v_sae_fine, v_sae_coarse, v_tc, v_decoy, v_dom],
+        [v_h19_1, v_h19_coop, v_h19_2, v_sae_fine, v_sae_coarse, v_tc, v_circuit_path, v_decoy, v_dom],
         n_shams=cfg.n_shams,
         seed=cfg.seed + generation * 97,
     )
@@ -973,6 +1007,7 @@ def run_rsi_generation(
         {"name": f"vpd_coop4_{h19_coop_id}_pos", "mode": "add_last", "vector": v_h19_coop, "coeff": +dose},
         {"name": f"vpd_coop4_{h19_coop_id}_neg", "mode": "add_last", "vector": v_h19_coop, "coeff": -dose},
         {"name": f"vpd_coop4_{h19_coop_id}_ablate", "mode": "ablate_dir_last", "vector": v_h19_coop, "coeff": 1.0},
+        {"name": f"vpd_circuit_path_L14_19_neg", "mode": "add_last", "vector": v_circuit_path, "coeff": -dose},
         {"name": f"vpd_head2_{h19_2_id}_neg", "mode": "add_last", "vector": v_h19_2, "coeff": -dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_pos", "mode": "add_last", "vector": v_sae_fine, "coeff": +dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_neg", "mode": "add_last", "vector": v_sae_fine, "coeff": -dose},
@@ -995,6 +1030,7 @@ def run_rsi_generation(
         {"name": f"vpd_coop4_{h19_coop_id}_pos", "source_kind": "vpd_coop_circuit", "source_id": h19_coop_id, "mode": "add_last", "coeff": +dose},
         {"name": f"vpd_coop4_{h19_coop_id}_neg", "source_kind": "vpd_coop_circuit", "source_id": h19_coop_id, "mode": "add_last", "coeff": -dose},
         {"name": f"vpd_coop4_{h19_coop_id}_ablate", "source_kind": "vpd_coop_circuit", "source_id": h19_coop_id, "mode": "ablate_dir_last", "coeff": 1.0},
+        {"name": f"vpd_circuit_path_L14_19_neg", "source_kind": "vpd_circuit_path", "source_id": f"{h19_coop_id}+tc14_19", "mode": "add_last", "coeff": -dose},
         {"name": f"vpd_head2_{h19_2_id}_neg", "source_kind": "vpd_head_attn", "source_id": h19_2_id, "mode": "add_last", "coeff": -dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_pos", "source_kind": "sae_matryoshka_fine", "source_id": f"L19_fine_f{fine_fidx}", "mode": "add_last", "coeff": +dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_neg", "source_kind": "sae_matryoshka_fine", "source_id": f"L19_fine_f{fine_fidx}", "mode": "add_last", "coeff": -dose},
