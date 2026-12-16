@@ -57,6 +57,10 @@ Labels agree along every graph walk. Connectivity leaves at most one realized la
 
 The typed star-swap theorem uses a disconnected component to construct a legal binary pre-state that satisfies every selected clause. Swapping a vertex from that component into the first target coordinate breaks the target in one legal transition. The argument applies to the star-swap subrelation of any larger transition relation through `closed_subrelation`.
 
+## Unverified draft: LowerBounds.lean
+
+`LowerBounds.lean` is an **unverified draft** kept in the tree for follow-up work. It is **not** part of the passing `check.py` audit (the MODULES list in `check.py` deliberately excludes it). Its two theorems currently do not compile (unsolved goal, depends on `sorryAx`). It is a single-coordinate-update bridge for the copy/max/min VT06 families, mirroring the star-swap pattern from `Disconnected.lean`. It is **not** claimed to be verified.
+
 ## Remaining qualification boundaries
 
 The other seven VT06 transition families still need formal violating-path constructions to combine with the general graph-cardinality theorem. Their existing finite audits and manuscript arguments retain their earlier scope. The full eight-family minimum-size equality remains open in Lean.

@@ -59,9 +59,9 @@ def main() -> int:
     log_dir.mkdir(parents=True, exist_ok=True)
     sources = [ORIGINAL] + [path for path, _ in MODULES]
     source_hashes = {str(path.relative_to(REPO)): sha256(path) for path in sources}
-    forbidden = {str(path.relative_to(REPO)): forbidden_source_tokens(path.read_text())
+    forbidden = {str(path.relative_to(REPO)): forbidden_source_tokens(path.read_text(encoding="utf-8"))
                  for path in sources}
-    names = [name for path, _ in MODULES for name in theorem_names(path.read_text())]
+    names = [name for path, _ in MODULES for name in theorem_names(path.read_text(encoding="utf-8"))]
     commands = []
     overall_started = time.monotonic()
 
@@ -75,7 +75,7 @@ def main() -> int:
             timed_out = False
             try:
                 result = subprocess.run([str(lean), *arguments], cwd=REPO, env=env,
-                                        text=True, stdout=subprocess.PIPE,
+                                        text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT,
                                         timeout=args.timeout, check=False)
                 exit_code, output = result.returncode, result.stdout
@@ -89,7 +89,7 @@ def main() -> int:
             elapsed = time.monotonic() - started
             output = output.replace(str(build), "<BUILD>")
             log_path = log_dir / (label + ".log")
-            log_path.write_text(output)
+            log_path.write_text(output, encoding="utf-8")
             display_args = [part.replace(str(build), "<BUILD>") for part in arguments]
             commands.append({"label": label, "command": ["lean", *display_args],
                              "exit_code": exit_code, "seconds": round(elapsed, 6),
@@ -111,7 +111,7 @@ def main() -> int:
         audit_source = "\n".join("import " + module for _, module in MODULES)
         audit_source += "\n\n" + "\n".join("#print axioms " + name for name in names) + "\n"
         audit = build / "AxiomAudit.lean"
-        audit.write_text(audit_source)
+        audit.write_text(audit_source, encoding="utf-8")
         audit_exit, audit_text = run("all_theorem_axioms", [str(audit)])
         seen = {}
         pattern = r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
@@ -140,7 +140,7 @@ def main() -> int:
             "total_seconds": round(time.monotonic() - overall_started, 6),
             "scope": "Core Lean definitions and theorem statements; no JS-to-Lean refinement proof",
         }
-        args.output.write_text(json.dumps(receipt, indent=2) + "\n")
+        args.output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"status": receipt["status"], "theorems": len(seen),
                           "missing": missing, "unexpected_axioms": unexpected,
                           "module_failures": module_failures,
