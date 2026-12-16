@@ -11,11 +11,11 @@
   "pilot_python_assertions": 253,
   "schema": "trace-fsc-02/validation-v1",
   "scope": "Finite executable semantics and separately compiled Lean declarations; refinement bridge remains open.",
-  "semantic_test_methods": 11,
+  "semantic_test_methods": 12,
   "source_sha256": {
     "independent_replay.py": "e353d3cb1019ed5f48519d7b827041d65ca9ec386264c21030eec9262a7ddc0b",
     "mcc_verify.py": "c94ad010d8795fd408e8326e04e74d826d8b58a446291e28fb1aff4cc5e28cb3",
-    "test_fsc.py": "10158d0e4df62b6f2ccaf2475ad81de0b7f022e2995ae585b59716d68304abc4",
+    "test_fsc.py": "600ecd853be478740aab55b27452e47bd745fd675bdaf8dee14405c6846bceb8",
     "verify.py": "abb8d9e4ae763b9b8d3dabfe1bfc4f8a48371c853d8adc79565d78063c4a3cf9"
   },
   "status": "PASS",

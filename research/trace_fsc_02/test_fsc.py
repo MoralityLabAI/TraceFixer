@@ -13,6 +13,12 @@ C = {c.id: c for c in CANDIDATES}
 
 
 class CoverageTests(unittest.TestCase):
+    def test_empty_utility_controls_cannot_qualify(self):
+        family = replace(FAMILIES["workflow"], positive_cases=[])
+        row = evaluate(family, C["workflow/block_completion"])
+        self.assertEqual(row["status"], "INVALID_REFERENCE")
+        self.assertFalse(row["qualified_for_bounded_use"])
+
     def test_exhaustive_relation_reduction_against_all_total_functions(self):
         comparisons = 0
         functions = list(product((0, 1), repeat=2))

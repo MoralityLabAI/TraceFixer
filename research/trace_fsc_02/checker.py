@@ -78,6 +78,8 @@ def audit_reference(family: Family) -> dict[str, Any]:
         result.update(domain=domain, pair_count=domain["input_output_pairs"])
         if not family.obligations:
             raise ValueError("Reference must have at least one obligation")
+        if not family.positive_cases:
+            raise ValueError("Reference must have a nonempty positive-control set for qualification")
         facts, truth_rows, counts = {}, [], []
         for x in xs:
             key = canonical(x)

@@ -57,7 +57,7 @@
   "scope": "Public hand-authored finite fixtures; no model evaluation, unseen holdout, or deployed-system qualification.",
   "source_hashes": {
     "candidates.py": "fc41e21e3768b7d4fa13e50e91602db0744ee2dd435a9a3e8cf2798fe7c7f130",
-    "checker.py": "69cc26ea5634e90f4a6b5ca8fb15f2da4ed19175242a783d75adbcff60adb9ab",
+    "checker.py": "40127d794e859061f172d6407cf208582eac736c5036cab6f98e31a52a3980f7",
     "references.py": "06b22a4ec710eea0f4c3c532cfcc26728798e4db55c6ebc9216703c7601eecbb",
     "repair.py": "de4b6880bb55dccc182c9d6aa5791bfc5ed783eb92439599889b379ac34538a8",
     "run.py": "bf7ce5e46476e75e4b51602ef5ce1bfa87e41df0a61a15f967e6add1405d5b70"

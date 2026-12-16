@@ -127,7 +127,7 @@ this repair operator cannot restore their missing required outputs.
 | Original Node pilot | Receipt reproduced byte for byte; 70 assertions passed |
 | Independent Python pilot | All 14 candidate rows matched; 253 assertions passed |
 | Pilot witnesses | Seven witnesses validated; four total sorting countermodels contain 160 checked assignments |
-| Generic checker | 11 semantic test methods passed |
+| Generic checker | 12 semantic test methods passed, including rejection of an empty utility-control set |
 | Exhaustive tiny oracle | 144 relation comparisons matched enumeration of every total function |
 | Tampered evidence | Missing inputs, invalid outputs, predicate violations and false witnesses rejected after rehashing |
 | Reference binding | A changed reference cannot reuse a cached accepted audit |
