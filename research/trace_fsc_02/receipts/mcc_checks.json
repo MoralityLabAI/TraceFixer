@@ -1,0 +1,45 @@
+{
+  "assertions": 9,
+  "cases": 4,
+  "lean_bindings": [
+    {
+      "axioms": [],
+      "claim_id": "MCC-01",
+      "declaration": "TraceFSC.ClaimCoverage.finite_scope_witness",
+      "instantiation": {
+        "bound": 10
+      },
+      "interpretation": "Reviewed mapping from manifest statement to the compiled theorem schema.",
+      "source_sha256": "533048fe861e8fc6354837b52d27b4add4e0d30d175f853d4325d9edeefb5a08",
+      "statement": "theorem finite_scope_witness (bound : Nat) :\n    (∀ n : Nat, n ≤ bound → n ≤ bound) ∧ ¬ (∀ n : Nat, n ≤ bound)",
+      "status": "MATCHED_KERNEL_CHECKED_SCHEMA"
+    },
+    {
+      "claim_id": "MCC-02",
+      "related_theorem_is_not_a_transfer": {
+        "declaration": "TraceFSC.ClaimCoverage.quantifier_change_fails",
+        "scope_difference": "Lean example uses natural numbers with n < m; this manifest checks a two-element domain with x != y."
+      },
+      "status": "PYTHON_WITNESS_EVIDENCE"
+    },
+    {
+      "claim_id": "MCC-03",
+      "related_theorem_is_not_a_transfer": null,
+      "status": "PYTHON_WITNESS_EVIDENCE"
+    },
+    {
+      "axioms": [],
+      "claim_id": "MCC-04",
+      "declaration": "TraceFSC.ClaimCoverage.explicit_assumption_bridge",
+      "instantiation": {},
+      "interpretation": "Reviewed mapping from manifest statement to the compiled theorem schema.",
+      "source_sha256": "533048fe861e8fc6354837b52d27b4add4e0d30d175f853d4325d9edeefb5a08",
+      "statement": "theorem explicit_assumption_bridge (p q : Prop) : Covers (p → q) p q",
+      "status": "MATCHED_KERNEL_CHECKED_SCHEMA"
+    }
+  ],
+  "manifest_sha256": "d1a355786170ae1805f3b25ce8b0b33686266765f5f4e7ac1c2763a1c631ba03",
+  "schema": "trace-fsc-02/mcc-replay-v1",
+  "scope": "Synthetic statement mappings and witnesses; external research claims require independent formalization review.",
+  "status": "PASS"
+}

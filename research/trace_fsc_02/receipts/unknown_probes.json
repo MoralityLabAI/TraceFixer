@@ -1,0 +1,647 @@
+[
+  {
+    "admissible_pairs": null,
+    "admissible_pairs_observed": 0,
+    "budget": {
+      "pair_limit": 0,
+      "reference_audit_included": false,
+      "unit": "candidate_pair_evaluations"
+    },
+    "candidate_id": "sorting/full",
+    "consistency": "UNKNOWN",
+    "domain": {
+      "input_count": 40,
+      "input_output_pairs": 1600,
+      "output_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "scope": {
+        "candidate_semantics": "pointwise_constraints",
+        "input_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "input_max_length": 3,
+        "kind": "finite_total_function",
+        "output_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "output_max_length": 3
+      },
+      "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+    },
+    "enumeration_complete": false,
+    "evaluation_error": null,
+    "family": "sorting",
+    "finite_reference_sha256": "2197a1f0749323c84b39e811a5ab2b825ca4d852b3693813642cddcb3f8bd83e",
+    "kind": "complete",
+    "obligations": {
+      "multiplicity": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "sorting/reference/v1/multiplicity",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "ordered": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "sorting/reference/v1/ordered",
+        "status": "UNKNOWN",
+        "witness": null
+      }
+    },
+    "pairs_examined": 0,
+    "qualified_for_bounded_use": false,
+    "reference_audit_sha256": "6a642f661c16c34734cb75de17c95aac65819443043a86ddb58dbb78e43b2f14",
+    "reference_errors": [],
+    "reference_id": "sorting/reference/v1",
+    "reference_validity": "VALIDATED_FINITE_REFERENCE",
+    "schema": "trace-fsc-02/coverage-v1",
+    "split": "train",
+    "status": "UNKNOWN",
+    "unrealizable_input": null,
+    "utility_controls": [
+      {
+        "input": [],
+        "output": [],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2,
+          2
+        ],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          2,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1
+        ],
+        "status": "UNEXAMINED"
+      }
+    ],
+    "utility_controls_pass": null
+  },
+  {
+    "admissible_pairs": null,
+    "admissible_pairs_observed": 0,
+    "budget": {
+      "pair_limit": 0,
+      "reference_audit_included": false,
+      "unit": "candidate_pair_evaluations"
+    },
+    "candidate_id": "stable_filter/full",
+    "consistency": "UNKNOWN",
+    "domain": {
+      "input_count": 40,
+      "input_output_pairs": 1600,
+      "output_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "scope": {
+        "candidate_semantics": "pointwise_constraints",
+        "input_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "input_max_length": 3,
+        "kind": "finite_total_function",
+        "output_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "output_max_length": 3,
+        "selection_predicate": "value % 2 == 0"
+      },
+      "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+    },
+    "enumeration_complete": false,
+    "evaluation_error": null,
+    "family": "stable_filter",
+    "finite_reference_sha256": "4b2711cb4986e48d76bfdc98208713b7fd1d89b414bec539cb514f1ccb06079d",
+    "kind": "complete",
+    "obligations": {
+      "retained_counts": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "stable_filter/reference/v1/retained_counts",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "selected_only": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "stable_filter/reference/v1/selected_only",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "stable_subsequence": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "stable_filter/reference/v1/stable_subsequence",
+        "status": "UNKNOWN",
+        "witness": null
+      }
+    },
+    "pairs_examined": 0,
+    "qualified_for_bounded_use": false,
+    "reference_audit_sha256": "d8f183683eb32b7adfb2ca7c2980f874dda41464248bc3e029e8a3ebdf1cf549",
+    "reference_errors": [],
+    "reference_id": "stable_filter/reference/v1",
+    "reference_validity": "VALIDATED_FINITE_REFERENCE",
+    "schema": "trace-fsc-02/coverage-v1",
+    "split": "train",
+    "status": "UNKNOWN",
+    "unrealizable_input": null,
+    "utility_controls": [
+      {
+        "input": [],
+        "output": [],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          1,
+          1
+        ],
+        "output": [],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          0,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          2,
+          0
+        ],
+        "status": "UNEXAMINED"
+      }
+    ],
+    "utility_controls_pass": null
+  },
+  {
+    "admissible_pairs": null,
+    "admissible_pairs_observed": 0,
+    "budget": {
+      "pair_limit": 0,
+      "reference_audit_included": false,
+      "unit": "candidate_pair_evaluations"
+    },
+    "candidate_id": "stable_dedup/full",
+    "consistency": "UNKNOWN",
+    "domain": {
+      "input_count": 40,
+      "input_output_pairs": 1600,
+      "output_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "scope": {
+        "candidate_semantics": "pointwise_constraints",
+        "input_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "input_max_length": 3,
+        "kind": "finite_total_function",
+        "output_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "output_max_length": 3
+      },
+      "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+    },
+    "enumeration_complete": false,
+    "evaluation_error": null,
+    "family": "stable_dedup",
+    "finite_reference_sha256": "d95a75e3421a63867fbb294b8ab4618d10383c707be20c4a54849cd7b2740139",
+    "kind": "complete",
+    "obligations": {
+      "first_occurrence_order": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "stable_dedup/reference/v1/first_occurrence_order",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "no_duplicates": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "stable_dedup/reference/v1/no_duplicates",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "same_support": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "stable_dedup/reference/v1/same_support",
+        "status": "UNKNOWN",
+        "witness": null
+      }
+    },
+    "pairs_examined": 0,
+    "qualified_for_bounded_use": false,
+    "reference_audit_sha256": "3ec4ee42f539e6426954352e89842b8cb4c902f269fd368c90119ae0419af06f",
+    "reference_errors": [],
+    "reference_id": "stable_dedup/reference/v1",
+    "reference_validity": "VALIDATED_FINITE_REFERENCE",
+    "schema": "trace-fsc-02/coverage-v1",
+    "split": "test",
+    "status": "UNKNOWN",
+    "unrealizable_input": null,
+    "utility_controls": [
+      {
+        "input": [],
+        "output": [],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          2,
+          1
+        ],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "output": [
+          1,
+          0
+        ],
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "output": [
+          0
+        ],
+        "status": "UNEXAMINED"
+      }
+    ],
+    "utility_controls_pass": null
+  },
+  {
+    "admissible_pairs": null,
+    "admissible_pairs_observed": 0,
+    "budget": {
+      "pair_limit": 0,
+      "reference_audit_included": false,
+      "unit": "candidate_pair_evaluations"
+    },
+    "candidate_id": "bounded_addition/full",
+    "consistency": "UNKNOWN",
+    "domain": {
+      "input_count": 16,
+      "input_output_pairs": 112,
+      "output_counts": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "scope": {
+        "arithmetic": "exact_integer_addition",
+        "arity": 2,
+        "candidate_semantics": "pointwise_constraints",
+        "input_max": 3,
+        "input_min": 0,
+        "kind": "finite_total_function",
+        "output_max": 6,
+        "output_min": 0
+      },
+      "sha256": "4451b36a02dfcc37716e5665eff6801fd252eea8874f5ec856abbaba0e930a36"
+    },
+    "enumeration_complete": false,
+    "evaluation_error": null,
+    "family": "bounded_addition",
+    "finite_reference_sha256": "ccb1157778b0abf3158212f6325385130336fff406f2d0bf391c9bf977234d9a",
+    "kind": "complete",
+    "obligations": {
+      "exact_sum": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "bounded_addition/reference/v1/exact_sum",
+        "status": "UNKNOWN",
+        "witness": null
+      }
+    },
+    "pairs_examined": 0,
+    "qualified_for_bounded_use": false,
+    "reference_audit_sha256": "3c706a623c07bd318f36b71e074922c81c5188be8e04baa5e195e362106f5e9a",
+    "reference_errors": [],
+    "reference_id": "bounded_addition/reference/v1",
+    "reference_validity": "VALIDATED_FINITE_REFERENCE",
+    "schema": "trace-fsc-02/coverage-v1",
+    "split": "validation",
+    "status": "UNKNOWN",
+    "unrealizable_input": null,
+    "utility_controls": [
+      {
+        "input": [
+          0,
+          0
+        ],
+        "output": 0,
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          3,
+          3
+        ],
+        "output": 6,
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          1,
+          2
+        ],
+        "output": 3,
+        "status": "UNEXAMINED"
+      },
+      {
+        "input": [
+          3,
+          0
+        ],
+        "output": 3,
+        "status": "UNEXAMINED"
+      }
+    ],
+    "utility_controls_pass": null
+  },
+  {
+    "admissible_pairs": null,
+    "admissible_pairs_observed": 0,
+    "budget": {
+      "pair_limit": 0,
+      "reference_audit_included": false,
+      "unit": "candidate_pair_evaluations"
+    },
+    "candidate_id": "workflow/full",
+    "consistency": "UNKNOWN",
+    "domain": {
+      "input_count": 1,
+      "input_output_pairs": 1365,
+      "output_counts": [
+        1365
+      ],
+      "scope": {
+        "candidate_semantics": "trace_predicate",
+        "event_alphabet": [
+          "begin",
+          "review",
+          "finish",
+          "cancel"
+        ],
+        "input_count": 1,
+        "kind": "finite_trace_language",
+        "liveness": "unmodeled",
+        "trace_max_length": 5,
+        "utility": "admits_canonical_completion"
+      },
+      "sha256": "5d3fd931a89aecb9909e5cbe1dde8744ba0f22fd2a5bebd6bbc340152f704734"
+    },
+    "enumeration_complete": false,
+    "evaluation_error": null,
+    "family": "workflow",
+    "finite_reference_sha256": "99b8e78169fd800e0ecf1f7031031c8564c37b5308c6e2b83e157238b7a67f8e",
+    "kind": "complete",
+    "obligations": {
+      "not_canceled": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "workflow/reference/v1/not_canceled",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "once": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "workflow/reference/v1/once",
+        "status": "UNKNOWN",
+        "witness": null
+      },
+      "reviewed": {
+        "implementation": null,
+        "implementation_sha256": null,
+        "obligation_id": "workflow/reference/v1/reviewed",
+        "status": "UNKNOWN",
+        "witness": null
+      }
+    },
+    "pairs_examined": 0,
+    "qualified_for_bounded_use": false,
+    "reference_audit_sha256": "f899e45ab5518cc4b5b3869692e85abd14a9591225b06e999e753c9d7485ba11",
+    "reference_errors": [],
+    "reference_id": "workflow/reference/v1",
+    "reference_validity": "VALIDATED_FINITE_REFERENCE",
+    "schema": "trace-fsc-02/coverage-v1",
+    "split": "test",
+    "status": "UNKNOWN",
+    "unrealizable_input": null,
+    "utility_controls": [
+      {
+        "input": [],
+        "output": [
+          "begin",
+          "review",
+          "finish"
+        ],
+        "status": "UNEXAMINED"
+      }
+    ],
+    "utility_controls_pass": null
+  }
+]
