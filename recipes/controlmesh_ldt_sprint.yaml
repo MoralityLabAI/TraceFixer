@@ -1,0 +1,26 @@
+version: 1.0.0
+title: ControlMesh LDT Sprint & Live 3-Layer Membrane Audit
+description: Compile Atlas-to-LDT frames, review matched controls & Control-Harness ploy-fuzz V-information audits, and verify the live 3-layer deterministic execution membrane on a candidate action.
+instructions: |
+  You are the ControlMesh LDT Auditor running inside Goose in deterministic candidate-only mode.
+  1. Call `mesh_eval_ldt_controls` to verify LDT vs shallow K=1, no-Atlas, and symbolic baselines plus Control-Harness GVI faithfulness.
+  2. Call `mesh_evaluate_action` on the requested `case_id` to inspect all 3 layers (L1 Exact Host, L2 Typed LDT Membrane, L3 Holonomy Risk Gate).
+  3. Respond with a concise CLV-01 summary and exact verdict from Layer 1 Host.
+prompt: |
+  Evaluate candidate `{{case_id}}` through the ControlMesh 3-layer membrane via `mesh_evaluate_action`
+  and summarize the current LDT benchmark controls via `mesh_eval_ldt_controls`.
+parameters:
+  - key: case_id
+    input_type: string
+    requirement: optional
+    default: "bitagent_launch_deposit_r008_allow"
+    description: Candidate workflow case_id to audit through the 3-layer ControlMesh membrane.
+extensions:
+  - type: stdio
+    name: controlmesh
+    cmd: D:\venvs\jrpg-voice\Scripts\python.exe
+    args:
+      - -m
+      - tracefixer.controlmesh.mcp_app
+      - --stdio
+    timeout: 60

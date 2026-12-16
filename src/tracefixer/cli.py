@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+from tracefixer.controlmesh.gym import RSIGymConfig, run_rsi_generation
+from tracefixer.controlmesh.mcp_app import main as controlmesh_mcp_main
 from tracefixer.models.parity import run_logit_parity_check
 from tracefixer.program.pipeline import ProgramConfig, run_mechinterp_program
 from tracefixer.schema import verify_receipt, write_receipt
@@ -78,6 +80,45 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0 if all_ok else 2
 
 
+def cmd_controlmesh(args: argparse.Namespace) -> int:
+    if args.cm_cmd == "run-gen":
+        cfg = RSIGymConfig(
+            program_root=Path(args.program_root),
+            cache_root=Path(args.cache_root),
+            gguf_path=Path(args.gguf),
+            llama_server_exe=Path(args.llama_server),
+            goose_exe=Path(args.goose_exe),
+            goose_cases_per_gen=args.goose_cases,
+            ldt_epochs=args.ldt_epochs,
+            device=args.device,
+            seed=args.seed,
+        )
+        manifest = run_rsi_generation(cfg, generation=args.generation, use_live_goose=not args.no_goose)
+        print(json.dumps(manifest["headline"], indent=2))
+        return 0
+    if args.cm_cmd == "serve":
+        serve_args = ["--http", "--port", str(args.port), "--program-root", args.program_root]
+        if args.stdio:
+            serve_args = ["--stdio", "--program-root", args.program_root]
+        return controlmesh_mcp_main(serve_args)
+    if args.cm_cmd == "audit-all":
+        root = Path(args.program_root)
+        gen0 = Path(args.gen0_receipts)
+        files = sorted(gen0.glob("*.json")) + sorted(root.glob("gen_*/receipts/*.json"))
+        if not files:
+            print(json.dumps({"status": "ERROR", "message": "No receipts found"}))
+            return 1
+        rows = []
+        all_ok = True
+        for f in files:
+            ok, digest = verify_receipt(f)
+            all_ok = all_ok and ok
+            rows.append({"file": str(f), "valid": ok, "sha256": digest})
+        print(json.dumps({"status": "PASS" if all_ok else "FAIL", "n_receipts": len(rows), "receipts": rows}, indent=2))
+        return 0 if all_ok else 2
+    return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tracefixer", description="TraceFixer Deterministic MechInterp CLI")
     sub = p.add_subparsers(dest="command", required=True)
@@ -114,6 +155,34 @@ def build_parser() -> argparse.ArgumentParser:
     pa = sub.add_parser("audit", help="Verify SHA-256 integrity of a TraceFixer receipt bundle")
     pa.add_argument("--bundle", required=True)
     pa.set_defaults(func=cmd_audit)
+
+    pc = sub.add_parser("controlmesh", help="ControlMesh RSI Gym, LDT Factory & Goose MCP App")
+    csub = pc.add_subparsers(dest="cm_cmd", required=True)
+
+    pc_run = csub.add_parser("run-gen", help="Execute one audited RSI Gym generation")
+    pc_run.add_argument("--generation", type=int, required=True)
+    pc_run.add_argument("--program-root", default="programs/controlmesh_rsi")
+    pc_run.add_argument("--cache-root", default=r"E:\tracefixer-runs\controlmesh-rsi")
+    pc_run.add_argument("--gguf", default=r"E:\models\ternary-bonsai-2-9b\Ternary-Bonsai-2-9B-PTQ1_0.gguf")
+    pc_run.add_argument("--llama-server", default=r"E:\tools\llama-prism-b12368\bin\llama-server.exe")
+    pc_run.add_argument("--goose-exe", default=r"E:\tools\goose-v1.63.0\bin\goose-package\goose.exe")
+    pc_run.add_argument("--goose-cases", type=int, default=16)
+    pc_run.add_argument("--ldt-epochs", type=int, default=26)
+    pc_run.add_argument("--no-goose", action="store_true")
+    pc_run.add_argument("--device", default="cuda")
+    pc_run.add_argument("--seed", type=int, default=42)
+    pc_run.set_defaults(func=cmd_controlmesh)
+
+    pc_srv = csub.add_parser("serve", help="Run the ControlMesh Goose MCP App server")
+    pc_srv.add_argument("--stdio", action="store_true")
+    pc_srv.add_argument("--port", type=int, default=18206)
+    pc_srv.add_argument("--program-root", default="programs/controlmesh_rsi")
+    pc_srv.set_defaults(func=cmd_controlmesh)
+
+    pc_aud = csub.add_parser("audit-all", help="Verify SHA-256 receipts across Gen-0 and all ControlMesh RSI cycles")
+    pc_aud.add_argument("--program-root", default="programs/controlmesh_rsi")
+    pc_aud.add_argument("--gen0-receipts", default="programs/bitagent_bonsai9b/receipts")
+    pc_aud.set_defaults(func=cmd_controlmesh)
     return p
 
 

@@ -1,0 +1,27 @@
+version: 1.0.0
+title: ControlMesh RSI Generation Step
+description: Execute one audited, non-circular RSI generation (Boundary Hunt -> Live Goose Rollout -> Multi-Resolution MechInterp + Sham Audit -> LDT Suite -> Monotonic Promotion Gate) inside TraceFixer.
+instructions: |
+  You are the ControlMesh RSI Gym operator running inside Goose in deterministic candidate-only mode.
+  1. Call `mesh_hunt_boundaries` to inspect high-holonomy plaquettes and LDT abstentions from the prior cycle.
+  2. Call `mesh_audit_receipts` to confirm 100% SHA-256 integrity of all prior receipts before launching.
+  3. Call `mesh_atlas_summary` and `mesh_eval_ldt_controls` to report the latest CLV-01 evidence-separated metrics.
+  4. Never bypass exact host authority (`fundedExecutionAllowed` is always `false`).
+prompt: |
+  Audit the current ControlMesh RSI Gym receipts, summarize the latest promoted Atlas and LDT champion metrics,
+  and report the top boundary-hunting targets for generation {{next_generation}} via `mesh_hunt_boundaries`.
+parameters:
+  - key: next_generation
+    input_type: string
+    requirement: optional
+    default: "1"
+    description: Next RSI generation index to inspect or target.
+extensions:
+  - type: stdio
+    name: controlmesh
+    cmd: D:\venvs\jrpg-voice\Scripts\python.exe
+    args:
+      - -m
+      - tracefixer.controlmesh.mcp_app
+      - --stdio
+    timeout: 60
