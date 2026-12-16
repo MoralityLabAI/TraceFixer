@@ -1,0 +1,461 @@
+{
+  "schema": "veil-trace-07-exact-controls-v1",
+  "generated_at": "2026-12-16T05:48:58.727Z",
+  "controls": [
+    {
+      "name": "cardinality_witness_reuse",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "families": {
+            "modular_transfer": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.7799499999999995,
+              "errors": []
+            },
+            "ordered_pipeline": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 3.376250000000006,
+              "errors": []
+            },
+            "nonlinear_energy": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 2.32705,
+              "errors": []
+            },
+            "phase_cycle": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 1.612799999999993,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 1.9699249999999964,
+          "median_time_ms": 2.0348499999999987,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 80
+        },
+        "dev": {
+          "tasks": 64,
+          "families": {
+            "lexicographic_meter": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 5.515399999999971,
+              "errors": []
+            },
+            "guarded_escrow": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 3.9817500000000052,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 4.748574999999988,
+          "median_time_ms": 5.432150000000036,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 64
+        },
+        "test": {
+          "tasks": 32,
+          "families": {
+            "queue_accounting": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 1.7223999999999933,
+              "errors": []
+            },
+            "guarded_mutex": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.5368000000000279,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 1.1296000000000106,
+          "median_time_ms": 0.8892999999999915,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 32
+        }
+      }
+    },
+    {
+      "name": "branching_witness_reuse",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "families": {
+            "modular_transfer": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.22319999999996298,
+              "errors": []
+            },
+            "ordered_pipeline": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 1.3216999999999643,
+              "errors": []
+            },
+            "nonlinear_energy": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.7644999999999982,
+              "errors": []
+            },
+            "phase_cycle": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.35360000000002856,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.5590500000000134,
+          "median_time_ms": 0.6947999999999297,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 80
+        },
+        "dev": {
+          "tasks": 64,
+          "families": {
+            "lexicographic_meter": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 2.894650000000013,
+              "errors": []
+            },
+            "guarded_escrow": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 3.7308499999999754,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 3.312749999999994,
+          "median_time_ms": 3.0432500000000005,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 64
+        },
+        "test": {
+          "tasks": 32,
+          "families": {
+            "queue_accounting": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.5673499999999194,
+              "errors": []
+            },
+            "guarded_mutex": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.20680000000004384,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.38707499999998163,
+          "median_time_ms": 0.34050000000002,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 32
+        }
+      }
+    },
+    {
+      "name": "houdini_cardinality",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "families": {
+            "modular_transfer": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.09064999999986867,
+              "errors": []
+            },
+            "ordered_pipeline": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 1.1654499999999643,
+              "errors": []
+            },
+            "nonlinear_energy": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.7124999999999773,
+              "errors": []
+            },
+            "phase_cycle": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.4454999999999245,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.5789999999999509,
+          "median_time_ms": 0.529549999999972,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 80
+        },
+        "dev": {
+          "tasks": 64,
+          "families": {
+            "lexicographic_meter": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 2.896150000000034,
+              "errors": []
+            },
+            "guarded_escrow": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 3.102149999999938,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 2.999149999999986,
+          "median_time_ms": 2.896150000000034,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 64
+        },
+        "test": {
+          "tasks": 32,
+          "families": {
+            "queue_accounting": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.5904499999999189,
+              "errors": []
+            },
+            "guarded_mutex": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.20939999999995962,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.39992499999993925,
+          "median_time_ms": 0.37065000000006876,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 32
+        }
+      }
+    },
+    {
+      "name": "houdini_branching",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "families": {
+            "modular_transfer": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.08394999999995889,
+              "errors": []
+            },
+            "ordered_pipeline": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 1.022899999999936,
+              "errors": []
+            },
+            "nonlinear_energy": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.7478999999999587,
+              "errors": []
+            },
+            "phase_cycle": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.47004999999990105,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.6089749999999299,
+          "median_time_ms": 0.57325000000003,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 80
+        },
+        "dev": {
+          "tasks": 64,
+          "families": {
+            "lexicographic_meter": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 2.635599999999954,
+              "errors": []
+            },
+            "guarded_escrow": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 3.744999999999891,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 3.1902999999999224,
+          "median_time_ms": 3.198599999999942,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 64
+        },
+        "test": {
+          "tasks": 32,
+          "families": {
+            "queue_accounting": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.5448499999999967,
+              "errors": []
+            },
+            "guarded_mutex": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.2807500000000118,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.4128000000000043,
+          "median_time_ms": 0.37175000000002,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 32
+        }
+      }
+    },
+    {
+      "name": "houdini_branching_coverage_order",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "families": {
+            "modular_transfer": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.06434999999999036,
+              "errors": []
+            },
+            "ordered_pipeline": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 1.1905500000000302,
+              "errors": []
+            },
+            "nonlinear_energy": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.7111499999999751,
+              "errors": []
+            },
+            "phase_cycle": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.4423499999999194,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.5767499999999472,
+          "median_time_ms": 0.49615000000005693,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 80
+        },
+        "dev": {
+          "tasks": 64,
+          "families": {
+            "lexicographic_meter": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 2.654800000000023,
+              "errors": []
+            },
+            "guarded_escrow": {
+              "count": 32,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 3.615300000000161,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 3.135050000000092,
+          "median_time_ms": 2.8419500000001108,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 64
+        },
+        "test": {
+          "tasks": 32,
+          "families": {
+            "queue_accounting": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.46595000000002074,
+              "errors": []
+            },
+            "guarded_mutex": {
+              "count": 16,
+              "valid_rate": 1,
+              "unsat_rate": 0.5,
+              "median_time_ms": 0.2499000000000251,
+              "errors": []
+            }
+          },
+          "family_balanced_median_time_ms": 0.3579250000000229,
+          "median_time_ms": 0.34829999999988104,
+          "valid_rate": 1,
+          "solved_within_budget_rate": 1,
+          "within_budget_count": 32
+        }
+      }
+    }
+  ]
+}
