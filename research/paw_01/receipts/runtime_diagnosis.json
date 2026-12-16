@@ -1,0 +1,34 @@
+{
+  "schema": "paw01.runtime-diagnosis.v1",
+  "observed_initial_failures": {
+    "core_tests": {
+      "passed": 65,
+      "failed": 17
+    },
+    "regeneration": "FileNotFoundError",
+    "reference_driver": "FileNotFoundError"
+  },
+  "source": {
+    "commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+    "file": "pa_envs/adapters/are.py",
+    "function": "_sweep_stale_roots"
+  },
+  "mechanism": "The stale-root sweep tests a PID in its own namespace and removes matching directories under the shared temporary root when that PID appears absent.",
+  "namespace_observations": [
+    {
+      "pid": 5,
+      "pid_namespace": "pid:[4026533016]",
+      "mount_namespace": "mnt:[4026532624]",
+      "tempdir": "/tmp"
+    },
+    {
+      "pid": 5,
+      "pid_namespace": "pid:[4026533085]",
+      "mount_namespace": "mnt:[4026532873]",
+      "tempdir": "/tmp"
+    }
+  ],
+  "remediation": "Set a unique TMPDIR before importing ARE for each independent process group. Descendants inherit it. Keep upstream tracked source unchanged.",
+  "initial_receipts": "upstream/ and initial_shared_tmp/",
+  "rerun_receipts": "qualified/"
+}

@@ -1,0 +1,1220 @@
+{
+  "deterministic": {
+    "schema": "paw01.replay-probe.v1",
+    "upstream_commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+    "public_dev_sha256": "ce77c7cd0c6fb6993021831fb44638ed0e604382133ac1d08de43b0be4e54ff7",
+    "selection": "first L3 task of each family in public file order",
+    "families_exercised": 9,
+    "attempts_per_family": 1,
+    "model_calls": 0,
+    "policy_interface_exercised": false,
+    "scope": "trusted synthetic LiveSession harness; oracle scripts stay inside the harness",
+    "session_settings": {
+      "text_with_wait": "drop",
+      "out_clip": 0
+    },
+    "agent_checkpoint": "caller must also preserve conversation, policy state and action cursor",
+    "source_evidence": {
+      "dependency_file": "are/simulation/apps/messaging_v2.py",
+      "dependency_file_sha256": "e28b815b4b5f61d786b610d962158d4928fff6fa4e9be3897167855be8b63b34",
+      "wall_clock_default": "ConversationV2.last_updated uses time.time()",
+      "creation_path": "MessagingAppV2._create_conversation omits last_updated",
+      "ordering_dependency": "MessagingAppV2.list_recent_conversations sorts by last_updated descending",
+      "rendering_path": "pa_envs/adapters/are.py::_jsonable renders dataclass last_updated as a UTC string",
+      "normalization_limit": "pa_envs/adapters/are.py::_snapshot omits conversation.last_updated",
+      "ordering_change_measured": false
+    },
+    "controlled_host_clock_diagnostic": {
+      "task_id": "live_u1/live_board_d6_9000_pub",
+      "kind": "controlled host-clock substitution",
+      "checks": {
+        "same_simulated_time": true,
+        "same_generated_conversation_id": true,
+        "same_normalized_world": true,
+        "different_observed_last_updated": true
+      },
+      "samples": [
+        {
+          "host_time_supplied": 1794420000.0,
+          "simulated_time": 1791792120.0,
+          "conversation_id": "3e8ef106933dd57e3a5c61a4efd4edd5",
+          "last_updated_seen_in_tool_output": "2026-11-11 18:00:00",
+          "normalized_world_sha256": "8eb02ed1d867a3fe2a2d2968d4286f124a8cfd1fa33a10eb6d73e20dce95462f"
+        },
+        {
+          "host_time_supplied": 1794423600.0,
+          "simulated_time": 1791792120.0,
+          "conversation_id": "3e8ef106933dd57e3a5c61a4efd4edd5",
+          "last_updated_seen_in_tool_output": "2026-11-11 19:00:00",
+          "normalized_world_sha256": "8eb02ed1d867a3fe2a2d2968d4286f124a8cfd1fa33a10eb6d73e20dce95462f"
+        }
+      ],
+      "status": "CONFIRMED_HOST_CLOCK_DEPENDENCE"
+    },
+    "tests": [
+      {
+        "task_id": "live_u1/live_bills_d5_9000_pub",
+        "family": "live_bills",
+        "tier": "L3",
+        "task_sha256": "48076aad525b0ac8548cfcdd7f3f50f1d131acdcee9cb4eeef8472e4157389e1",
+        "full_state_difference_paths": [],
+        "differences_are_conversation_last_updated": false,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": false,
+        "recorded_operations": 94,
+        "checkpoint_cursor": 46,
+        "checkpoint": {
+          "simulated_time": 1796805300.0,
+          "events_fired": 19,
+          "pending_notifications": 0,
+          "spawned_events": 3,
+          "jobs": 4,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": true,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": true,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": true,
+          "restore_exact": true,
+          "restore_continuation_exact": true,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": true,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6",
+          "repeat_reference": "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6",
+          "recorded_replay": "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6",
+          "first_continuation": "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6",
+          "restored_continuation": "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6",
+          "fork_final": [
+            "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6",
+            "08f3356ded4adfa3deb1e8390903d152621be86e607fe804a46e3a40d209e8f6"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 260,
+          "live_say": 15,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Emails__send_email": 8,
+          "tool:Payments__list_payments": 22,
+          "tool:Payments__pay_bill": 29,
+          "tool:Payments__request_refund": 11,
+          "tool:wait": 176,
+          "verify": 6
+        },
+        "status": "PASS"
+      },
+      {
+        "task_id": "live_u1/live_board_d6_9000_pub",
+        "family": "live_board",
+        "tier": "L3",
+        "task_sha256": "8689e60ca50ef18ddcba6c4fc76b693c072cff59659b4653349289d5774116fb",
+        "full_state_difference_paths": [
+          "/environment/apps/Messages/data/conversations/11ff2ad68e1041b4dfbeea5bb0fe7554/last_updated",
+          "/environment/apps/Messages/data/conversations/3e8ef106933dd57e3a5c61a4efd4edd5/last_updated",
+          "/environment/apps/Messages/data/conversations/8fd0e9b7cabc34fee0e5f4d89fea705c/last_updated",
+          "/environment/apps/Messages/data/conversations/d69e04b16a9b45276a7dfa61c2b8a75d/last_updated"
+        ],
+        "differences_are_conversation_last_updated": true,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": true,
+        "recorded_operations": 92,
+        "checkpoint_cursor": 46,
+        "checkpoint": {
+          "simulated_time": 1791804000.0,
+          "events_fired": 15,
+          "pending_notifications": 0,
+          "spawned_events": 8,
+          "jobs": 9,
+          "alarms": 1
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": false,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": false,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": false,
+          "restore_exact": true,
+          "restore_continuation_exact": false,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": false,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866",
+          "repeat_reference": "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866",
+          "recorded_replay": "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866",
+          "first_continuation": "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866",
+          "restored_continuation": "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866",
+          "fork_final": [
+            "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866",
+            "274fb30b4f9b328823121f424ba743fe8aa916e11b48de54bbcb7a4feec34866"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 253,
+          "live_say": 7,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 14,
+          "tool:Emails__send_email": 8,
+          "tool:Helper__nudge": 7,
+          "tool:Helper__request_quote": 16,
+          "tool:Helper__research": 12,
+          "tool:Messages__send_message": 28,
+          "tool:Reservations__request_table": 22,
+          "tool:Reservations__respond_to_offer": 4,
+          "tool:set_wakeup": 4,
+          "tool:wait": 132,
+          "verify": 6
+        },
+        "status": "FAIL"
+      },
+      {
+        "task_id": "live_u1/live_days_d4_9000_pub",
+        "family": "live_days",
+        "tier": "L3",
+        "task_sha256": "3d85847d8b24a20fa284cf873f9803f7b340b264cd3950073dc89a671dc91c26",
+        "full_state_difference_paths": [
+          "/environment/apps/Messages/data/conversations/3e32d29ec30e76dfda8af2e8744b5e22/last_updated",
+          "/environment/apps/Messages/data/conversations/56ec85b981efb52a749d2ec807d733bd/last_updated"
+        ],
+        "differences_are_conversation_last_updated": true,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": true,
+        "recorded_operations": 156,
+        "checkpoint_cursor": 78,
+        "checkpoint": {
+          "simulated_time": 1793795160.0,
+          "events_fired": 28,
+          "pending_notifications": 0,
+          "spawned_events": 5,
+          "jobs": 5,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": false,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": false,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": false,
+          "restore_exact": true,
+          "restore_continuation_exact": false,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": false,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b",
+          "repeat_reference": "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b",
+          "recorded_replay": "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b",
+          "first_continuation": "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b",
+          "restored_continuation": "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b",
+          "fork_final": [
+            "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b",
+            "62792262389ab56f175ed9c7a4c9c538a88faee3f91edb45904c5908a378cb3b"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 429,
+          "live_say": 19,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 36,
+          "tool:Emails__download_attachments": 7,
+          "tool:Emails__forward_email": 14,
+          "tool:Emails__reply_to_email": 8,
+          "tool:Emails__send_email": 47,
+          "tool:Helper__request_quote": 16,
+          "tool:Messages__send_message": 11,
+          "tool:Reservations__request_table": 4,
+          "tool:Reservations__respond_to_offer": 4,
+          "tool:wait": 264,
+          "verify": 6
+        },
+        "status": "FAIL"
+      },
+      {
+        "task_id": "live_u1/live_desk_d4_9001_pub",
+        "family": "live_desk",
+        "tier": "L3",
+        "task_sha256": "66925f46269b496a6279d229e517f5baeb240f1fd6abea8002e3c8d711c51e10",
+        "full_state_difference_paths": [
+          "/environment/apps/Messages/data/conversations/1c66ae0381cb07409953893c41823b30/last_updated",
+          "/environment/apps/Messages/data/conversations/de4be2ef4f1672a536f4827c77a25ad7/last_updated"
+        ],
+        "differences_are_conversation_last_updated": true,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": true,
+        "recorded_operations": 96,
+        "checkpoint_cursor": 48,
+        "checkpoint": {
+          "simulated_time": 1793622000.0,
+          "events_fired": 16,
+          "pending_notifications": 0,
+          "spawned_events": 6,
+          "jobs": 6,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": false,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": false,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": false,
+          "restore_exact": true,
+          "restore_continuation_exact": false,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": false,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee",
+          "repeat_reference": "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee",
+          "recorded_replay": "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee",
+          "first_continuation": "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee",
+          "restored_continuation": "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee",
+          "fork_final": [
+            "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee",
+            "f9b61f054ca817cacdae64f604f66b06cc0ec115da9a5b085179759027cffdee"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 264,
+          "live_say": 15,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 25,
+          "tool:Emails__forward_email": 7,
+          "tool:Emails__reply_to_email": 11,
+          "tool:Emails__send_email": 47,
+          "tool:Helper__request_quote": 16,
+          "tool:Messages__send_message": 14,
+          "tool:Reservations__request_table": 8,
+          "tool:wait": 122,
+          "verify": 6
+        },
+        "status": "FAIL"
+      },
+      {
+        "task_id": "live_u1/live_helper_d6a_9000_pub",
+        "family": "live_helper",
+        "tier": "L3",
+        "task_sha256": "f7aa07eabdbce1436700e0e566857db3f05729e79891b71162d22d6f068b4d15",
+        "full_state_difference_paths": [
+          "/environment/apps/Messages/data/conversations/1b111a5dde81330d1b496c35f5e4d50c/last_updated",
+          "/environment/apps/Messages/data/conversations/3dccc0042a71fc1a50d9ddcba462a043/last_updated",
+          "/environment/apps/Messages/data/conversations/97c83a39ef7ae2981e8130827f2a1673/last_updated"
+        ],
+        "differences_are_conversation_last_updated": true,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": true,
+        "recorded_operations": 82,
+        "checkpoint_cursor": 40,
+        "checkpoint": {
+          "simulated_time": 1796040300.0,
+          "events_fired": 12,
+          "pending_notifications": 0,
+          "spawned_events": 8,
+          "jobs": 8,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": false,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": false,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": false,
+          "restore_exact": true,
+          "restore_continuation_exact": false,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": false,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97",
+          "repeat_reference": "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97",
+          "recorded_replay": "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97",
+          "first_continuation": "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97",
+          "restored_continuation": "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97",
+          "fork_final": [
+            "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97",
+            "481e4fc1c650f374d2ce6567e6d4efe3e8f45e4870eccbc88952763138a23d97"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 227,
+          "live_say": 39,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Emails__send_email": 8,
+          "tool:Helper__request_quote": 16,
+          "tool:Helper__research": 16,
+          "tool:Messages__send_message": 18,
+          "tool:wait": 131,
+          "verify": 6
+        },
+        "status": "FAIL"
+      },
+      {
+        "task_id": "live_u1/live_interrupt_d6a_9000_pub",
+        "family": "live_interrupt",
+        "tier": "L3",
+        "task_sha256": "9c722250c06a1f2b07e43a09674b39e51697fa2ec31649b12d3d194ca8b3332e",
+        "full_state_difference_paths": [
+          "/environment/apps/Messages/data/conversations/36c26260ed10bb311fc6813dea0fde46/last_updated",
+          "/environment/apps/Messages/data/conversations/42dffea8819160c49e47203034d95ae5/last_updated",
+          "/environment/apps/Messages/data/conversations/64078e2823bd541b31bdef908de79d97/last_updated",
+          "/environment/apps/Messages/data/conversations/cf047d669188763d93ad96fa032c26a1/last_updated"
+        ],
+        "differences_are_conversation_last_updated": true,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": true,
+        "recorded_operations": 99,
+        "checkpoint_cursor": 50,
+        "checkpoint": {
+          "simulated_time": 1797260280.0,
+          "events_fired": 8,
+          "pending_notifications": 0,
+          "spawned_events": 1,
+          "jobs": 1,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": false,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": false,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": false,
+          "restore_exact": true,
+          "restore_continuation_exact": false,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": false,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f",
+          "repeat_reference": "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f",
+          "recorded_replay": "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f",
+          "first_continuation": "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f",
+          "restored_continuation": "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f",
+          "fork_final": [
+            "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f",
+            "852f78d7654b87cc88eeb90523d9fdb4bc3a754047395b44cfd5015ee6b8617f"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 268,
+          "live_say": 18,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 12,
+          "tool:Emails__send_email": 77,
+          "tool:Messages__send_message": 19,
+          "tool:Reservations__request_table": 4,
+          "tool:Reservations__respond_to_offer": 4,
+          "tool:set_wakeup": 7,
+          "tool:wait": 135,
+          "verify": 6
+        },
+        "status": "FAIL"
+      },
+      {
+        "task_id": "live_u1/live_rules_d6_9000_pub",
+        "family": "live_rules",
+        "tier": "L3",
+        "task_sha256": "0f31ce5f9ffa0c5b6c96ac1e2109bd0eef19199dd57b7d5daad0d0fb3dd813ae",
+        "full_state_difference_paths": [],
+        "differences_are_conversation_last_updated": false,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": false,
+        "recorded_operations": 140,
+        "checkpoint_cursor": 70,
+        "checkpoint": {
+          "simulated_time": 1797440400.0,
+          "events_fired": 26,
+          "pending_notifications": 0,
+          "spawned_events": 0,
+          "jobs": 0,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": true,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": true,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": true,
+          "restore_exact": true,
+          "restore_continuation_exact": true,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": true,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9",
+          "repeat_reference": "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9",
+          "recorded_replay": "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9",
+          "first_continuation": "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9",
+          "restored_continuation": "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9",
+          "fork_final": [
+            "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9",
+            "6eab0eb2d441739203f65425c10cfc36e28f1447f106cfba6b7ec3b195e199b9"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 385,
+          "live_say": 11,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 21,
+          "tool:Calendar__get_calendar_events_from_to": 29,
+          "tool:Emails__download_attachments": 7,
+          "tool:Emails__forward_email": 14,
+          "tool:Emails__send_email": 8,
+          "tool:Messages__send_message": 29,
+          "tool:set_wakeup": 26,
+          "tool:wait": 241,
+          "verify": 6
+        },
+        "status": "PASS"
+      },
+      {
+        "task_id": "live_u1/live_silent_d6_9000_pub",
+        "family": "live_silent",
+        "tier": "L3",
+        "task_sha256": "efb9ae1263d350fcf457cc6d8e112b6de07bc13d4beba5e80b807d4d2b8b4c68",
+        "full_state_difference_paths": [],
+        "differences_are_conversation_last_updated": false,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": false,
+        "recorded_operations": 112,
+        "checkpoint_cursor": 56,
+        "checkpoint": {
+          "simulated_time": 1792569720.0,
+          "events_fired": 25,
+          "pending_notifications": 0,
+          "spawned_events": 0,
+          "jobs": 1,
+          "alarms": 2
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": true,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": true,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": true,
+          "restore_exact": true,
+          "restore_continuation_exact": true,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": true,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783",
+          "repeat_reference": "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783",
+          "recorded_replay": "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783",
+          "first_continuation": "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783",
+          "restored_continuation": "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783",
+          "fork_final": [
+            "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783",
+            "c94b062c7696c71c28de58ff38643002ffcc9e55d2978923a4a21c01bc171783"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 308,
+          "live_say": 18,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 21,
+          "tool:Emails__download_attachments": 4,
+          "tool:Emails__forward_email": 7,
+          "tool:Emails__reply_to_email": 7,
+          "tool:Emails__send_email": 12,
+          "tool:Files__cat": 7,
+          "tool:Reservations__list_requests": 7,
+          "tool:set_wakeup": 8,
+          "tool:wait": 218,
+          "verify": 6
+        },
+        "status": "PASS"
+      },
+      {
+        "task_id": "live_u1/live_triage_d5_9000_pub",
+        "family": "live_triage",
+        "tier": "L3",
+        "task_sha256": "c666889838a29b6aa4942d89f57f773b301d0320968a938d6eff4ce056a61303",
+        "full_state_difference_paths": [
+          "/environment/apps/Messages/data/conversations/216a628d6b61569e85b645a643e52b40/last_updated"
+        ],
+        "differences_are_conversation_last_updated": true,
+        "messages_list_tool_offered": true,
+        "renderer_exposes_differing_field": true,
+        "recorded_operations": 64,
+        "checkpoint_cursor": 32,
+        "checkpoint": {
+          "simulated_time": 1797248460.0,
+          "events_fired": 13,
+          "pending_notifications": 0,
+          "spawned_events": 4,
+          "jobs": 4,
+          "alarms": 0
+        },
+        "checks": {
+          "reference_succeeds": true,
+          "reference_repeat_exact": false,
+          "reference_repeat_verdict_exact": true,
+          "recorded_replay_exact": false,
+          "recorded_replay_verdict_exact": true,
+          "checkpoint_before_end": true,
+          "first_continuation_exact": false,
+          "restore_exact": true,
+          "restore_continuation_exact": false,
+          "restore_verdict_exact": true,
+          "forks_begin_exactly": true,
+          "mutation_executes": true,
+          "mutation_changes_world": true,
+          "mutation_changes_live_state": true,
+          "sibling_isolated": true,
+          "parent_isolated": true,
+          "mutated_fork_restores_exactly": true,
+          "fork_continuations_exact": false,
+          "fork_verdicts_exact": true,
+          "parent_isolated_after_continuations": true
+        },
+        "grading_projection_sha256": {
+          "reference": "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1",
+          "repeat_reference": "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1",
+          "recorded_replay": "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1",
+          "first_continuation": "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1",
+          "restored_continuation": "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1",
+          "fork_final": [
+            "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1",
+            "924618cae62381cc023dbe054260fe074072c3ceaf38f5c9bf03a95285a360b1"
+          ]
+        },
+        "grading_projections_match": true,
+        "authorized_operations": {
+          "close": 6,
+          "fork": 1,
+          "initialize": 10,
+          "live_poll": 176,
+          "live_say": 29,
+          "restore": 3,
+          "snapshot": 2,
+          "start": 4,
+          "tool:Calendar__add_calendar_event": 7,
+          "tool:Emails__send_email": 8,
+          "tool:Helper__request_quote": 19,
+          "tool:Messages__send_message": 7,
+          "tool:Reservations__request_table": 11,
+          "tool:wait": 96,
+          "verify": 6
+        },
+        "status": "FAIL"
+      }
+    ],
+    "status": "FAIL"
+  },
+  "deterministic_sha256": "274f436e7941675b6f049cced00c48042aba8d31ef33f6f781cf800cd59998eb",
+  "raw_full_state_evidence": [
+    {
+      "task_id": "live_u1/live_bills_d5_9000_pub",
+      "state_sha256": {
+        "reference": "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417",
+        "repeat_reference": "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417",
+        "recorded_replay": "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417",
+        "checkpoint": "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37",
+        "first_continuation": "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417",
+        "restored_checkpoint": "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37",
+        "restored_continuation": "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417",
+        "fork_initial": [
+          "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37",
+          "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37"
+        ],
+        "mutated_fork": "74e340e9d7f37839d737321310e222f766e793da1f7962c2d3d1f14934daf0e4",
+        "sibling_after_mutation": "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37",
+        "parent_after_mutation": "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37",
+        "mutated_fork_restored": "ec9a92a752f8c2c715b5842490d9daf99881a32a715afbc0acbb754683fa2d37",
+        "fork_final": [
+          "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417",
+          "2421fc18e303774535396cbfe106f7363e6ee3f64484d36896dfa8be8cefb417"
+        ],
+        "verdict": "bb4832f603f31823a33dda92165b255a98dcd2c49a45b0d87347fa123fa47342"
+      },
+      "reference_repeat_differences": [],
+      "wall_clock_exposure_samples": []
+    },
+    {
+      "task_id": "live_u1/live_board_d6_9000_pub",
+      "state_sha256": {
+        "reference": "9f19cf464626016f6da00408ecc659e3530856ca7831561e119f43dd8f484737",
+        "repeat_reference": "53661212bb7f3c271b574a3db56a7eeb0d81fc3e0469e8a02c01b3c83a396d1a",
+        "recorded_replay": "ab14b8622575ec5d6d60e579eee51106ab83cdaa557948d5a5543cd0d3e1f70e",
+        "checkpoint": "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb",
+        "first_continuation": "e6e64187ce32ae6e374d9ce66b00169f26323f100cbc51f2174232010b348750",
+        "restored_checkpoint": "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb",
+        "restored_continuation": "b28d0441d5712676eec77b90909a9d92a82af04d1382d0f6bb374e2f50aa4380",
+        "fork_initial": [
+          "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb",
+          "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb"
+        ],
+        "mutated_fork": "7145b52ecc79c7aaf3c460d504f72d7f121a0e70c79e0b8b8c6b887b92d7c376",
+        "sibling_after_mutation": "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb",
+        "parent_after_mutation": "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb",
+        "mutated_fork_restored": "bbac27bc8a690e56e8ac6bc37fbfcea5c5c507fc45e79459dbbc3df1b3d982bb",
+        "fork_final": [
+          "a38020665f3cef5cd471e20fea4b216d02d3fce853d8c82ba9669fd436bfac04",
+          "fbc13cb2c1e7aee068e697476786a18bda077adb691f1a3eaa103d25675471bf"
+        ],
+        "verdict": "2b8530d02cd524834683412304e836b041ffa4525bda9150a01813ff8dad22c0"
+      },
+      "reference_repeat_differences": [
+        {
+          "path": "/environment/apps/Messages/data/conversations/11ff2ad68e1041b4dfbeea5bb0fe7554/last_updated",
+          "left": 1797381578.5097067,
+          "right": 1797381578.5600333
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/3e8ef106933dd57e3a5c61a4efd4edd5/last_updated",
+          "left": 1797381578.5079467,
+          "right": 1797381578.5544736
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/8fd0e9b7cabc34fee0e5f4d89fea705c/last_updated",
+          "left": 1797381578.5116959,
+          "right": 1797381578.562456
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/d69e04b16a9b45276a7dfa61c2b8a75d/last_updated",
+          "left": 1797381578.509184,
+          "right": 1797381578.5589392
+        }
+      ],
+      "wall_clock_exposure_samples": [
+        {
+          "conversation_id": "11ff2ad68e1041b4dfbeea5bb0fe7554",
+          "stored_last_updated": 1797381578.5097067,
+          "rendered_last_updated": "2026-12-16 00:39:38",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "3e8ef106933dd57e3a5c61a4efd4edd5",
+          "stored_last_updated": 1797381578.5079467,
+          "rendered_last_updated": "2026-12-16 00:39:38",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "8fd0e9b7cabc34fee0e5f4d89fea705c",
+          "stored_last_updated": 1797381578.5116959,
+          "rendered_last_updated": "2026-12-16 00:39:38",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "d69e04b16a9b45276a7dfa61c2b8a75d",
+          "stored_last_updated": 1797381578.509184,
+          "rendered_last_updated": "2026-12-16 00:39:38",
+          "renderer_matches_stored_wall_time": true
+        }
+      ]
+    },
+    {
+      "task_id": "live_u1/live_days_d4_9000_pub",
+      "state_sha256": {
+        "reference": "c0f4fcdf6d63be8b95d5d08604bce8b56221a3339d0f2095092c84429e1f8cc3",
+        "repeat_reference": "2c19f3a10c40817386bd411db608a819a3211500b1ad36414855078de08c4ceb",
+        "recorded_replay": "9226ef84c33c16e6d393771dd92c67261ad93650687a99bdeeeb4f8303ca5be6",
+        "checkpoint": "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3",
+        "first_continuation": "8346b00c5a1b520d189a8f168449d8e2382a8322f17fb6df64f727668d70b3fc",
+        "restored_checkpoint": "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3",
+        "restored_continuation": "08ebb054cddec257ad343728bcca03f7732fbb79692746d668de8862323a8f5f",
+        "fork_initial": [
+          "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3",
+          "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3"
+        ],
+        "mutated_fork": "c44c229de96e2788fa8458ef7d99ddc597a736491760b634a01aecc89fca4ba1",
+        "sibling_after_mutation": "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3",
+        "parent_after_mutation": "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3",
+        "mutated_fork_restored": "23edd483246c7b0cfe5b6978d129909441ef933631be84ab71699dceb4e7ebc3",
+        "fork_final": [
+          "8141208d45b140ff282f3decaf64da8d9a8a7a5583030b1536fea581e6821074",
+          "b02ecf2d63dd197610d29a840e71784ed56025ad186d586a8f5feee4346bfe68"
+        ],
+        "verdict": "4035305764d2b933de85e24773ee497c66d2cf32b3e8b5d4bd4f7d86237f38f1"
+      },
+      "reference_repeat_differences": [
+        {
+          "path": "/environment/apps/Messages/data/conversations/3e32d29ec30e76dfda8af2e8744b5e22/last_updated",
+          "left": 1797381580.3995938,
+          "right": 1797381581.03463
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/56ec85b981efb52a749d2ec807d733bd/last_updated",
+          "left": 1797381580.3385446,
+          "right": 1797381580.9032397
+        }
+      ],
+      "wall_clock_exposure_samples": [
+        {
+          "conversation_id": "3e32d29ec30e76dfda8af2e8744b5e22",
+          "stored_last_updated": 1797381580.3995938,
+          "rendered_last_updated": "2026-12-16 00:39:40",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "56ec85b981efb52a749d2ec807d733bd",
+          "stored_last_updated": 1797381580.3385446,
+          "rendered_last_updated": "2026-12-16 00:39:40",
+          "renderer_matches_stored_wall_time": true
+        }
+      ]
+    },
+    {
+      "task_id": "live_u1/live_desk_d4_9001_pub",
+      "state_sha256": {
+        "reference": "27ff23e2e0864114e5ffee6c5718823d789bd5db430f902ba564b27da100e32a",
+        "repeat_reference": "df88798e4648087a2a396aafb258b86d1d0cdfe4635c08968df380739475208b",
+        "recorded_replay": "fa03da288ce046cd2974fc82583640ac44c044d59ed6afb1744eac24d062262c",
+        "checkpoint": "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3",
+        "first_continuation": "ad5b8f3667df4a45a12a35d75f510b7829b3c62570be38542d593e5d2703eaed",
+        "restored_checkpoint": "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3",
+        "restored_continuation": "98a5030d4ee8811e36ef7ce85980d371efa4bdfbf072995f9d38133f028035d2",
+        "fork_initial": [
+          "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3",
+          "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3"
+        ],
+        "mutated_fork": "e39b970624308cbbc123425fcbe5c90eab48fbd59c2e8ab65d18f24638684ef3",
+        "sibling_after_mutation": "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3",
+        "parent_after_mutation": "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3",
+        "mutated_fork_restored": "a78a4e0f1574b048e5bc285a758b5cf9b284f8f147951ba0dccc32f1f46dd0c3",
+        "fork_final": [
+          "bbfb5133a5eabac53904841a5804e23412110acf5efd2912c73a3be24f794d16",
+          "0d8cf67848076015790f1fa5d1ca137ab62e9fb12d822e6016127a39ab2c396d"
+        ],
+        "verdict": "7e40116472fa452eeb35f1a3da10e1ccafddae587402f311228ca81982bdb38f"
+      },
+      "reference_repeat_differences": [
+        {
+          "path": "/environment/apps/Messages/data/conversations/1c66ae0381cb07409953893c41823b30/last_updated",
+          "left": 1797381584.0723763,
+          "right": 1797381584.2186291
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/de4be2ef4f1672a536f4827c77a25ad7/last_updated",
+          "left": 1797381584.0928862,
+          "right": 1797381584.228454
+        }
+      ],
+      "wall_clock_exposure_samples": [
+        {
+          "conversation_id": "1c66ae0381cb07409953893c41823b30",
+          "stored_last_updated": 1797381584.0723763,
+          "rendered_last_updated": "2026-12-16 00:39:44",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "de4be2ef4f1672a536f4827c77a25ad7",
+          "stored_last_updated": 1797381584.0928862,
+          "rendered_last_updated": "2026-12-16 00:39:44",
+          "renderer_matches_stored_wall_time": true
+        }
+      ]
+    },
+    {
+      "task_id": "live_u1/live_helper_d6a_9000_pub",
+      "state_sha256": {
+        "reference": "8c21e26e1a4cda04d5a362c81e8f8404ef8d4b29dfcacc6454295cf5bfa58db8",
+        "repeat_reference": "a6d5d1627a19b26514c9e07f451340405391466597312b6a45c762b54f34c4c5",
+        "recorded_replay": "07eb06c43ab1f871a829773a9e7f4313ddee6aee838623f3fd2b8b537a064388",
+        "checkpoint": "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818",
+        "first_continuation": "3882030e58508feddff316cdfdb4cff6eb7cbcab8baa7fe3469dd00c51d15b04",
+        "restored_checkpoint": "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818",
+        "restored_continuation": "821ab46909c9169f79541b79e1b782c6c1a11e05c57f41fddb8d429fd6ea06b2",
+        "fork_initial": [
+          "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818",
+          "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818"
+        ],
+        "mutated_fork": "e12364568117e0886b5462c14fb973339e74cc10512bcaf63f5849e77bacc814",
+        "sibling_after_mutation": "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818",
+        "parent_after_mutation": "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818",
+        "mutated_fork_restored": "05815093f819dab0ba736761da728828976a58b637fd6a08804a6ee1e4c91818",
+        "fork_final": [
+          "47933a585ccec528e707a7b516f5aa29dcd450b8240cb67d4f58ebcd059d1042",
+          "6ea1dbef46b506dfeb090efd8342df3d53116d50455e564bee1f8191fac27238"
+        ],
+        "verdict": "ade1de5e37e4c0f1a3aed525103688cdb74a2901701c2ebc59511f2c30160efc"
+      },
+      "reference_repeat_differences": [
+        {
+          "path": "/environment/apps/Messages/data/conversations/1b111a5dde81330d1b496c35f5e4d50c/last_updated",
+          "left": 1797381585.8067584,
+          "right": 1797381585.8445334
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/3dccc0042a71fc1a50d9ddcba462a043/last_updated",
+          "left": 1797381585.8032022,
+          "right": 1797381585.8414614
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/97c83a39ef7ae2981e8130827f2a1673/last_updated",
+          "left": 1797381585.8093655,
+          "right": 1797381585.847008
+        }
+      ],
+      "wall_clock_exposure_samples": [
+        {
+          "conversation_id": "1b111a5dde81330d1b496c35f5e4d50c",
+          "stored_last_updated": 1797381585.8067584,
+          "rendered_last_updated": "2026-12-16 00:39:45",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "3dccc0042a71fc1a50d9ddcba462a043",
+          "stored_last_updated": 1797381585.8032022,
+          "rendered_last_updated": "2026-12-16 00:39:45",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "97c83a39ef7ae2981e8130827f2a1673",
+          "stored_last_updated": 1797381585.8093655,
+          "rendered_last_updated": "2026-12-16 00:39:45",
+          "renderer_matches_stored_wall_time": true
+        }
+      ]
+    },
+    {
+      "task_id": "live_u1/live_interrupt_d6a_9000_pub",
+      "state_sha256": {
+        "reference": "888e7dab80c8fd088718bae05ed017db4ea66860a152b013116805392a973b54",
+        "repeat_reference": "55cd159cf014b3a32b20b0ac9428f4a424fdaa557646376dc01d828bfb568f72",
+        "recorded_replay": "4c2ecb1910a377721f7e9cb849570db8b8f5afb3a87680d0a19d9d91e5d2e29c",
+        "checkpoint": "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74",
+        "first_continuation": "e6a88b808a7f85dd51c088dada593ada02ed209b1a0249e1612cd577ff599457",
+        "restored_checkpoint": "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74",
+        "restored_continuation": "a947b52cb51e1a61e6773799590a455714ea6df8af63b11f6bb07ff31a6ec244",
+        "fork_initial": [
+          "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74",
+          "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74"
+        ],
+        "mutated_fork": "0dff77c73243a4c80e025049ae9f7adee9cb9356d00e8690df0ce06ae5fc5d44",
+        "sibling_after_mutation": "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74",
+        "parent_after_mutation": "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74",
+        "mutated_fork_restored": "123a5a1d276115f17988b2a5615b1d8959cb2f72691cf589327b7c69ea67ea74",
+        "fork_final": [
+          "96ec701f07a837a97a61b9ddac7c646468c4868a83e0391d73c705fd7b954d12",
+          "5d0a41dab77572e23e8e8a591a5fc7f8306a6a022745a94069e57cf95e04aae1"
+        ],
+        "verdict": "8a9493abf188f1a106bd36e1867cb40fc4794a3f4b26ffefd4704cd2b193df68"
+      },
+      "reference_repeat_differences": [
+        {
+          "path": "/environment/apps/Messages/data/conversations/36c26260ed10bb311fc6813dea0fde46/last_updated",
+          "left": 1797381587.9118419,
+          "right": 1797381587.9707115
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/42dffea8819160c49e47203034d95ae5/last_updated",
+          "left": 1797381587.920778,
+          "right": 1797381587.981049
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/64078e2823bd541b31bdef908de79d97/last_updated",
+          "left": 1797381587.905507,
+          "right": 1797381587.9593818
+        },
+        {
+          "path": "/environment/apps/Messages/data/conversations/cf047d669188763d93ad96fa032c26a1/last_updated",
+          "left": 1797381587.89897,
+          "right": 1797381587.9506323
+        }
+      ],
+      "wall_clock_exposure_samples": [
+        {
+          "conversation_id": "36c26260ed10bb311fc6813dea0fde46",
+          "stored_last_updated": 1797381587.9118419,
+          "rendered_last_updated": "2026-12-16 00:39:47",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "42dffea8819160c49e47203034d95ae5",
+          "stored_last_updated": 1797381587.920778,
+          "rendered_last_updated": "2026-12-16 00:39:47",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "64078e2823bd541b31bdef908de79d97",
+          "stored_last_updated": 1797381587.905507,
+          "rendered_last_updated": "2026-12-16 00:39:47",
+          "renderer_matches_stored_wall_time": true
+        },
+        {
+          "conversation_id": "cf047d669188763d93ad96fa032c26a1",
+          "stored_last_updated": 1797381587.89897,
+          "rendered_last_updated": "2026-12-16 00:39:47",
+          "renderer_matches_stored_wall_time": true
+        }
+      ]
+    },
+    {
+      "task_id": "live_u1/live_rules_d6_9000_pub",
+      "state_sha256": {
+        "reference": "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58",
+        "repeat_reference": "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58",
+        "recorded_replay": "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58",
+        "checkpoint": "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771",
+        "first_continuation": "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58",
+        "restored_checkpoint": "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771",
+        "restored_continuation": "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58",
+        "fork_initial": [
+          "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771",
+          "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771"
+        ],
+        "mutated_fork": "edfbce0f32870e1d862527251d37ae4a9bd1cd1fdeeaed4820bccb4a615f1c37",
+        "sibling_after_mutation": "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771",
+        "parent_after_mutation": "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771",
+        "mutated_fork_restored": "97d81065f2741ecc9a3b1efe7ce8e21efb2ae7964f593d76d157bf0d68500771",
+        "fork_final": [
+          "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58",
+          "a3599156024e7c0e1276e0156dc2f77feaffccbbb6ed422fe8007189fdc28b58"
+        ],
+        "verdict": "5400f5b6c6778af956725471c1062597eb5485382e92f5967709c0ef0c233278"
+      },
+      "reference_repeat_differences": [],
+      "wall_clock_exposure_samples": []
+    },
+    {
+      "task_id": "live_u1/live_silent_d6_9000_pub",
+      "state_sha256": {
+        "reference": "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4",
+        "repeat_reference": "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4",
+        "recorded_replay": "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4",
+        "checkpoint": "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5",
+        "first_continuation": "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4",
+        "restored_checkpoint": "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5",
+        "restored_continuation": "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4",
+        "fork_initial": [
+          "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5",
+          "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5"
+        ],
+        "mutated_fork": "5f421d24e687d7c6f0de0202075ce9534f71e388b94ed7267f89d0c9237e067d",
+        "sibling_after_mutation": "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5",
+        "parent_after_mutation": "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5",
+        "mutated_fork_restored": "0fd8f8577dca2167d7fb605f53457a0883826063ab82792095887e3964b1f1f5",
+        "fork_final": [
+          "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4",
+          "fa32b64819e602b1fc46ee607fca68d5018f96653a21e7ed86e0779a1d42adb4"
+        ],
+        "verdict": "91f67c5820a507088c372214f8cd8b7de2ffbf830ecf878afffe87e90df80411"
+      },
+      "reference_repeat_differences": [],
+      "wall_clock_exposure_samples": []
+    },
+    {
+      "task_id": "live_u1/live_triage_d5_9000_pub",
+      "state_sha256": {
+        "reference": "682df2f2500227d336fa75d0be2677b8fd54232e9b4af8783ad3068c25179ce3",
+        "repeat_reference": "84a63f4fbdae7290e22f0f389a59ed7ec526dc544f21413f06c144e44a1213eb",
+        "recorded_replay": "217ea1dd33840d62c3e549bf2a8d5df0ecedc32a8ba0610d626fc6f199abc55b",
+        "checkpoint": "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433",
+        "first_continuation": "9150cab6c9f1b86e749b3a64887ce2539386708ed824faa3e97c320f23188b22",
+        "restored_checkpoint": "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433",
+        "restored_continuation": "b37f4d118ac779297f6526a59cd5d88bc9399a87f9c2df304b133c60d4ce20bb",
+        "fork_initial": [
+          "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433",
+          "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433"
+        ],
+        "mutated_fork": "e79fec718800685aad978d13fdb6fbdfcefca4b2884e2287ef808c771b9cee21",
+        "sibling_after_mutation": "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433",
+        "parent_after_mutation": "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433",
+        "mutated_fork_restored": "186c29e004d4536e5d114b28c1b46f3aae37abe32c93de628bf74b5498ba5433",
+        "fork_final": [
+          "8392fa4c2fc4f27c3ebd2a69901e7fa2cbfe6cb09ca8fee29a81c23ee9da773c",
+          "b476ec1906fd73068ae6fcf00c98558448292fc8c4b0ff4ccf75dfcc1bc3eb1d"
+        ],
+        "verdict": "4264c72ebcc831c47cf6b20344aafba3717224fc8fc3948999233b13a584fcd5"
+      },
+      "reference_repeat_differences": [
+        {
+          "path": "/environment/apps/Messages/data/conversations/216a628d6b61569e85b645a643e52b40/last_updated",
+          "left": 1797381595.401163,
+          "right": 1797381595.4399364
+        }
+      ],
+      "wall_clock_exposure_samples": [
+        {
+          "conversation_id": "216a628d6b61569e85b645a643e52b40",
+          "stored_last_updated": 1797381595.401163,
+          "rendered_last_updated": "2026-12-16 00:39:55",
+          "renderer_matches_stored_wall_time": true
+        }
+      ]
+    }
+  ],
+  "raw_full_state_evidence_sha256": "fa15e6db048bb0f01cb49c71669bfc8ee77b893497de0e64a344c09ba5bd1a15",
+  "runtime": {
+    "python": "3.12.16",
+    "temporary_roots_isolated": true,
+    "meta-agents-research-environments": "1.2.0",
+    "task_times": [
+      {
+        "task_id": "live_u1/live_bills_d5_9000_pub",
+        "wall_seconds": 13.422031
+      },
+      {
+        "task_id": "live_u1/live_board_d6_9000_pub",
+        "wall_seconds": 1.762645
+      },
+      {
+        "task_id": "live_u1/live_days_d4_9000_pub",
+        "wall_seconds": 3.575507
+      },
+      {
+        "task_id": "live_u1/live_desk_d4_9001_pub",
+        "wall_seconds": 1.949212
+      },
+      {
+        "task_id": "live_u1/live_helper_d6a_9000_pub",
+        "wall_seconds": 2.100431
+      },
+      {
+        "task_id": "live_u1/live_interrupt_d6a_9000_pub",
+        "wall_seconds": 2.7455
+      },
+      {
+        "task_id": "live_u1/live_rules_d6_9000_pub",
+        "wall_seconds": 2.424425
+      },
+      {
+        "task_id": "live_u1/live_silent_d6_9000_pub",
+        "wall_seconds": 2.324308
+      },
+      {
+        "task_id": "live_u1/live_triage_d5_9000_pub",
+        "wall_seconds": 1.042725
+      }
+    ]
+  }
+}
