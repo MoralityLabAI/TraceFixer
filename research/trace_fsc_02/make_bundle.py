@@ -46,15 +46,19 @@ def assemble():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--verify-source", action="store_true", help="Verify the manifest in an unpacked archive")
     args = parser.parse_args()
     manifest, archive, count = assemble()
-    if args.verify:
+    if args.verify_source:
+        if MANIFEST.read_bytes() != manifest:
+            raise AssertionError("Source differs from its manifest")
+    elif args.verify:
         if MANIFEST.read_bytes() != manifest or ARCHIVE.read_bytes() != archive:
             raise AssertionError("Bundle differs from its source or evidence")
     else:
         MANIFEST.write_bytes(manifest)
         ARCHIVE.write_bytes(archive)
-    print(json.dumps({"status": "VERIFIED" if args.verify else "CREATED", "archive": ARCHIVE.name,
+    print(json.dumps({"status": "SOURCE_VERIFIED" if args.verify_source else "VERIFIED" if args.verify else "CREATED", "archive": ARCHIVE.name,
                       "members": count, "bytes": len(archive), "sha256": hashlib.sha256(archive).hexdigest()}, sort_keys=True))
 
 

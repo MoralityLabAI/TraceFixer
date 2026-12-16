@@ -18,6 +18,19 @@ finite artifact, runs semantic tests, recompiles the Lean source and replays the
 mathematical claim examples. It checks the stored successful receipts. Toolchain
 differences remain visible through version and executable hashes.
 
+`trace-fsc-02-evidence.tar.gz` contains the original pilot and this complete
+research directory under a `TraceFixer/` root. It includes the repository
+instructions and license. Verify its deterministic manifest and bytes with:
+
+```bash
+python3 research/trace_fsc_02/make_bundle.py --verify
+```
+
+Within an unpacked copy, use `--verify-source` to check the included source
+manifest. The archive file itself lives outside the extracted directory.
+
+The external Lean distribution is identified by its own version and hashes.
+
 Individual commands:
 
 ```bash
