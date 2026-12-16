@@ -1,0 +1,12 @@
+{
+  "audit": {
+    "instances": 48,
+    "tasks": 330,
+    "typedCandidates": 18288,
+    "valid": 1129,
+    "invalid": 17159,
+    "validNonoptimal": 684,
+    "oracleMismatches": 0
+  },
+  "submissionControls": 15
+}
