@@ -187,7 +187,9 @@ class ControlMeshMCPApp:
 
     def _try_load_champion_ldt(self) -> None:
         champ = _load_champion_state(self.program_root)
-        ckpt_str = champ.get("champion_ldt_checkpoint")
+        # Prefer standalone faithful black-box LDT checkpoint for zero-hook Layer-2 execution
+        ckpt_str = champ.get("champion_blackbox_ldt_checkpoint") or champ.get("champion_ldt_checkpoint")
+        cname = champ.get("champion_blackbox_ldt_name") or champ.get("champion_ldt_name", "ldt")
         if ckpt_str and Path(ckpt_str).exists():
             try:
                 blob = torch.load(ckpt_str, map_location="cpu", weights_only=False)
@@ -196,7 +198,7 @@ class ControlMeshMCPApp:
                 model.load_state_dict(blob["state_dict"])
                 model.eval()
                 self._ldt_model = model
-                self._ldt_name = f"gen{blob.get('generation', 0):02d}_{champ.get('champion_ldt_name', 'ldt')}"
+                self._ldt_name = f"gen{blob.get('generation', 0):02d}_{cname}"
             except Exception:
                 self._ldt_model = None
                 self._ldt_name = "unloaded"

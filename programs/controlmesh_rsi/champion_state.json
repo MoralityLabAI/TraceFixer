@@ -2,10 +2,10 @@
   "champion_atlas_ccr": 0.885259,
   "champion_atlas_crispness": 0.891317,
   "champion_atlas_generation": 5,
-  "champion_ldt_checkpoint": "E:\\tracefixer-runs\\controlmesh-rsi\\gen_02\\ldt_checkpoints\\gen02_ldt_k4_atlas_whitebox.pt",
-  "champion_ldt_generation": 2,
+  "champion_ldt_checkpoint": "E:\\tracefixer-runs\\controlmesh-rsi\\gen_06\\ldt_checkpoints\\gen06_ldt_k4_atlas_whitebox.pt",
+  "champion_ldt_generation": 6,
   "champion_ldt_h0_acc": 1.0,
-  "champion_ldt_hg_acc": 1.0,
+  "champion_ldt_hg_acc": 0.979167,
   "champion_ldt_name": "ldt_k4_atlas_whitebox",
   "consecutive_plateaus": 0,
   "history": [
@@ -168,6 +168,39 @@
       "top_l19_head_vpd_id": "L19_attn_output_h15_c06",
       "vpd_ratio_vs_sham_h0": 9.5457,
       "vpd_ratio_vs_sham_hg": 12.9793
+    },
+    {
+      "atlas_promoted": false,
+      "best_ldt_name": "ldt_k4_atlas_whitebox",
+      "ccr_hg": 0.782028,
+      "crispness_h0": 0.839412,
+      "crispness_hg": 0.835145,
+      "decoy_false_causal_hg": 0,
+      "elapsed_s": 3713.43,
+      "generation": 6,
+      "goose_agreement": 1.0,
+      "goose_mcp_rate": 1.0,
+      "holonomy_clean_coverage": 0.818182,
+      "ldt_bb_hg_acc": 0.979167,
+      "ldt_best_h0_acc": 1.0,
+      "ldt_false_allow_hg": 0,
+      "ldt_gvi_gap": 0.104167,
+      "ldt_no_atlas_hg_acc": 0.979167,
+      "ldt_ploy_false_allow": 0,
+      "ldt_promoted": true,
+      "ldt_shallow_hg_acc": 0.979167,
+      "ldt_wb_hg_acc": 0.979167,
+      "mean_holonomy_loss": 6e-06,
+      "status": "PROMOTED",
+      "strata": [
+        "compositional_multi_invariant",
+        "repair_loop_pair",
+        "adversarial_lower_trust"
+      ],
+      "top_l19_head": 15,
+      "top_l19_head_vpd_id": "L19_attn_output_h15_c08",
+      "vpd_ratio_vs_sham_h0": 7.1869,
+      "vpd_ratio_vs_sham_hg": 6.0856
     }
   ]
 }

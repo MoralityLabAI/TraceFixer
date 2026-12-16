@@ -673,11 +673,16 @@ def train_ldt_model(
                 l_causal = F.smooth_l1_loss(out["causal_delta_pred"], y_cdelta)
                 # 4. Causal-decoy & adversarial-note invariance on BOTH decision AND explicit typed obligations
                 decoy_pert = -decoy + 0.5 * torch.randn_like(decoy)
-                # Randomly inject synthetic tail noise tokens into 50% of batch to harden against lower-trust ploys
+                # Append synthetic decoy tokens ONLY into trailing zero-padding slots (never erase real tokens!)
                 toks_aug = toks_clean.clone()
                 if torch.rand(1, generator=gen).item() < 0.5:
-                    tail_noise = torch.randint(4, cfg.vocab_size, (toks_aug.shape[0], 10), generator=gen).to(dev)
-                    toks_aug[:, -11:-1] = tail_noise
+                    pad_positions = toks_aug == 0
+                    rand_toks = torch.randint(4, cfg.vocab_size, toks_aug.shape, generator=gen).to(dev)
+                    # Only fill up to 8 padding slots at the tail
+                    tail_mask = torch.zeros_like(pad_positions)
+                    tail_mask[:, -8:] = True
+                    fill_mask = pad_positions & tail_mask
+                    toks_aug = torch.where(fill_mask, rand_toks, toks_aug)
                 out_pert = model(toks_aug, wb, decoy_pert)
                 p_ref = F.softmax(out["decision_logits"].detach(), dim=-1).clamp_min(1e-6)
                 log_p_pert = F.log_softmax(out_pert["decision_logits"], dim=-1)
@@ -837,7 +842,7 @@ def train_and_benchmark_ldt_suite(
         results_h0[name] = ev_h0
         train_losses[name] = losses
         param_counts[name] = model.parameter_count()
-        if checkpoint_dir is not None and name in ("ldt_k4_atlas_blackbox", "ldt_k4_atlas_whitebox"):
+        if checkpoint_dir is not None and name in ("ldt_k2_atlas_blackbox", "ldt_k4_atlas_blackbox", "ldt_k4_atlas_whitebox"):
             torch.save(
                 {"config": asdict(cfg), "state_dict": models[name].state_dict(), "generation": generation},
                 checkpoint_dir / f"gen{generation:02d}_{name}.pt",
