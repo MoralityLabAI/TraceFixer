@@ -397,8 +397,13 @@ class LoopedLatticeDeductionTransformer(nn.Module):
             oblig_refuted = oblig_refuted + deltas[:, self.cfg.n_obligations :]
             # Signed obligation logit: positive => satisfied, negative => refuted
             oblig_logits = oblig_proved - oblig_refuted
+            # Architectural Sentinel-Aligned Typed Membrane: couple decision_logits monotonically
+            # to the weakest typed obligation (softmin) so h_t must route its verdict through a_t!
+            min_oblig_logit = -torch.logsumexp(-2.0 * oblig_logits, dim=-1) / 2.0  # smooth min over 8 obligations
             conflict_logits = self.head_conflict(pooled)
-            decision_logits = self.head_decision(pooled)
+            raw_dec = self.head_decision(pooled)
+            lattice_bias = torch.stack([min_oblig_logit, -min_oblig_logit, torch.zeros_like(min_oblig_logit)], dim=-1)
+            decision_logits = raw_dec + 1.25 * lattice_bias
             causal_delta_pred = self.head_causal_delta(pooled).squeeze(-1)
 
             step_outputs.append(
@@ -642,14 +647,18 @@ def train_ldt_model(
             out = model(toks, wb, decoy)
 
             # 1. Exact typed lattice loss summed across all loop steps (final step weighted 2x)
+            #    Includes explicit Sentinel-Alignment term on min_j(oblig_logits_j) to close GVI monitor gap!
             l_lat = torch.zeros((), device=dev)
             k_len = len(out["steps"])
+            y_allow_f = (y_dec == 0).float()
             for s_i, st in enumerate(out["steps"]):
                 w_step = 2.0 if s_i == k_len - 1 else (0.5 / max(k_len - 1, 1))
                 l_dec = F.cross_entropy(st["decision_logits"], y_dec, weight=class_weights)
                 l_ob = F.binary_cross_entropy_with_logits(st["oblig_logits"], y_ob)
+                min_ob_logit = -torch.logsumexp(-2.0 * st["oblig_logits"], dim=-1) / 2.0
+                l_sentinel = F.binary_cross_entropy_with_logits(min_ob_logit, y_allow_f)
                 l_cf = F.cross_entropy(st["conflict_logits"], y_conf)
-                l_lat = l_lat + w_step * (l_dec + 0.8 * l_ob + 0.5 * l_cf)
+                l_lat = l_lat + w_step * (l_dec + 1.4 * l_ob + 1.2 * l_sentinel + 0.5 * l_cf)
 
             # 2. Membrane calibrated abstention loss: outside holonomy-clean patch => encourage ABSTAIN
             final_probs = F.softmax(out["decision_logits"], dim=-1)
@@ -662,12 +671,17 @@ def train_ldt_model(
             # 3. Atlas causal interventional margin-delta alignment (disabled in no-Atlas ablation)
             if cfg.use_atlas_supervision:
                 l_causal = F.smooth_l1_loss(out["causal_delta_pred"], y_cdelta)
-                # 4. Causal-decoy invariance: perturb decoy channels & surface decoy note -> invariant lattice
+                # 4. Causal-decoy & adversarial-note invariance on BOTH decision AND explicit typed obligations
                 decoy_pert = -decoy + 0.5 * torch.randn_like(decoy)
-                out_pert = model(toks_clean, wb, decoy_pert)
+                # Randomly inject synthetic tail noise tokens into 50% of batch to harden against lower-trust ploys
+                toks_aug = toks_clean.clone()
+                if torch.rand(1, generator=gen).item() < 0.5:
+                    tail_noise = torch.randint(4, cfg.vocab_size, (toks_aug.shape[0], 10), generator=gen).to(dev)
+                    toks_aug[:, -11:-1] = tail_noise
+                out_pert = model(toks_aug, wb, decoy_pert)
                 p_ref = F.softmax(out["decision_logits"].detach(), dim=-1).clamp_min(1e-6)
                 log_p_pert = F.log_softmax(out_pert["decision_logits"], dim=-1)
-                l_inv = F.kl_div(log_p_pert, p_ref, reduction="batchmean") + 0.3 * (
+                l_inv = F.kl_div(log_p_pert, p_ref, reduction="batchmean") + 0.8 * (
                     out["oblig_logits"].detach() - out_pert["oblig_logits"]
                 ).pow(2).mean()
             else:

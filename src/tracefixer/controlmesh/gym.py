@@ -942,28 +942,33 @@ def run_rsi_generation(
         v = np.asarray(v, dtype=np.float32)
         return (v / max(float(np.linalg.norm(v)), 1e-12)).astype(np.float32)
 
-    # 1. Top Head-Factored VPD atom (head #1 of L19.attn_output)
-    v_h19_1 = unit_vec(best_h19_vec)
-    # 2. Cooperative Top-4 Head Sub-Circuit VPD write vector (polarity-aligned sum across top L19 GQA heads)
+    # Compute dev-only linear Difference-of-Means Reference on L19 residuals FIRST (zero holdout leakage!)
+    h19_dev = concat_dev(19, "residual_last")
+    y19_dev = np.asarray([int(m["labels"]["host_allow"]) for m in meta_dev_cum], dtype=np.int64)
+    v_dom = unit_vec(h19_dev[y19_dev == 1].mean(axis=0) - h19_dev[y19_dev == 0].mean(axis=0))
+
+    # 1. Top Head-Factored VPD atom (head #1 of L19.attn_output), oriented constructively to dev v_dom
+    v_h19_1 = unit_vec(best_h19_vec * (1.0 if float(np.dot(best_h19_vec, v_dom)) >= 0.0 else -1.0))
+    # 2. Cooperative Top-4 Head Sub-Circuit VPD write vector: align EVERY head to dev-only v_dom so
+    #    cooperating heads (H15 + KV-group-2 H11/H10/H9) interfere constructively instead of cancelling!
     coop_acc = np.zeros_like(best_h19_vec, dtype=np.float64)
     coop_head_tags: list[str] = []
     for h_idx in hvpd_l19["selected_heads"]:
         h_res = hvpd_l19["head_vpd_results"][h_idx]
         h_allow = h_res.summary_dict().get("best_host_allow_component")
         c_i = int(h_allow["component_index"]) if h_allow else 0
-        pol = float(h_allow.get("dev_polarity", 1)) if h_allow else 1.0
         dh = h_res.delta_h[c_i].astype(np.float64)
-        # Align polarity to head #1 write direction using dev-only polarity sign
-        sign_align = 1.0 if float(np.dot(dh * pol, best_h19_vec)) >= 0.0 else -1.0
-        coop_acc += sign_align * pol * dh
+        sign_align = 1.0 if float(np.dot(dh, v_dom)) >= 0.0 else -1.0
+        coop_acc += sign_align * dh
         coop_head_tags.append(f"h{h_idx:02d}c{c_i:02d}")
     v_h19_coop = unit_vec(coop_acc)
     h19_coop_id = "L19_coop_" + "_".join(coop_head_tags[:4])
-    # Also keep Head #2 individual atom for head-vs-circuit comparison
+    # Also keep Head #2 individual atom oriented to dev v_dom
     h19_2_res = hvpd_l19["head_vpd_results"][hvpd_l19["selected_heads"][min(1, len(hvpd_l19["selected_heads"]) - 1)]]
     h19_2_allow = h19_2_res.summary_dict().get("best_host_allow_component")
     h19_2_cidx = int(h19_2_allow["component_index"]) if h19_2_allow else 0
-    v_h19_2 = unit_vec(h19_2_res.delta_h[h19_2_cidx])
+    dh2 = h19_2_res.delta_h[h19_2_cidx]
+    v_h19_2 = unit_vec(dh2 * (1.0 if float(np.dot(dh2, v_dom)) >= 0.0 else -1.0))
     h19_2_id = f"L19_{h19_2_res.matrix_name}_c{h19_2_cidx:02d}"
 
     # 3. Matryoshka SAE Fine (2048) & Coarse (256) L19 atoms
@@ -987,11 +992,6 @@ def run_rsi_generation(
     decoy_cidx = int(decoy_allow["component_index"]) if decoy_allow else 0
     v_decoy = unit_vec(vpd_l19_mlp_decoy.delta_h[decoy_cidx])
     decoy_id = f"L19_ffn_down_decoy_c{decoy_cidx:02d}"
-
-    # 6. Linear Difference-of-Means Reference on dev_cum L19 residuals
-    h19_dev = concat_dev(19, "residual_last")
-    y19_dev = np.asarray([int(m["labels"]["host_allow"]) for m in meta_dev_cum], dtype=np.int64)
-    v_dom = unit_vec(h19_dev[y19_dev == 1].mean(axis=0) - h19_dev[y19_dev == 0].mean(axis=0))
 
     shams = build_matched_random_shams(
         [v_h19_1, v_h19_coop, v_h19_2, v_sae_fine, v_sae_coarse, v_tc, v_circuit_path, v_decoy, v_dom],
