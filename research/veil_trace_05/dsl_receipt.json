@@ -1,0 +1,172 @@
+{
+  "study": "VEIL-TRACE-05",
+  "instances": 48,
+  "typedStates": 1857,
+  "guardChecks": 5505,
+  "updateChecks": 3606,
+  "clauseChecks": 11142,
+  "rankChecks": 9285,
+  "terminalChecks": 1857,
+  "candidateChecks": 3432,
+  "optimalSetChecks": 330,
+  "repairWitnesses": 30,
+  "witnessRejectedCandidates": 248,
+  "witnessRepairCandidates": 960,
+  "split": {
+    "train": {
+      "n": 180,
+      "valid": 180,
+      "optimal": 180,
+      "byType": {
+        "invariant": {
+          "n": 24,
+          "valid": 24,
+          "optimal": 24
+        },
+        "repair": {
+          "n": 24,
+          "valid": 24,
+          "optimal": 24
+        },
+        "rank": {
+          "n": 24,
+          "valid": 24,
+          "optimal": 24
+        },
+        "premise": {
+          "n": 108,
+          "valid": 108,
+          "optimal": 108
+        }
+      },
+      "solvers": {
+        "plain": {
+          "candidates": 448,
+          "initialRejected": 0,
+          "cachedRejected": 0,
+          "cachedChecks": 0,
+          "edgeChecks": 8538,
+          "discovered": 0
+        },
+        "reuse": {
+          "candidates": 448,
+          "initialRejected": 0,
+          "cachedRejected": 75,
+          "cachedChecks": 265,
+          "edgeChecks": 7397,
+          "discovered": 169
+        },
+        "seeded": {
+          "candidates": 448,
+          "initialRejected": 0,
+          "cachedRejected": 99,
+          "cachedChecks": 289,
+          "edgeChecks": 6801,
+          "discovered": 145
+        }
+      }
+    },
+    "dev": {
+      "n": 66,
+      "valid": 66,
+      "optimal": 66,
+      "byType": {
+        "invariant": {
+          "n": 12,
+          "valid": 12,
+          "optimal": 12
+        },
+        "rank": {
+          "n": 12,
+          "valid": 12,
+          "optimal": 12
+        },
+        "premise": {
+          "n": 42,
+          "valid": 42,
+          "optimal": 42
+        }
+      },
+      "solvers": {
+        "plain": {
+          "candidates": 97,
+          "initialRejected": 0,
+          "cachedRejected": 0,
+          "cachedChecks": 0,
+          "edgeChecks": 2410,
+          "discovered": 0
+        },
+        "reuse": {
+          "candidates": 97,
+          "initialRejected": 0,
+          "cachedRejected": 0,
+          "cachedChecks": 18,
+          "edgeChecks": 2410,
+          "discovered": 18
+        },
+        "seeded": {
+          "candidates": 97,
+          "initialRejected": 0,
+          "cachedRejected": 0,
+          "cachedChecks": 18,
+          "edgeChecks": 2410,
+          "discovered": 18
+        }
+      }
+    },
+    "test": {
+      "n": 84,
+      "valid": 84,
+      "optimal": 84,
+      "byType": {
+        "invariant": {
+          "n": 12,
+          "valid": 12,
+          "optimal": 12
+        },
+        "repair": {
+          "n": 6,
+          "valid": 6,
+          "optimal": 6
+        },
+        "rank": {
+          "n": 12,
+          "valid": 12,
+          "optimal": 12
+        },
+        "premise": {
+          "n": 54,
+          "valid": 54,
+          "optimal": 54
+        }
+      },
+      "solvers": {
+        "plain": {
+          "candidates": 189,
+          "initialRejected": 0,
+          "cachedRejected": 0,
+          "cachedChecks": 0,
+          "edgeChecks": 4036,
+          "discovered": 0
+        },
+        "reuse": {
+          "candidates": 189,
+          "initialRejected": 0,
+          "cachedRejected": 25,
+          "cachedChecks": 105,
+          "edgeChecks": 3984,
+          "discovered": 70
+        },
+        "seeded": {
+          "candidates": 189,
+          "initialRejected": 0,
+          "cachedRejected": 31,
+          "cachedChecks": 111,
+          "edgeChecks": 3966,
+          "discovered": 64
+        }
+      }
+    }
+  },
+  "parserControls": 9
+}

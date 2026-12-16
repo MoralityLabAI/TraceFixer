@@ -1,0 +1,82 @@
+{
+  "study": "VEIL-TRACE-02",
+  "typedParity": [
+    {
+      "workers": 1,
+      "tickets": 2,
+      "concreteStates": 576,
+      "concreteEdges": 1404,
+      "abstractStates": 144,
+      "abstractEdges": 558
+    },
+    {
+      "workers": 2,
+      "tickets": 2,
+      "concreteStates": 1800,
+      "concreteEdges": 6696,
+      "abstractStates": 225,
+      "abstractEdges": 1449
+    },
+    {
+      "workers": 2,
+      "tickets": 3,
+      "concreteStates": 27000,
+      "concreteEdges": 107568,
+      "abstractStates": 3375,
+      "abstractEdges": 23517
+    }
+  ],
+  "scheduled": [
+    {
+      "workers": 1,
+      "tickets": 2,
+      "states": 48,
+      "edges": 120,
+      "schedulerChecks": 48,
+      "recoveryStarts": 10,
+      "maxMoves": 5,
+      "initialMoves": 4
+    },
+    {
+      "workers": 2,
+      "tickets": 2,
+      "states": 124,
+      "edges": 484,
+      "schedulerChecks": 124,
+      "recoveryStarts": 10,
+      "maxMoves": 5,
+      "initialMoves": 4
+    },
+    {
+      "workers": 2,
+      "tickets": 3,
+      "states": 468,
+      "edges": 1980,
+      "schedulerChecks": 468,
+      "recoveryStarts": 38,
+      "maxMoves": 7,
+      "initialMoves": 6
+    },
+    {
+      "workers": 3,
+      "tickets": 3,
+      "states": 1308,
+      "edges": 7464,
+      "schedulerChecks": 1308,
+      "recoveryStarts": 38,
+      "maxMoves": 7,
+      "initialMoves": 6
+    },
+    {
+      "workers": 3,
+      "tickets": 4,
+      "states": 5328,
+      "edges": 32544,
+      "schedulerChecks": 5328,
+      "recoveryStarts": 130,
+      "maxMoves": 9,
+      "initialMoves": 8
+    }
+  ],
+  "scope": "offline finite parity and synthetic policy; no Lean or upstream replay"
+}

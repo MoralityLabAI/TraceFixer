@@ -1,0 +1,3194 @@
+{
+  "study": "VEIL-TRACE-04",
+  "scope": "tiny numerical candidate scorer; public finite diagnostic; no LLM or GPU",
+  "parameters": 553,
+  "fingerprints": {
+    "train": "1dc838d3",
+    "dev": "29555bec",
+    "test": "5dd0985b"
+  },
+  "gradientCheck": 1.508963266838581e-11,
+  "baselines": {
+    "train": {
+      "uniform": {
+        "n": 180,
+        "expectedValid": 88,
+        "expectedOptimal": 47.5
+      },
+      "heuristic": {
+        "n": 180,
+        "valid": 117,
+        "optimal": 9,
+        "byType": {
+          "invariant": {
+            "n": 24,
+            "valid": 0,
+            "optimal": 0
+          },
+          "repair": {
+            "n": 24,
+            "valid": 0,
+            "optimal": 0
+          },
+          "rank": {
+            "n": 24,
+            "valid": 9,
+            "optimal": 9
+          },
+          "premise": {
+            "n": 108,
+            "valid": 108,
+            "optimal": 0
+          }
+        }
+      },
+      "smallest": {
+        "n": 180,
+        "valid": 15,
+        "optimal": 15,
+        "byType": {
+          "invariant": {
+            "n": 24,
+            "valid": 0,
+            "optimal": 0
+          },
+          "repair": {
+            "n": 24,
+            "valid": 0,
+            "optimal": 0
+          },
+          "rank": {
+            "n": 24,
+            "valid": 9,
+            "optimal": 9
+          },
+          "premise": {
+            "n": 108,
+            "valid": 6,
+            "optimal": 6
+          }
+        }
+      }
+    },
+    "dev": {
+      "uniform": {
+        "n": 66,
+        "expectedValid": 39.3,
+        "expectedOptimal": 26.175
+      },
+      "heuristic": {
+        "n": 66,
+        "valid": 58,
+        "optimal": 34,
+        "byType": {
+          "invariant": {
+            "n": 12,
+            "valid": 12,
+            "optimal": 12
+          },
+          "rank": {
+            "n": 12,
+            "valid": 4,
+            "optimal": 4
+          },
+          "premise": {
+            "n": 42,
+            "valid": 42,
+            "optimal": 18
+          }
+        }
+      },
+      "smallest": {
+        "n": 66,
+        "valid": 40,
+        "optimal": 40,
+        "byType": {
+          "invariant": {
+            "n": 12,
+            "valid": 12,
+            "optimal": 12
+          },
+          "rank": {
+            "n": 12,
+            "valid": 4,
+            "optimal": 4
+          },
+          "premise": {
+            "n": 42,
+            "valid": 24,
+            "optimal": 24
+          }
+        }
+      }
+    },
+    "test": {
+      "uniform": {
+        "n": 84,
+        "expectedValid": 40.8,
+        "expectedOptimal": 24.8625
+      },
+      "heuristic": {
+        "n": 84,
+        "valid": 66,
+        "optimal": 24,
+        "byType": {
+          "invariant": {
+            "n": 12,
+            "valid": 6,
+            "optimal": 6
+          },
+          "repair": {
+            "n": 6,
+            "valid": 0,
+            "optimal": 0
+          },
+          "rank": {
+            "n": 12,
+            "valid": 6,
+            "optimal": 6
+          },
+          "premise": {
+            "n": 54,
+            "valid": 54,
+            "optimal": 12
+          }
+        }
+      },
+      "smallest": {
+        "n": 84,
+        "valid": 18,
+        "optimal": 18,
+        "byType": {
+          "invariant": {
+            "n": 12,
+            "valid": 6,
+            "optimal": 6
+          },
+          "repair": {
+            "n": 6,
+            "valid": 0,
+            "optimal": 0
+          },
+          "rank": {
+            "n": 12,
+            "valid": 6,
+            "optimal": 6
+          },
+          "premise": {
+            "n": 54,
+            "valid": 6,
+            "optimal": 6
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 17,
+      "arm": "frozen",
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 52,
+            "optimal": 34,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 24,
+                "valid": 5,
+                "optimal": 5
+              },
+              "premise": {
+                "n": 108,
+                "valid": 35,
+                "optimal": 17
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 27,
+            "optimal": 23,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "premise": {
+                "n": 42,
+                "valid": 27,
+                "optimal": 23
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 36,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "premise": {
+                "n": 54,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 36,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 3,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 2,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 108,
+                "valid": 25,
+                "optimal": 18
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 24,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "premise": {
+                "n": 42,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 13,
+            "optimal": 13,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "premise": {
+                "n": 54,
+                "valid": 13,
+                "optimal": 13
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 38,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 4
+              },
+              "rank": {
+                "n": 24,
+                "valid": 5,
+                "optimal": 5
+              },
+              "premise": {
+                "n": 108,
+                "valid": 21,
+                "optimal": 15
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 33,
+            "optimal": 26,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "premise": {
+                "n": 42,
+                "valid": 33,
+                "optimal": 26
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 41,
+            "optimal": 35,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "premise": {
+                "n": 54,
+                "valid": 41,
+                "optimal": 35
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "one",
+      "depth": 1,
+      "epochs": 12,
+      "losses": [
+        0.99690454,
+        0.55264268,
+        0.37169772,
+        0.28385602,
+        0.22037841,
+        0.15068492,
+        0.11448766,
+        0.07268115,
+        0.05549909,
+        0.03832107,
+        0.03558328,
+        0.03072494
+      ],
+      "steps": 2160,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 177,
+            "optimal": 177,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 48,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 40,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 167,
+            "optimal": 167,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 98,
+                "optimal": 98
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 50,
+            "optimal": 44,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 8,
+                "optimal": 8
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 40,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 157,
+            "optimal": 157,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 91,
+                "optimal": 91
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 46,
+            "optimal": 40,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 10,
+                "optimal": 10
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 24,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 12,
+                "optimal": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "four",
+      "depth": 4,
+      "epochs": 12,
+      "losses": [
+        1.01460425,
+        0.63076746,
+        0.39555193,
+        0.26280435,
+        0.29938511,
+        0.14093453,
+        0.1148421,
+        0.02581266,
+        0.02074615,
+        0.01924494,
+        0.02265675,
+        0.15938578
+      ],
+      "steps": 2160,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 142,
+            "optimal": 136,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 11,
+                "optimal": 11
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 15,
+                "optimal": 15
+              },
+              "premise": {
+                "n": 108,
+                "valid": 104,
+                "optimal": 98
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 40,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 156,
+            "optimal": 150,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 15,
+                "optimal": 15
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 48,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 35,
+            "optimal": 25,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 19,
+                "optimal": 13
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 143,
+            "optimal": 143,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 24,
+                "valid": 8,
+                "optimal": 8
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 48,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 40,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "four_budget",
+      "depth": 4,
+      "epochs": 3,
+      "losses": [
+        1.01460425,
+        0.63076746,
+        0.39555193
+      ],
+      "steps": 540,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 143,
+            "optimal": 137,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 98,
+                "optimal": 92
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 59,
+            "optimal": 53,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 12,
+                "valid": 11,
+                "optimal": 11
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 36,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 159,
+            "optimal": 153,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "repair": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "rank": {
+                "n": 24,
+                "valid": 20,
+                "optimal": 20
+              },
+              "premise": {
+                "n": 108,
+                "valid": 103,
+                "optimal": 97
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 43,
+            "optimal": 37,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 7,
+                "optimal": 7
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 36,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 167,
+            "optimal": 167,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "repair": {
+                "n": 24,
+                "valid": 20,
+                "optimal": 20
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 53,
+            "optimal": 47,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 11,
+                "optimal": 11
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 30,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 18
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "frozen",
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 53,
+            "optimal": 47,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 108,
+                "valid": 41,
+                "optimal": 35
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 48,
+            "optimal": 18,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 42,
+                "valid": 30,
+                "optimal": 6
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 36,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 12
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 53,
+            "optimal": 47,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 108,
+                "valid": 41,
+                "optimal": 35
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 48,
+            "optimal": 18,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 42,
+                "valid": 30,
+                "optimal": 6
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 42,
+            "optimal": 34,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 4
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 40,
+            "optimal": 34,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 10,
+                "optimal": 10
+              },
+              "premise": {
+                "n": 108,
+                "valid": 30,
+                "optimal": 24
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 53,
+            "optimal": 23,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 11,
+                "optimal": 11
+              },
+              "premise": {
+                "n": 42,
+                "valid": 30,
+                "optimal": 6
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 42,
+            "optimal": 35,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 5
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 18
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "one",
+      "depth": 1,
+      "epochs": 12,
+      "losses": [
+        0.96579729,
+        0.60864082,
+        0.42063529,
+        0.29404947,
+        0.21440788,
+        0.15670053,
+        0.11236044,
+        0.07208586,
+        0.04508456,
+        0.03526846,
+        0.03187597,
+        0.02917081
+      ],
+      "steps": 2160,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 177,
+            "optimal": 177,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 42,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 42,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 177,
+            "optimal": 177,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 42,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 45,
+            "optimal": 45,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 27,
+                "optimal": 27
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 173,
+            "optimal": 172,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 104,
+                "optimal": 103
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 31,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 42,
+                "valid": 42,
+                "optimal": 19
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 35,
+            "optimal": 35,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 11,
+                "optimal": 11
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "four",
+      "depth": 4,
+      "epochs": 12,
+      "losses": [
+        0.92424536,
+        0.61910077,
+        0.51271122,
+        0.41371909,
+        0.2848927,
+        0.23499292,
+        0.19131556,
+        0.09929523,
+        0.10558764,
+        0.06674979,
+        0.02514696,
+        0.02093262
+      ],
+      "steps": 2160,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 141,
+            "optimal": 135,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 42,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 60,
+            "optimal": 54,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 42,
+                "optimal": 36
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 171,
+            "optimal": 165,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 42,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 52,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 54,
+                "valid": 42,
+                "optimal": 36
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 177,
+            "optimal": 177,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 42,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 46,
+            "optimal": 38,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 2
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 54,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "four_budget",
+      "depth": 4,
+      "epochs": 3,
+      "losses": [
+        0.92424536,
+        0.61910077,
+        0.51271122
+      ],
+      "steps": 540,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 153,
+            "optimal": 147,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 12
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 60,
+            "optimal": 54,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 42,
+                "optimal": 36
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 153,
+            "optimal": 147,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 12
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 59,
+            "optimal": 49,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 5,
+                "optimal": 1
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 42,
+                "optimal": 36
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 153,
+            "optimal": 147,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 12
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 43,
+            "optimal": 33,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 4,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 7,
+                "optimal": 7
+              },
+              "premise": {
+                "n": 54,
+                "valid": 32,
+                "optimal": 26
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "arm": "frozen",
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 123,
+            "optimal": 105,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 6,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 90,
+                "optimal": 84
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 35,
+            "optimal": 33,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 23,
+                "optimal": 21
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 107,
+            "optimal": 97,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 7,
+                "optimal": 3
+              },
+              "repair": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 79,
+                "optimal": 73
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 53,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 11
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 36,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 118,
+            "optimal": 112,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 24,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 97,
+                "optimal": 91
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 48,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 55,
+            "optimal": 40,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 5,
+                "optimal": 5
+              },
+              "repair": {
+                "n": 6,
+                "valid": 6,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 12,
+                "valid": 8,
+                "optimal": 8
+              },
+              "premise": {
+                "n": 54,
+                "valid": 36,
+                "optimal": 21
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "arm": "one",
+      "depth": 1,
+      "epochs": 12,
+      "losses": [
+        0.87155793,
+        0.49809664,
+        0.33585276,
+        0.24566687,
+        0.19270568,
+        0.15164541,
+        0.10841346,
+        0.06098228,
+        0.03044707,
+        0.02099801,
+        0.01303292,
+        0.00893692
+      ],
+      "steps": 2160,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 180,
+            "optimal": 180,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 48,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 18
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 36,
+            "optimal": 36,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 24,
+                "optimal": 24
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 168,
+            "optimal": 153,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "repair": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "rank": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 93
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 48,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 46,
+            "optimal": 46,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 34,
+                "optimal": 34
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 160,
+            "optimal": 142,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 17,
+                "optimal": 17
+              },
+              "repair": {
+                "n": 24,
+                "valid": 13,
+                "optimal": 13
+              },
+              "rank": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "premise": {
+                "n": 108,
+                "valid": 106,
+                "optimal": 88
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 46,
+            "optimal": 29,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 34,
+                "optimal": 17
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 30,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "arm": "four",
+      "depth": 4,
+      "epochs": 12,
+      "losses": [
+        0.86443878,
+        0.45976678,
+        0.28908093,
+        0.13595639,
+        0.0960603,
+        0.02734904,
+        0.01994474,
+        0.01524624,
+        0.00889079,
+        0.00506798,
+        0.00351997,
+        0.00266861
+      ],
+      "steps": 2160,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 150,
+            "optimal": 132,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 105,
+                "optimal": 99
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 24,
+            "optimal": 24,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 12,
+                "optimal": 12
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 156,
+            "optimal": 156,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 60,
+            "optimal": 54,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 30,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 180,
+            "optimal": 180,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "repair": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "rank": {
+                "n": 24,
+                "valid": 24,
+                "optimal": 24
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 55,
+            "optimal": 49,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 12,
+                "valid": 7,
+                "optimal": 7
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 24,
+            "optimal": 18,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "arm": "four_budget",
+      "depth": 4,
+      "epochs": 3,
+      "losses": [
+        0.86443878,
+        0.45976678,
+        0.28908093
+      ],
+      "steps": 540,
+      "scores": {
+        "1": {
+          "train": {
+            "n": 180,
+            "valid": 164,
+            "optimal": 135,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 17,
+                "optimal": 6
+              },
+              "repair": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 6
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 54,
+            "optimal": 42,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 30,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "2": {
+          "train": {
+            "n": 180,
+            "valid": 153,
+            "optimal": 147,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "repair": {
+                "n": 24,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 102
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 59,
+            "optimal": 53,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 11,
+                "optimal": 11
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 30
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 30,
+            "optimal": 30,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "premise": {
+                "n": 54,
+                "valid": 18,
+                "optimal": 18
+              }
+            }
+          }
+        },
+        "4": {
+          "train": {
+            "n": 180,
+            "valid": 165,
+            "optimal": 165,
+            "byType": {
+              "invariant": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "repair": {
+                "n": 24,
+                "valid": 18,
+                "optimal": 18
+              },
+              "rank": {
+                "n": 24,
+                "valid": 21,
+                "optimal": 21
+              },
+              "premise": {
+                "n": 108,
+                "valid": 108,
+                "optimal": 108
+              }
+            }
+          },
+          "dev": {
+            "n": 66,
+            "valid": 55,
+            "optimal": 45,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 12,
+                "optimal": 12
+              },
+              "rank": {
+                "n": 12,
+                "valid": 7,
+                "optimal": 7
+              },
+              "premise": {
+                "n": 42,
+                "valid": 36,
+                "optimal": 26
+              }
+            }
+          },
+          "test": {
+            "n": 84,
+            "valid": 25,
+            "optimal": 19,
+            "byType": {
+              "invariant": {
+                "n": 12,
+                "valid": 0,
+                "optimal": 0
+              },
+              "repair": {
+                "n": 6,
+                "valid": 0,
+                "optimal": 0
+              },
+              "rank": {
+                "n": 12,
+                "valid": 6,
+                "optimal": 6
+              },
+              "premise": {
+                "n": 54,
+                "valid": 19,
+                "optimal": 13
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

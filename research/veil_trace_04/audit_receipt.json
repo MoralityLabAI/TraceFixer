@@ -1,0 +1,9 @@
+{
+  "taskCount": 330,
+  "coveredOptimalAnswers": 445,
+  "featureChecks": 3432,
+  "maxFeatureDelta": 2.220446049250313e-16,
+  "gradientChecks": 56,
+  "maxGradDelta": 2.960873560220456e-11,
+  "holdoutGuard": true
+}

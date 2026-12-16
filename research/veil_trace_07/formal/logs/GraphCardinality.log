@@ -1,0 +1,13 @@
+'TraceFixer.VeilTrace07.GraphCardinality.bounded_labeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.connected_clause_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.fewer_clauses_disconnect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.star_certificate_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.typed_star_certificate_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,6 @@
+'TraceFixer.VeilTrace07.Scheduler.reachable_owner_online' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.scheduler_enabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.scheduler_cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.exact_first_terminal_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.uniform_terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.start_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

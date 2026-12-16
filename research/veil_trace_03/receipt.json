@@ -1,0 +1,132 @@
+{
+  "study": "VEIL-TRACE-03",
+  "scope": "public finite synthetic diagnostic; no training or Lean replay",
+  "splits": {
+    "train": {
+      "families": [
+        "transfer",
+        "pipeline",
+        "mirror",
+        "parity"
+      ],
+      "instances": 24,
+      "typedStates": 663,
+      "typedEdges": 1300,
+      "reachableStates": 215,
+      "reachableEdges": 462,
+      "tasks": {
+        "invariant": 24,
+        "repair": 24,
+        "rank": 24,
+        "premise": 108
+      },
+      "baselines": {
+        "invariant": {
+          "n": 24,
+          "valid": 0,
+          "optimal": 0
+        },
+        "repair": {
+          "n": 24,
+          "valid": 0,
+          "optimal": 0
+        },
+        "rank": {
+          "n": 24,
+          "valid": 9,
+          "optimal": 9
+        },
+        "premise": {
+          "n": 108,
+          "valid": 108,
+          "optimal": 0
+        }
+      },
+      "oracle": {
+        "valid": 180,
+        "optimal": 180
+      }
+    },
+    "dev": {
+      "families": [
+        "gated",
+        "forkJoin"
+      ],
+      "instances": 12,
+      "typedStates": 597,
+      "typedEdges": 1184,
+      "reachableStates": 321,
+      "reachableEdges": 825,
+      "tasks": {
+        "invariant": 12,
+        "rank": 12,
+        "premise": 42
+      },
+      "baselines": {
+        "invariant": {
+          "n": 12,
+          "valid": 12,
+          "optimal": 12
+        },
+        "rank": {
+          "n": 12,
+          "valid": 4,
+          "optimal": 4
+        },
+        "premise": {
+          "n": 42,
+          "valid": 42,
+          "optimal": 18
+        }
+      },
+      "oracle": {
+        "valid": 66,
+        "optimal": 66
+      }
+    },
+    "test": {
+      "families": [
+        "alternation",
+        "triangle"
+      ],
+      "instances": 12,
+      "typedStates": 597,
+      "typedEdges": 1122,
+      "reachableStates": 176,
+      "reachableEdges": 340,
+      "tasks": {
+        "invariant": 12,
+        "repair": 6,
+        "rank": 12,
+        "premise": 54
+      },
+      "baselines": {
+        "invariant": {
+          "n": 12,
+          "valid": 6,
+          "optimal": 6
+        },
+        "repair": {
+          "n": 6,
+          "valid": 0,
+          "optimal": 0
+        },
+        "rank": {
+          "n": 12,
+          "valid": 6,
+          "optimal": 6
+        },
+        "premise": {
+          "n": 54,
+          "valid": 54,
+          "optimal": 12
+        }
+      },
+      "oracle": {
+        "valid": 84,
+        "optimal": 84
+      }
+    }
+  },
+  "negativeControls": 2310
+}

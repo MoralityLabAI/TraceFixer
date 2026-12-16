@@ -1,0 +1,53 @@
+{
+  "study": "VEIL-TRACE-06",
+  "parent": "f19ccdcc1eba58d4ac62f0dfc7e3b68c1a42a76d",
+  "scope": "offline finite mathematics; independent of VT03 task generator, public diagnostic, no actual held-secret evaluation",
+  "families": {
+    "train": [
+      "chainCopy",
+      "cyclicRotate",
+      "starSwap",
+      "maxPropagation"
+    ],
+    "dev": [
+      "minPropagation",
+      "reverseCopy"
+    ],
+    "test": [
+      "pairSort",
+      "neighborMix"
+    ]
+  },
+  "configurations": [
+    [
+      4,
+      3,
+      10
+    ],
+    [
+      5,
+      2,
+      14
+    ],
+    [
+      5,
+      3,
+      16
+    ],
+    [
+      6,
+      3,
+      18
+    ]
+  ],
+  "task": "synthesize minimum-cardinality conjunction containing an equality target; typed integer states; at least two distinct supplied counterexample state pairs when available; compare all tasks and strata; all families share relational-counter template",
+  "baselines": [
+    "cardinality enumeration with witness cache",
+    "complete witness-branching search natural order",
+    "same branch search ordered by count of cached witnesses excluded"
+  ],
+  "learned": "553 parameter VT04 scorer, 32 public local features per admissible clause addition; train only on train oracle certificate paths, supervision over additions consistent with one minimum certificate; seeds 17/43/101; depths 1/4; 12 epochs, reused Adam; compare native depth and witness-feature zeroing diagnostic",
+  "metrics": "minimum-certificate parity, candidate visits, cached + uncached truth-pair predicates, separate construction counters, ordering counts, success by 1000/10000/100000 pair-check budgets; report costs by split, per-instance and scale; runtime observations if available, not a matched FLOP claim",
+  "probe": "linear probe of candidate false at a distinct supplied witness pre-state, from current witness hidden state; train only on training teacher paths, compare raw features and frozen hidden; repeated states/teacher conditioning explicitly disclosed",
+  "limits": "no sealed suite, no local Lean, no GPU; separately authored sealed evaluation and full wall-clock qualification delegated to next agent; stop if no material signal"
+}
