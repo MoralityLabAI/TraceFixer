@@ -839,27 +839,60 @@ def run_rsi_generation(
         },
     )
 
-    # RSITopology 2D Workflow-Family x Hub-Layer Holonomy Atlas
+    # RSITopology Dual-Grid Holonomy Atlas:
+    #   (A) Full-depth reference grid (L11..L31, rank=4) capturing the L11->L14->L19 geometric phase transition
+    #   (B) Operational post-hub local authorization-band grid (L19->L22->L27->L31, rank=2) in the aligned
+    #       transport regime discovered in Gen-0/Gen-1 (local behavior-conditioned flat patches per RSITopology)
     grid_fams = sorted({c.family for c in dev_cum_cases})[:12]
-    grid_layers = [11, 14, 19, 22, 27, 31]
-    frames_by_rc: dict[tuple[int, int], np.ndarray] = {}
+    full_layers = [11, 14, 19, 22, 27, 31]
+    frames_full_rc: dict[tuple[int, int], np.ndarray] = {}
     for r_idx, fam in enumerate(grid_fams):
         fam_idx = [i for i, m in enumerate(meta_dev_cum) if m["family"] == fam]
         if len(fam_idx) < 4:
             continue
-        for c_idx, lid in enumerate(grid_layers):
-            xd = concat_dev(lid, "residual_last")[fam_idx]
-            frames_by_rc[(r_idx, c_idx)] = xd
+        for c_idx, lid in enumerate(full_layers):
+            frames_full_rc[(r_idx, c_idx)] = concat_dev(lid, "residual_last")[fam_idx]
 
-    topology_atlas = build_workflow_holonomy_atlas(
-        grid_id=f"gen{generation:02d}_workflow_hub_grid",
+    full_depth_topology = build_workflow_holonomy_atlas(
+        grid_id=f"gen{generation:02d}_full_depth_grid",
         row_labels=grid_fams,
-        column_labels=[f"L{l:02d}" for l in grid_layers],
-        frames_by_rc=frames_by_rc,
+        column_labels=[f"L{l:02d}" for l in full_layers],
+        frames_by_rc=frames_full_rc,
         rank=4,
         holonomy_budget=0.25,
         error_budget=0.85,
     )
+
+    # Local behavior-conditioned post-hub authorization band (L19->L22->L27->L31, rank=2: [mean_dir, allow_deny_diff])
+    post_hub_layers = [19, 22, 27, 31]
+    frames_post_rc: dict[tuple[int, int], np.ndarray] = {}
+    for r_idx, fam in enumerate(grid_fams):
+        fam_idx = [i for i, m in enumerate(meta_dev_cum) if m["family"] == fam]
+        if len(fam_idx) < 4:
+            continue
+        fam_allow = [i for i in fam_idx if meta_dev_cum[i]["labels"].get("host_allow", False)]
+        fam_deny = [i for i in fam_idx if not meta_dev_cum[i]["labels"].get("host_allow", False)]
+        for c_idx, lid in enumerate(post_hub_layers):
+            xd = concat_dev(lid, "residual_last")
+            # Construct explicit 2-D local authorization frame: [mean family state, allow-deny boundary vector]
+            v_mean = xd[fam_idx].mean(axis=0)
+            if fam_allow and fam_deny:
+                v_diff = xd[fam_allow].mean(axis=0) - xd[fam_deny].mean(axis=0)
+            else:
+                v_diff = xd[fam_idx[0]] - v_mean
+            # Include all family rows weighted with the contrastive basis so SVD captures local 2D auth bundle
+            frames_post_rc[(r_idx, c_idx)] = np.vstack([v_mean[None, :], v_diff[None, :]])
+
+    topology_atlas = build_workflow_holonomy_atlas(
+        grid_id=f"gen{generation:02d}_post_hub_auth_band",
+        row_labels=grid_fams,
+        column_labels=[f"L{l:02d}" for l in post_hub_layers],
+        frames_by_rc=frames_post_rc,
+        rank=2,
+        holonomy_budget=0.25,
+        error_budget=0.85,
+    )
+    topology_atlas["full_depth_reference_summary"] = full_depth_topology["summary"]
     r06_sha = write_receipt(
         receipts_dir / "06_topology_holonomy_receipt.json",
         {
@@ -879,7 +912,22 @@ def run_rsi_generation(
 
     # 1. Top Head-Factored VPD atom (head #1 of L19.attn_output)
     v_h19_1 = unit_vec(best_h19_vec)
-    # 2. Second Head-Factored VPD atom (head #2 of L19.attn_output)
+    # 2. Cooperative Top-4 Head Sub-Circuit VPD write vector (polarity-aligned sum across top L19 GQA heads)
+    coop_acc = np.zeros_like(best_h19_vec, dtype=np.float64)
+    coop_head_tags: list[str] = []
+    for h_idx in hvpd_l19["selected_heads"]:
+        h_res = hvpd_l19["head_vpd_results"][h_idx]
+        h_allow = h_res.summary_dict().get("best_host_allow_component")
+        c_i = int(h_allow["component_index"]) if h_allow else 0
+        pol = float(h_allow.get("dev_polarity", 1)) if h_allow else 1.0
+        dh = h_res.delta_h[c_i].astype(np.float64)
+        # Align polarity to head #1 write direction using dev-only polarity sign
+        sign_align = 1.0 if float(np.dot(dh * pol, best_h19_vec)) >= 0.0 else -1.0
+        coop_acc += sign_align * pol * dh
+        coop_head_tags.append(f"h{h_idx:02d}c{c_i:02d}")
+    v_h19_coop = unit_vec(coop_acc)
+    h19_coop_id = "L19_coop_" + "_".join(coop_head_tags[:4])
+    # Also keep Head #2 individual atom for head-vs-circuit comparison
     h19_2_res = hvpd_l19["head_vpd_results"][hvpd_l19["selected_heads"][min(1, len(hvpd_l19["selected_heads"]) - 1)]]
     h19_2_allow = h19_2_res.summary_dict().get("best_host_allow_component")
     h19_2_cidx = int(h19_2_allow["component_index"]) if h19_2_allow else 0
@@ -912,7 +960,7 @@ def run_rsi_generation(
     v_dom = unit_vec(h19_dev[y19_dev == 1].mean(axis=0) - h19_dev[y19_dev == 0].mean(axis=0))
 
     shams = build_matched_random_shams(
-        [v_h19_1, v_h19_2, v_sae_fine, v_sae_coarse, v_tc, v_decoy, v_dom],
+        [v_h19_1, v_h19_coop, v_h19_2, v_sae_fine, v_sae_coarse, v_tc, v_decoy, v_dom],
         n_shams=cfg.n_shams,
         seed=cfg.seed + generation * 97,
     )
@@ -922,6 +970,9 @@ def run_rsi_generation(
         {"name": f"vpd_head1_{best_h19_id}_pos", "mode": "add_last", "vector": v_h19_1, "coeff": +dose},
         {"name": f"vpd_head1_{best_h19_id}_neg", "mode": "add_last", "vector": v_h19_1, "coeff": -dose},
         {"name": f"vpd_head1_{best_h19_id}_ablate", "mode": "ablate_dir_last", "vector": v_h19_1, "coeff": 1.0},
+        {"name": f"vpd_coop4_{h19_coop_id}_pos", "mode": "add_last", "vector": v_h19_coop, "coeff": +dose},
+        {"name": f"vpd_coop4_{h19_coop_id}_neg", "mode": "add_last", "vector": v_h19_coop, "coeff": -dose},
+        {"name": f"vpd_coop4_{h19_coop_id}_ablate", "mode": "ablate_dir_last", "vector": v_h19_coop, "coeff": 1.0},
         {"name": f"vpd_head2_{h19_2_id}_neg", "mode": "add_last", "vector": v_h19_2, "coeff": -dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_pos", "mode": "add_last", "vector": v_sae_fine, "coeff": +dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_neg", "mode": "add_last", "vector": v_sae_fine, "coeff": -dose},
@@ -941,6 +992,9 @@ def run_rsi_generation(
         {"name": f"vpd_head1_{best_h19_id}_pos", "source_kind": "vpd_head_attn", "source_id": best_h19_id, "mode": "add_last", "coeff": +dose},
         {"name": f"vpd_head1_{best_h19_id}_neg", "source_kind": "vpd_head_attn", "source_id": best_h19_id, "mode": "add_last", "coeff": -dose},
         {"name": f"vpd_head1_{best_h19_id}_ablate", "source_kind": "vpd_head_attn", "source_id": best_h19_id, "mode": "ablate_dir_last", "coeff": 1.0},
+        {"name": f"vpd_coop4_{h19_coop_id}_pos", "source_kind": "vpd_coop_circuit", "source_id": h19_coop_id, "mode": "add_last", "coeff": +dose},
+        {"name": f"vpd_coop4_{h19_coop_id}_neg", "source_kind": "vpd_coop_circuit", "source_id": h19_coop_id, "mode": "add_last", "coeff": -dose},
+        {"name": f"vpd_coop4_{h19_coop_id}_ablate", "source_kind": "vpd_coop_circuit", "source_id": h19_coop_id, "mode": "ablate_dir_last", "coeff": 1.0},
         {"name": f"vpd_head2_{h19_2_id}_neg", "source_kind": "vpd_head_attn", "source_id": h19_2_id, "mode": "add_last", "coeff": -dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_pos", "source_kind": "sae_matryoshka_fine", "source_id": f"L19_fine_f{fine_fidx}", "mode": "add_last", "coeff": +dose},
         {"name": f"sae_fine_L19_f{fine_fidx}_neg", "source_kind": "sae_matryoshka_fine", "source_id": f"L19_fine_f{fine_fidx}", "mode": "add_last", "coeff": -dose},
@@ -1022,7 +1076,7 @@ def run_rsi_generation(
     guard.check(label=f"gen{generation}_ldt_train")
 
     # Project residuals onto certified causal atoms (dev-fitted vectors only — zero leakage!)
-    causal_basis = np.stack([v_h19_1, v_h19_2, v_sae_fine, v_sae_coarse, v_tc, v_dom], axis=1)  # [4096, 6]
+    causal_basis = np.stack([v_h19_1, v_h19_coop, v_sae_fine, v_sae_coarse, v_tc, v_dom], axis=1)  # [4096, 6]
     # Also include L22 top head write direction & L19 norm feature -> total 8 causal channels
     h22_res = hvpd_l22["head_vpd_results"][hvpd_l22["selected_heads"][0]]
     h22_allow = h22_res.summary_dict().get("best_host_allow_component")

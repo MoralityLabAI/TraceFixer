@@ -8,3 +8,11 @@
 - **LDT Suite:** BB `1.000` | WB `0.975` | No-Atlas `1.000` | Shallow K=1 `0.975` | Anchor H_0 `1.000` | False-Allow `0` (Ploy `0`) | GVI Gap `-0.1250`
 - **Gate Verdict:** atlas_promoted=`True`, ldt_promoted=`True`
 
+## Cycle 2 (`Gen-02`) — `PROMOTED`
+- **Wall Time:** `3531.3s` | **Strata:** `compositional_multi_invariant, decoy_stressor`
+- **Live Goose:** agreement `1.000`, MCP rate `1.000`
+- **Causal Localization:** top `L19.attn_output` head `H15` (`L19_attn_output_h15_c11`), `CCR=0.667`, VPD/Sham `6.03x` (`H_g`) / `6.47x` (`H_0`), MLP Decoy false-causal `0`
+- **RSITopology:** holonomy-clean coverage `0.000`, mean identity loss `0.0330`
+- **LDT Suite:** BB `0.975` | WB `1.000` | No-Atlas `0.975` | Shallow K=1 `0.950` | Anchor H_0 `1.000` | False-Allow `0` (Ploy `0`) | GVI Gap `-0.3000`
+- **Gate Verdict:** atlas_promoted=`True`, ldt_promoted=`True`
+
