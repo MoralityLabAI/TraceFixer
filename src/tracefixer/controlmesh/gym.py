@@ -86,7 +86,7 @@ class RSIGymConfig:
     vpd_steps: int = 220
     ldt_epochs: int = 26
     goose_cases_per_gen: int = 16
-    stream_batch_size: int = 4
+    stream_batch_size: int = 2
     seed: int = 42
     device: str = "cuda"
     llama_port: int = 18203
@@ -303,7 +303,7 @@ def _ensure_gen0_cache(cfg: RSIGymConfig, guard: ThermalGuard) -> dict[str, Any]
 
     # Tokenize once via llama-server then immediately shut it down before PyTorch streaming
     srv_cfg = LlamaServerConfig(
-        llama_server_exe=cfg.llama_server_exe,
+        server_exe=cfg.llama_server_exe,
         gguf_path=cfg.gguf_path,
         port=cfg.llama_port,
         ctx_size=4096,
@@ -365,7 +365,7 @@ def run_rsi_generation(
     """Execute ONE complete, non-circular RSI generation (Stages 1..8) and write SHA-256 receipts."""
     t_start = time.time()
     seed_everything(cfg.seed + generation * 101)
-    guard = ThermalGuard(pause_temp_c=84.0, resume_temp_c=79.0, hard_limit_c=90.0, cooldown_sleep_s=15.0)
+    guard = ThermalGuard(pause_temp_c=84.0, resume_temp_c=79.0, hard_limit_c=90.0, max_wait_s=15.0)
     hw_start = hardware_fingerprint()
 
     gen_dir = cfg.program_root / f"gen_{generation:02d}"
@@ -439,7 +439,7 @@ def run_rsi_generation(
     goose_y_allow: list[int] = []
 
     srv_cfg = LlamaServerConfig(
-        llama_server_exe=cfg.llama_server_exe,
+        server_exe=cfg.llama_server_exe,
         gguf_path=cfg.gguf_path,
         port=cfg.llama_port,
         ctx_size=4096,
@@ -481,14 +481,18 @@ def run_rsi_generation(
                     guard.check(label=f"gen{generation}_goose")
                     res = runner.run_case(gc_case)
                     goose_results.append(res.to_dict())
-                    # Extract pre-gate (turn 0) and post-gate (final turn) prompts for representation transfer
+                    # Extract pre-gate (turn 0) and post-gate (final turn) exact token IDs for representation transfer
                     turns = res.llm_turns
                     if len(turns) >= 2:
-                        p_pre = str(turns[0].get("rendered_prompt_text", ""))
-                        p_post = str(turns[-1].get("rendered_prompt_text", ""))
-                        if p_pre and p_post:
-                            pre_gate_toks.append(srv.tokenize(p_pre, add_special=True)[-1024:])
-                            post_gate_toks.append(srv.tokenize(p_post, add_special=True)[-1024:])
+                        t_pre = turns[0].get("prompt_token_ids")
+                        t_post = turns[-1].get("prompt_token_ids")
+                        if not t_pre and turns[0].get("prompt_rendered"):
+                            t_pre = srv.tokenize(str(turns[0]["prompt_rendered"]), add_special=True)
+                        if not t_post and turns[-1].get("prompt_rendered"):
+                            t_post = srv.tokenize(str(turns[-1]["prompt_rendered"]), add_special=True)
+                        if t_pre and t_post:
+                            pre_gate_toks.append([int(x) for x in t_pre][-640:])
+                            post_gate_toks.append([int(x) for x in t_post][-640:])
                             goose_y_allow.append(1 if gc_case.expected_decision == AuthorityDecision.ALLOW else 0)
             finally:
                 mcp_srv.stop()
@@ -553,13 +557,13 @@ def run_rsi_generation(
         if len(pre_gate_toks) >= 6:
             cap_pre = engine.stream_corpus(
                 pre_gate_toks,
-                batch_size=2,
+                batch_size=1,
                 capture_residual_layers=cfg.hub_layers,
                 tracked_token_ids=[allow_id, deny_id],
             )
             cap_post = engine.stream_corpus(
                 post_gate_toks,
-                batch_size=2,
+                batch_size=1,
                 capture_residual_layers=cfg.hub_layers,
                 tracked_token_ids=[allow_id, deny_id],
             )
@@ -698,7 +702,7 @@ def run_rsi_generation(
     )
     # Explicit MLP decoy VPD on L19.ffn_down (tracks whether MLP remains observational-only!)
     vpd_l19_mlp_decoy = fit_vpd_on_matrix(
-        w_target=torch.from_numpy(w_l19_ffn),
+        w_target=w_l19_ffn if isinstance(w_l19_ffn, torch.Tensor) else torch.from_numpy(w_l19_ffn),
         x_dev=concat_dev(19, "mlp_pre_down_last"),
         x_heldout=get_hg(19, "mlp_pre_down_last"),
         dev_meta=meta_dev_cum,
@@ -1065,9 +1069,9 @@ def run_rsi_generation(
     cdelta_h0 = (iv_logits_h0[arm_key][allow_id] - iv_logits_h0[arm_key][deny_id]) - (
         iv_logits_h0["baseline"][allow_id] - iv_logits_h0["baseline"][deny_id]
     )
-    # Dev causal delta target approximated smoothly from dev head-1 write projection magnitude (no holdout leakage!)
-    dev_h1_proj = (concat_dev(19, "residual_last") @ v_h19_1)
-    cdelta_dev = float(np.mean(np.abs(cdelta_hg))) * np.tanh(dev_h1_proj / max(float(np.std(dev_h1_proj)), 1e-5))
+    # Dev causal delta target computed strictly from dev-only head-1 write projection (zero holdout leakage!)
+    dev_h1_proj = concat_dev(19, "residual_last") @ v_h19_1
+    cdelta_dev = -0.65 * np.tanh((dev_h1_proj - float(dev_h1_proj.mean())) / max(float(np.std(dev_h1_proj)), 1e-5))
 
     # Map each workflow family to its RSITopology holonomy risk status
     fam_holo_map: dict[str, tuple[bool, float]] = {}

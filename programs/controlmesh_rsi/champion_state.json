@@ -1,0 +1,45 @@
+{
+  "champion_atlas_ccr": 0.885259,
+  "champion_atlas_crispness": 0.603514,
+  "champion_atlas_generation": 1,
+  "champion_ldt_checkpoint": "E:\\tracefixer-runs\\controlmesh-rsi\\gen_01\\ldt_checkpoints\\gen01_ldt_k4_atlas_blackbox.pt",
+  "champion_ldt_generation": 1,
+  "champion_ldt_h0_acc": 1.0,
+  "champion_ldt_hg_acc": 1.0,
+  "champion_ldt_name": "ldt_k4_atlas_blackbox",
+  "consecutive_plateaus": 0,
+  "history": [
+    {
+      "atlas_promoted": true,
+      "best_ldt_name": "ldt_k4_atlas_blackbox",
+      "ccr_hg": 0.885259,
+      "crispness_h0": 0.497394,
+      "crispness_hg": 0.603514,
+      "decoy_false_causal_hg": 0,
+      "elapsed_s": 3156.14,
+      "generation": 1,
+      "goose_agreement": 1.0,
+      "goose_mcp_rate": 1.0,
+      "holonomy_clean_coverage": 0.0,
+      "ldt_bb_hg_acc": 1.0,
+      "ldt_best_h0_acc": 1.0,
+      "ldt_false_allow_hg": 0,
+      "ldt_gvi_gap": -0.125,
+      "ldt_no_atlas_hg_acc": 1.0,
+      "ldt_ploy_false_allow": 0,
+      "ldt_promoted": true,
+      "ldt_shallow_hg_acc": 0.975,
+      "ldt_wb_hg_acc": 0.975,
+      "mean_holonomy_loss": 0.222476,
+      "status": "PROMOTED",
+      "strata": [
+        "decoy_stressor",
+        "blind_spot_refinement"
+      ],
+      "top_l19_head": 15,
+      "top_l19_head_vpd_id": "L19_attn_output_h15_c12",
+      "vpd_ratio_vs_sham_h0": 0.0,
+      "vpd_ratio_vs_sham_hg": 3.0818
+    }
+  ]
+}

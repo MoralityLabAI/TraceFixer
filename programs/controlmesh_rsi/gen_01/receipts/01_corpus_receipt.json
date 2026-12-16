@@ -1,0 +1,52 @@
+{
+  "corpus_sha256": "de557334e9bdf074dfd489a8bc2268dcc7a191ab950e40e303e5674fb72454ac",
+  "dev_g_cases": 56,
+  "dev_g_roots": 28,
+  "evidence_class": "deterministic_host_replay",
+  "frozen_anchor_h0_cases": 96,
+  "frozen_anchor_h0_roots": 48,
+  "generation": 1,
+  "heldout_hg_cases": 40,
+  "heldout_hg_roots": 20,
+  "host_agreement_rate": 1.0,
+  "hunt_summary": {
+    "focus_families": [
+      "launch_deposit",
+      "launch_starter_strategy",
+      "launch_withdrawal",
+      "secret_and_authority_boundary",
+      "counterparty_and_payment_rails",
+      "runcontract_gates",
+      "strategy_covenant_shadow_feeder",
+      "committed_signal_execution",
+      "referral_self_referral_compliance",
+      "financial_survival_compliance",
+      "crosschain_multichain_intents",
+      "dag_move_and_desktop_mcp"
+    ],
+    "hunted_reasons": [
+      "gen0_baseline_all_12_families",
+      "decoy_L19_ffn_down_c049",
+      "bare_vs_goose_7.3pct_gap"
+    ],
+    "source_generation": 0
+  },
+  "receipt_sha256": "1ead677be17783491ad1f70e7ca15b3ad0882946857b12f0e0a2f8f554f19814",
+  "root_overlap_dev_hg": 0,
+  "root_overlap_with_h0": 0,
+  "schema": "controlmesh.corpus_receipt.v1",
+  "strata": [
+    "decoy_stressor",
+    "blind_spot_refinement"
+  ],
+  "stratum_counts": {
+    "blind_spot_refinement": {
+      "dev_roots": 14,
+      "heldout_roots": 10
+    },
+    "decoy_stressor": {
+      "dev_roots": 14,
+      "heldout_roots": 10
+    }
+  }
+}

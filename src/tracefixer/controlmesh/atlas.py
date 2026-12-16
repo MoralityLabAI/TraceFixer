@@ -259,7 +259,12 @@ def fit_head_factored_vpd(
     ranks every head by exact held-out ``host_allow`` linear decodability and write norm, then runs
     real-weight Goodfire 4-term VPD directly on the top-``top_k_heads`` head weight slices ``W_h``.
     """
-    d_out, d_in = w_full.shape
+    w_np = (
+        w_full.detach().cpu().float().numpy()
+        if isinstance(w_full, torch.Tensor)
+        else np.asarray(w_full, dtype=np.float32)
+    )
+    d_out, d_in = w_np.shape
     if d_in % n_heads != 0:
         raise ValueError(f"d_in={d_in} not divisible by n_heads={n_heads}")
     head_dim = d_in // n_heads
@@ -268,7 +273,7 @@ def fit_head_factored_vpd(
     y_ho = np.asarray([int(bool(m["labels"].get("host_allow", False))) for m in heldout_meta], dtype=np.int64)
 
     # Full-matrix ALLOW-DENY contrastive write direction for geometric alignment reference
-    full_out_dev = x_dev.astype(np.float32) @ w_full.T.astype(np.float32)
+    full_out_dev = x_dev.astype(np.float32) @ w_np.T
     full_diff = full_out_dev[y_dev == 1].mean(axis=0) - full_out_dev[y_dev == 0].mean(axis=0)
     full_diff_u = full_diff / max(float(np.linalg.norm(full_diff)), 1e-12)
 
@@ -280,7 +285,7 @@ def fit_head_factored_vpd(
     for h in range(n_heads):
         c0 = h * head_dim
         c1 = (h + 1) * head_dim
-        w_h = w_full[:, c0:c1].astype(np.float32)  # [4096, head_dim]
+        w_h = w_np[:, c0:c1]  # [4096, head_dim]
         xh_dev = x_dev[:, c0:c1].astype(np.float32)
         xh_ho = x_heldout[:, c0:c1].astype(np.float32)
 
@@ -334,7 +339,7 @@ def fit_head_factored_vpd(
     for h in selected_heads:
         c0 = h * head_dim
         c1 = (h + 1) * head_dim
-        w_h = w_full[:, c0:c1].astype(np.float32)
+        w_h = w_np[:, c0:c1]
         vpd_cfg = VPDConfig(
             n_components=vpd_components_per_head,
             steps=vpd_steps,
