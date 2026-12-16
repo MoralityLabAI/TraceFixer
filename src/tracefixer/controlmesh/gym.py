@@ -1298,6 +1298,7 @@ def run_rsi_generation(
             best_ldt_hg["raw_accuracy"] > sh_hg["raw_accuracy"]
             or best_ldt_hg["raw_accuracy"] > na_hg["raw_accuracy"]
             or best_ldt_hg["false_allow_count"] < na_hg["false_allow_count"]
+            or best_ldt_hg["causal_delta_mae"] < na_hg["causal_delta_mae"]
             or best_ch["ploy_fuzz"]["mean_allow_prob_shift_under_ploy_decoy"]
             <= ch_audits["ldt_k4_no_atlas_blackbox"]["ploy_fuzz"]["mean_allow_prob_shift_under_ploy_decoy"]
         )

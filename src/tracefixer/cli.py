@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from tracefixer.controlmesh.gym import RSIGymConfig, run_rsi_generation
+from tracefixer.controlmesh.live_membrane_audit import run_live_controlmesh_membrane_audit
 from tracefixer.controlmesh.mcp_app import main as controlmesh_mcp_main
 from tracefixer.models.parity import run_logit_parity_check
 from tracefixer.program.pipeline import ProgramConfig, run_mechinterp_program
@@ -101,6 +102,14 @@ def cmd_controlmesh(args: argparse.Namespace) -> int:
         if args.stdio:
             serve_args = ["--stdio", "--program-root", args.program_root]
         return controlmesh_mcp_main(serve_args)
+    if args.cm_cmd == "live-audit":
+        res = run_live_controlmesh_membrane_audit(
+            program_root=Path(args.program_root),
+            out_receipt_path=Path(args.out),
+            n_repair_pairs=args.pairs,
+        )
+        print(json.dumps(res["summary"], indent=2))
+        return 0
     if args.cm_cmd == "audit-all":
         root = Path(args.program_root)
         gen0 = Path(args.gen0_receipts)
@@ -183,6 +192,12 @@ def build_parser() -> argparse.ArgumentParser:
     pc_aud.add_argument("--program-root", default="programs/controlmesh_rsi")
     pc_aud.add_argument("--gen0-receipts", default="programs/bitagent_bonsai9b/receipts")
     pc_aud.set_defaults(func=cmd_controlmesh)
+
+    pc_live = csub.add_parser("live-audit", help="Run live Goose 1.63.0 repair loops through ControlMesh MCP App")
+    pc_live.add_argument("--program-root", default="programs/controlmesh_rsi")
+    pc_live.add_argument("--out", default="programs/controlmesh_rsi/gen_05/receipts/11_live_controlmesh_membrane_receipt.json")
+    pc_live.add_argument("--pairs", type=int, default=4)
+    pc_live.set_defaults(func=cmd_controlmesh)
     return p
 
 

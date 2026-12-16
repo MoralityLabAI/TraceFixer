@@ -1,6 +1,6 @@
 # ControlMesh RSI Gym — Atlas & LDT Trajectory
 
-- **Champion Atlas Generation:** `Gen-04` (Crispness `0.7242`, CCR `0.8853`)
+- **Champion Atlas Generation:** `Gen-05` (Crispness `0.8913`, CCR `0.8853`)
 - **Champion LDT Generation:** `Gen-02` (`ldt_k4_atlas_whitebox`, H_g Acc `1.0000`, H_0 Anchor Acc `1.0000`)
 - **Consecutive Plateaus:** `0`
 
@@ -12,3 +12,4 @@
 | Gen-02 | `compositional_multi_invariant, decoy_stressor` | 1.000 | `H15` | 0.667 | 6.03x / 6.47x | 0 | 0.000 | 0.6268 | 0.975 / 1.000 / 0.975 / 0.950 | 1.000 | 0/0 | -0.3000 | `PROMOTED` |
 | Gen-03 | `compositional_multi_invariant, blind_spot_refinement` | 1.000 | `H15` | 0.583 | 3.84x / 3.79x | 0 | 0.818 | 0.7070 | 0.950 / 1.000 / 0.975 / 0.975 | 1.000 | 0/0 | +0.3000 | `PROMOTED` |
 | Gen-04 | `adversarial_lower_trust, decoy_stressor` | 1.000 | `H15` | 0.693 | 3.28x / 3.90x | 0 | 0.818 | 0.7242 | 1.000 / 0.975 / 1.000 / 1.000 | 1.000 | 0/0 | -0.1000 | `PROMOTED` |
+| Gen-05 | `repair_loop_pair, adversarial_lower_trust` | 1.000 | `H15` | 0.828 | 12.98x / 9.55x | 2 | 0.818 | 0.8913 | 0.950 / 0.950 / 1.000 / 0.750 | 1.000 | 0/0 | +0.1500 | `PROMOTED` |
