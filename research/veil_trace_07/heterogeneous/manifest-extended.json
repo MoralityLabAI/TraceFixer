@@ -1,0 +1,27 @@
+{
+  "study": "VEIL-TRACE-07-extended",
+  "schema": "VT07-finite-dsl-extended-v1",
+  "sha256": "346535f6da8e644629f4550657fc6fc68fa4c915cecf131bc64cd04035734e8d",
+  "bytes": 4469870,
+  "task_count": 816,
+  "split_counts": {
+    "train": 816
+  },
+  "families": {
+    "train": [
+      "modular_transfer",
+      "ordered_pipeline",
+      "nonlinear_energy",
+      "phase_cycle"
+    ],
+    "dev": [
+      "lexicographic_meter",
+      "guarded_escrow"
+    ],
+    "test": [
+      "queue_accounting",
+      "guarded_mutex"
+    ]
+  },
+  "note": "Post-hoc extended training set; not preregistered. Frozen tasks.json untouched."
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "veil-trace-07-trm-v1",
+  "best_exact_ms": 3,
+  "seeds": {
+    "17": {
+      "final_loss": 105.80467088162487,
+      "dev": {
+        "tasks": 64,
+        "families": {
+          "lexicographic_meter": {
+            "count": 32,
+            "valid_rate": 1,
+            "median_time_ms": 3.5855999999999995,
+            "errors": []
+          },
+          "guarded_escrow": {
+            "count": 32,
+            "valid_rate": 1,
+            "median_time_ms": 3.549950000000024,
+            "errors": []
+          }
+        },
+        "family_balanced_median_time_ms": 3.5677750000000117,
+        "median_time_ms": 3.5855999999999995,
+        "valid_rate": 1,
+        "solved_within_budget_rate": 1
+      }
+    },
+    "43": {
+      "final_loss": 105.82396726506228,
+      "dev": {
+        "tasks": 64,
+        "families": {
+          "lexicographic_meter": {
+            "count": 32,
+            "valid_rate": 1,
+            "median_time_ms": 3.039299999999912,
+            "errors": []
+          },
+          "guarded_escrow": {
+            "count": 32,
+            "valid_rate": 1,
+            "median_time_ms": 2.8665999999999485,
+            "errors": []
+          }
+        },
+        "family_balanced_median_time_ms": 2.9529499999999302,
+        "median_time_ms": 3.039299999999912,
+        "valid_rate": 1,
+        "solved_within_budget_rate": 1
+      }
+    },
+    "101": {
+      "final_loss": 105.81173066099382,
+      "dev": {
+        "tasks": 64,
+        "families": {
+          "lexicographic_meter": {
+            "count": 32,
+            "valid_rate": 1,
+            "median_time_ms": 2.5077999999999747,
+            "errors": []
+          },
+          "guarded_escrow": {
+            "count": 32,
+            "valid_rate": 1,
+            "median_time_ms": 2.691850000000045,
+            "errors": []
+          }
+        },
+        "family_balanced_median_time_ms": 2.59982500000001,
+        "median_time_ms": 2.5077999999999747,
+        "valid_rate": 1,
+        "solved_within_budget_rate": 1
+      }
+    }
+  },
+  "time_gate": false,
+  "budget_gate": true
+}
