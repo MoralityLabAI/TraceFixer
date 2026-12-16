@@ -1,0 +1,5 @@
+'TraceFixer.VeilTrace07.Branching.extension_excludes_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Branching.extension_has_new_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Branching.initial_filtered_branch_is_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

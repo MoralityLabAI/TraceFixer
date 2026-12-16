@@ -1,0 +1,415 @@
+{
+  "status": "PASS",
+  "toolchain": {
+    "required": "Lean 4.35.0",
+    "observed": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "exact_version": true,
+    "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_sha256": {
+    "research/veil_trace_02/TraceFixerDraft.lean": "9f53b4ca97494857cc078e68ccfd05af4301d392c6973e15d5df1c5dcfd8be61",
+    "research/veil_trace_07/formal/TraceFixerCore.lean": "d83867661d64e50bb461757091a60fa6e52302d9935b439e3a5ddf1e38f839d3",
+    "research/veil_trace_07/completeness.lean": "52e8bd7950aaced30bfc5ae3ae345eff2f03ffc2b5e8dbc8eaace91f79366984",
+    "research/veil_trace_07/formal/Disconnected.lean": "7bd60eb2448e44dcc879c8980e8343a8f3f50f0f69df11a397b4295ad4945e5f",
+    "research/veil_trace_07/formal/GraphCardinality.lean": "b841f259061f5faf8966f751bffb275f8a7e70ec1cff9bdf81da767748ad1a1b",
+    "research/veil_trace_07/formal/Scheduler.lean": "539ff26d19597a12d6e860fa79c4d6672d500ca0b9776692e95ea47c01be2c03"
+  },
+  "commands": [
+    {
+      "label": "version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.248516,
+      "timeout": false,
+      "log": "logs/version.log",
+      "log_sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    },
+    {
+      "label": "original_vt02",
+      "command": [
+        "lean",
+        "research/veil_trace_02/TraceFixerDraft.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 16.894238,
+      "timeout": false,
+      "log": "logs/original_vt02.log",
+      "log_sha256": "5c40061c8431a96134d327a4644d8a56f860fd25e0433f41ce7f864788e6bf71"
+    },
+    {
+      "label": "TraceFixerCore",
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>/TraceFixerCore.olean",
+        "research/veil_trace_07/formal/TraceFixerCore.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.636054,
+      "timeout": false,
+      "log": "logs/TraceFixerCore.log",
+      "log_sha256": "e338262041bb1a8ac33121ee8ebc4fe84dc06e12c917fd45da285affec4ab644"
+    },
+    {
+      "label": "Completeness",
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>/Completeness.olean",
+        "research/veil_trace_07/completeness.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.510214,
+      "timeout": false,
+      "log": "logs/Completeness.log",
+      "log_sha256": "b5c3ce38b37d27e2a0bf6600aa976f15152c1b5c55ed6589109cfc229216ce08"
+    },
+    {
+      "label": "Disconnected",
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>/Disconnected.olean",
+        "research/veil_trace_07/formal/Disconnected.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.605022,
+      "timeout": false,
+      "log": "logs/Disconnected.log",
+      "log_sha256": "22ca0b374c1dcc7a247e7ca3a958f90e3b7bc1243e3260e945d0e7234a054433"
+    },
+    {
+      "label": "GraphCardinality",
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>/GraphCardinality.olean",
+        "research/veil_trace_07/formal/GraphCardinality.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 5.242794,
+      "timeout": false,
+      "log": "logs/GraphCardinality.log",
+      "log_sha256": "89b3bb28f859ca42e8457f8b0111fa009abbd8c03f80a985a95b0aa19ab108f1"
+    },
+    {
+      "label": "Scheduler",
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>/Scheduler.olean",
+        "research/veil_trace_07/formal/Scheduler.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.066368,
+      "timeout": false,
+      "log": "logs/Scheduler.log",
+      "log_sha256": "e1407356101f9e14247b99a75b1cfc8cdcc5965947023af1c6b7edb1ead61c33"
+    },
+    {
+      "label": "all_theorem_axioms",
+      "command": [
+        "lean",
+        "<BUILD>/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 10.819154,
+      "timeout": false,
+      "log": "logs/all_theorem_axioms.log",
+      "log_sha256": "4743884d7228cf2ad64cd306480e5babf3dfee70b1bea5696535fc31c4603aed"
+    }
+  ],
+  "forbidden_source_tokens": {
+    "research/veil_trace_02/TraceFixerDraft.lean": [],
+    "research/veil_trace_07/formal/TraceFixerCore.lean": [],
+    "research/veil_trace_07/completeness.lean": [],
+    "research/veil_trace_07/formal/Disconnected.lean": [],
+    "research/veil_trace_07/formal/GraphCardinality.lean": [],
+    "research/veil_trace_07/formal/Scheduler.lean": []
+  },
+  "axiom_audit": {
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_theorems": 68,
+    "audited_theorems": 68,
+    "missing": [],
+    "unexpected_axioms": {},
+    "theorems": {
+      "TraceFixer.VeilTrace02.abstract_preserves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.bounded_blocks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.core_local": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.forward": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.local_preserves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.local_terminal": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.local_weight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.prefix_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.prefix_mono": [],
+      "TraceFixer.VeilTrace02.proposal_stutters": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.rank_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.rank_mono": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.reachable_inv": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.start_inv": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Branching.extension_excludes_pre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Branching.extension_has_new_branch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Branching.initial_filtered_branch_is_complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.binary_cut_bounded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.closed_subrelation": [],
+      "TraceFixer.VeilTrace07.Disconnected.component_accounting": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.connected_edge_lower_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.cut_is_binary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.cut_path_refutes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.cut_swap_violates_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.disconnected_cut_satisfies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.endpoints_share_component": [],
+      "TraceFixer.VeilTrace07.Disconnected.fewer_edges_leave_multiple_components": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.path_preserves": [],
+      "TraceFixer.VeilTrace07.Disconnected.selected_adjacent": [],
+      "TraceFixer.VeilTrace07.Disconnected.selected_adjacent_reverse": [],
+      "TraceFixer.VeilTrace07.Disconnected.selected_endpoints_equal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.star_inductive_requires_connected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.swap_bounded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.typed_star_inductive_requires_connected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Disconnected.violating_path_refutes": [],
+      "TraceFixer.VeilTrace07.GraphCardinality.bounded_labeling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.GraphCardinality.connected_clause_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.GraphCardinality.fewer_clauses_disconnect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.GraphCardinality.labels_agree_on_walk": [],
+      "TraceFixer.VeilTrace07.GraphCardinality.star_certificate_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.GraphCardinality.typed_star_certificate_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.complete_rank_exact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.cost_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.cost_of_online": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.cost_zero_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.debt_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.exact_first_terminal_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.follows_cost_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.follows_cost_recurrence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.follows_owner_online": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.owner_online_next": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.owner_online_preserved": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.positive_rank_has_active": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.prefix_congr": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.prefix_one_drop": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.prefix_two": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.prefix_zero": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.rank_replace_one": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.reachable_owner_online": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.reserve_rank_exact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.scheduler_cost_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.scheduler_enabled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.scheduler_is_concrete": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.scheduler_owner_online": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.start_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.start_owner_online": [],
+      "TraceFixer.VeilTrace07.Scheduler.start_rank": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace07.Scheduler.uniform_terminal_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "total_seconds": 61.158501,
+  "scope": "Core Lean definitions and theorem statements; no JS-to-Lean refinement proof"
+}

@@ -1,0 +1,11 @@
+'TraceFixer.VeilTrace07.Disconnected.disconnected_cut_satisfies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.violating_path_refutes' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.star_inductive_requires_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.typed_star_inductive_requires_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.connected_edge_lower_bound' depends on axioms: [propext, Quot.sound]

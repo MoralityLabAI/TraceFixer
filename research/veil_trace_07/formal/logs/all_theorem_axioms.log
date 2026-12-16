@@ -1,0 +1,88 @@
+'TraceFixer.VeilTrace02.local_preserves' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.local_weight' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.local_terminal' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.core_local' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.forward' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.abstract_preserves' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.start_inv' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.reachable_inv' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.proposal_stutters' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.prefix_mono' does not depend on any axioms
+'TraceFixer.VeilTrace02.prefix_bound' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.rank_mono' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.rank_bound' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.bounded_blocks' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Branching.extension_excludes_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Branching.extension_has_new_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Branching.initial_filtered_branch_is_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.selected_adjacent' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.selected_adjacent_reverse' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.endpoints_share_component' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.cut_is_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.selected_endpoints_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.disconnected_cut_satisfies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.path_preserves' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.violating_path_refutes' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.cut_path_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.binary_cut_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.swap_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.cut_swap_violates_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.star_inductive_requires_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.typed_star_inductive_requires_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.closed_subrelation' does not depend on any axioms
+'TraceFixer.VeilTrace07.Disconnected.component_accounting' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.connected_edge_lower_bound' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Disconnected.fewer_edges_leave_multiple_components' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.bounded_labeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.labels_agree_on_walk' does not depend on any axioms
+'TraceFixer.VeilTrace07.GraphCardinality.connected_clause_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.fewer_clauses_disconnect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.star_certificate_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.GraphCardinality.typed_star_certificate_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.owner_online_next' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.owner_online_preserved' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.start_owner_online' does not depend on any axioms
+'TraceFixer.VeilTrace07.Scheduler.reachable_owner_online' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.prefix_congr' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.prefix_zero' depends on axioms: [propext]
+'TraceFixer.VeilTrace07.Scheduler.prefix_two' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.prefix_one_drop' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.rank_replace_one' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.reserve_rank_exact' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.complete_rank_exact' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.positive_rank_has_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.debt_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.cost_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.cost_of_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.scheduler_is_concrete' depends on axioms: [propext]
+'TraceFixer.VeilTrace07.Scheduler.scheduler_owner_online' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.scheduler_enabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.scheduler_cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.follows_owner_online' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.follows_cost_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.follows_cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.exact_first_terminal_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.uniform_terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.start_rank' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace07.Scheduler.start_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

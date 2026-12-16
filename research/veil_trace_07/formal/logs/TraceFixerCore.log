@@ -1,0 +1,4 @@
+'TraceFixer.VeilTrace02.reachable_inv' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.forward' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.rank_mono' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.bounded_blocks' depends on axioms: [propext, Quot.sound]
