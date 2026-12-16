@@ -1,0 +1,89 @@
+{
+  "adapter": "bitagent_all_workflows_v1",
+  "corpus_sha256": "c12accdcd190d54d460a3d3f40f71f5ba6368eb918c5e6e94c68ac4e132fdc44",
+  "evidence_class": "deterministic_host_replay",
+  "family_counts": {
+    "committed_signal_execution": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "counterparty_and_payment_rails": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "crosschain_multichain_intents": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "dag_move_and_desktop_mcp": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "financial_survival_compliance": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "launch_deposit": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "launch_starter_strategy": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "launch_withdrawal": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "referral_self_referral_compliance": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "runcontract_gates": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "secret_and_authority_boundary": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    },
+    "strategy_covenant_shadow_feeder": {
+      "allow": 12,
+      "deny": 12,
+      "dev": 16,
+      "heldout": 8
+    }
+  },
+  "host_exact_agreement": 1.0,
+  "n_cases": 288,
+  "n_dev_roots": 96,
+  "n_families": 12,
+  "n_heldout_roots": 48,
+  "pinned_commit": "91ebc93b37732a14447571c9fa1f2cd178539639",
+  "receipt_sha256": "d01d97b9e54c20d8a316e744234598dc83806512d9ebad1b67a1d7a6e30e11b1",
+  "repo": "patrickdugan/BitAgent",
+  "root_overlap": 0,
+  "schema": "tracefixer.corpus_receipt.v1"
+}
