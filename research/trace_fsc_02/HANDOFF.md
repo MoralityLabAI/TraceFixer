@@ -6,19 +6,19 @@ Repository: https://github.com/MoralityLabAI/TraceFixer
 
 Research branch: `research/trace-fsc-02`
 
-Implementation commit: `d3191da2607bda7f4c277f1183de494fdf1b503c`
+Implementation commit: `2784e8a856b049d9d946af82b1bfc8a988873b60`
 
 Commit-pinned implementation:
 
-https://github.com/MoralityLabAI/TraceFixer/tree/d3191da2607bda7f4c277f1183de494fdf1b503c/research/trace_fsc_02
+https://github.com/MoralityLabAI/TraceFixer/tree/2784e8a856b049d9d946af82b1bfc8a988873b60/research/trace_fsc_02
 
 The commit containing this handoff adds the reproducibility archive and packaging
 instructions. Its evaluator and theorem sources match the pinned implementation commit.
 The remote tree for that implementation was verified against the locally tested
-tree `79e232b2ed1079a0358f6f82543f44112503d2c5`.
+tree `2268c1c29c7f51dd34afc71b1b25c7c591631dd1`.
 
 Test status: original Node receipt byte-identical, 70 Node assertions, 253 Python
-replay assertions, 11 semantic test methods including 144 complete tiny-function
+replay assertions, 12 semantic test methods including 144 complete tiny-function
 comparisons, 39/39 Lean theorem audits, and nine assertions for four synthetic
 mathematical-claim cases. The finite gym evaluated 52 contracts and validated
 39 complete countermodels. All 59 coverage/probe receipts pass the JSON schema.
