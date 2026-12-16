@@ -1,0 +1,10 @@
+__pycache__/
+**/__pycache__/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+formal/*.olean
+formal/*.ilean
+formal/*.olean.private
+formal/*.olean.server

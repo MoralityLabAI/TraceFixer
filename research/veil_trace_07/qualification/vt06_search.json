@@ -1,0 +1,2444 @@
+{
+  "study": "VEIL-TRACE-06",
+  "scope": "synthetic finite counter relations",
+  "splits": {
+    "train": [
+      {
+        "id": "chainCopy-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 405,
+          "nonviolatingTransitions": 257,
+          "distinctPairs": 89,
+          "weakViolatingPairs": 8,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 25,
+          "size": 3,
+          "stats": {
+            "candidates": 26,
+            "pairChecks": 216,
+            "cachedChecks": 62,
+            "newChecks": 154,
+            "discovered": 3,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "natural": {
+          "answer": 25,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 177,
+            "cachedChecks": 27,
+            "newChecks": 150,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 12,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "hits": {
+          "answer": 25,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 177,
+            "cachedChecks": 27,
+            "newChecks": 150,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 12,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 44,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        }
+      },
+      {
+        "id": "chainCopy-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 192,
+          "nonviolatingTransitions": 110,
+          "distinctPairs": 82,
+          "weakViolatingPairs": 8,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 163,
+          "size": 4,
+          "stats": {
+            "candidates": 97,
+            "pairChecks": 495,
+            "cachedChecks": 302,
+            "newChecks": 193,
+            "discovered": 7,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "natural": {
+          "answer": 163,
+          "size": 4,
+          "stats": {
+            "candidates": 51,
+            "pairChecks": 441,
+            "cachedChecks": 248,
+            "newChecks": 193,
+            "discovered": 7,
+            "orderCalls": 11,
+            "orderChoices": 61,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "hits": {
+          "answer": 547,
+          "size": 4,
+          "stats": {
+            "candidates": 46,
+            "pairChecks": 321,
+            "cachedChecks": 208,
+            "newChecks": 113,
+            "discovered": 6,
+            "orderCalls": 10,
+            "orderChoices": 55,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 384,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        }
+      },
+      {
+        "id": "chainCopy-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1458,
+          "nonviolatingTransitions": 780,
+          "distinctPairs": 457,
+          "weakViolatingPairs": 30,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 4110,
+          "size": 4,
+          "stats": {
+            "candidates": 213,
+            "pairChecks": 1901,
+            "cachedChecks": 893,
+            "newChecks": 1008,
+            "discovered": 9,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 4110,
+          "size": 4,
+          "stats": {
+            "candidates": 95,
+            "pairChecks": 1602,
+            "cachedChecks": 594,
+            "newChecks": 1008,
+            "discovered": 9,
+            "orderCalls": 19,
+            "orderChoices": 111,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 9
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 4110,
+          "size": 4,
+          "stats": {
+            "candidates": 48,
+            "pairChecks": 718,
+            "cachedChecks": 225,
+            "newChecks": 493,
+            "discovered": 5,
+            "orderCalls": 10,
+            "orderChoices": 57,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 390,
+            "duplicatePrunes": 1
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "chainCopy-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5103,
+          "nonviolatingTransitions": 2757,
+          "distinctPairs": 1489,
+          "weakViolatingPairs": 90,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 307,
+          "size": 5,
+          "stats": {
+            "candidates": 862,
+            "pairChecks": 5760,
+            "cachedChecks": 3838,
+            "newChecks": 1922,
+            "discovered": 14,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 307,
+          "size": 5,
+          "stats": {
+            "candidates": 308,
+            "pairChecks": 4337,
+            "cachedChecks": 2415,
+            "newChecks": 1922,
+            "discovered": 14,
+            "orderCalls": 61,
+            "orderChoices": 421,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 86
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 789,
+          "size": 5,
+          "stats": {
+            "candidates": 304,
+            "pairChecks": 4225,
+            "cachedChecks": 2303,
+            "newChecks": 1922,
+            "discovered": 14,
+            "orderCalls": 61,
+            "orderChoices": 397,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 5009,
+            "duplicatePrunes": 80
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      },
+      {
+        "id": "cyclicRotate-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 243,
+          "nonviolatingTransitions": 101,
+          "distinctPairs": 96,
+          "weakViolatingPairs": 10,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 35,
+          "size": 3,
+          "stats": {
+            "candidates": 11,
+            "pairChecks": 126,
+            "cachedChecks": 25,
+            "newChecks": 101,
+            "discovered": 2,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        },
+        "natural": {
+          "answer": 35,
+          "size": 3,
+          "stats": {
+            "candidates": 9,
+            "pairChecks": 127,
+            "cachedChecks": 26,
+            "newChecks": 101,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        },
+        "hits": {
+          "answer": 35,
+          "size": 3,
+          "stats": {
+            "candidates": 9,
+            "pairChecks": 128,
+            "cachedChecks": 27,
+            "newChecks": 101,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 12,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 52,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        }
+      },
+      {
+        "id": "cyclicRotate-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 96,
+          "nonviolatingTransitions": 43,
+          "distinctPairs": 53,
+          "weakViolatingPairs": 8,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 337,
+          "size": 4,
+          "stats": {
+            "candidates": 268,
+            "pairChecks": 1206,
+            "cachedChecks": 970,
+            "newChecks": 236,
+            "discovered": 9,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 6
+          }
+        },
+        "natural": {
+          "answer": 337,
+          "size": 4,
+          "stats": {
+            "candidates": 88,
+            "pairChecks": 559,
+            "cachedChecks": 384,
+            "newChecks": 175,
+            "discovered": 7,
+            "orderCalls": 19,
+            "orderChoices": 101,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 8
+          },
+          "direct": {
+            "valid": true,
+            "checks": 6
+          }
+        },
+        "hits": {
+          "answer": 337,
+          "size": 4,
+          "stats": {
+            "candidates": 48,
+            "pairChecks": 326,
+            "cachedChecks": 196,
+            "newChecks": 130,
+            "discovered": 6,
+            "orderCalls": 10,
+            "orderChoices": 56,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 355,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 6
+          }
+        }
+      },
+      {
+        "id": "cyclicRotate-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 729,
+          "nonviolatingTransitions": 337,
+          "distinctPairs": 294,
+          "weakViolatingPairs": 34,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 312,
+          "size": 4,
+          "stats": {
+            "candidates": 357,
+            "pairChecks": 2792,
+            "cachedChecks": 1648,
+            "newChecks": 1144,
+            "discovered": 12,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        },
+        "natural": {
+          "answer": 312,
+          "size": 4,
+          "stats": {
+            "candidates": 111,
+            "pairChecks": 1690,
+            "cachedChecks": 687,
+            "newChecks": 1003,
+            "discovered": 11,
+            "orderCalls": 21,
+            "orderChoices": 132,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 14
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        },
+        "hits": {
+          "answer": 312,
+          "size": 4,
+          "stats": {
+            "candidates": 50,
+            "pairChecks": 722,
+            "cachedChecks": 255,
+            "newChecks": 467,
+            "discovered": 7,
+            "orderCalls": 10,
+            "orderChoices": 59,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 434,
+            "duplicatePrunes": 1
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        }
+      },
+      {
+        "id": "cyclicRotate-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 2187,
+          "nonviolatingTransitions": 1051,
+          "distinctPairs": 764,
+          "weakViolatingPairs": 112,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 2161,
+          "size": 5,
+          "stats": {
+            "candidates": 1109,
+            "pairChecks": 8509,
+            "cachedChecks": 5577,
+            "newChecks": 2932,
+            "discovered": 18,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        },
+        "natural": {
+          "answer": 2161,
+          "size": 5,
+          "stats": {
+            "candidates": 320,
+            "pairChecks": 3838,
+            "cachedChecks": 2334,
+            "newChecks": 1504,
+            "discovered": 15,
+            "orderCalls": 60,
+            "orderChoices": 387,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 52
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        },
+        "hits": {
+          "answer": 2353,
+          "size": 5,
+          "stats": {
+            "candidates": 320,
+            "pairChecks": 3843,
+            "cachedChecks": 2330,
+            "newChecks": 1513,
+            "discovered": 15,
+            "orderCalls": 60,
+            "orderChoices": 384,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 5297,
+            "duplicatePrunes": 52
+          },
+          "direct": {
+            "valid": true,
+            "checks": 9
+          }
+        }
+      },
+      {
+        "id": "starSwap-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 405,
+          "nonviolatingTransitions": 193,
+          "distinctPairs": 140,
+          "weakViolatingPairs": 20,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 13,
+          "size": 3,
+          "stats": {
+            "candidates": 12,
+            "pairChecks": 166,
+            "cachedChecks": 22,
+            "newChecks": 144,
+            "discovered": 1,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "natural": {
+          "answer": 13,
+          "size": 3,
+          "stats": {
+            "candidates": 9,
+            "pairChecks": 163,
+            "cachedChecks": 19,
+            "newChecks": 144,
+            "discovered": 1,
+            "orderCalls": 3,
+            "orderChoices": 12,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "hits": {
+          "answer": 13,
+          "size": 3,
+          "stats": {
+            "candidates": 9,
+            "pairChecks": 163,
+            "cachedChecks": 19,
+            "newChecks": 144,
+            "discovered": 1,
+            "orderCalls": 3,
+            "orderChoices": 12,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 44,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        }
+      },
+      {
+        "id": "starSwap-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 192,
+          "nonviolatingTransitions": 106,
+          "distinctPairs": 86,
+          "weakViolatingPairs": 24,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 8199,
+          "size": 4,
+          "stats": {
+            "candidates": 93,
+            "pairChecks": 365,
+            "cachedChecks": 242,
+            "newChecks": 123,
+            "discovered": 5,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "natural": {
+          "answer": 8199,
+          "size": 4,
+          "stats": {
+            "candidates": 39,
+            "pairChecks": 290,
+            "cachedChecks": 167,
+            "newChecks": 123,
+            "discovered": 5,
+            "orderCalls": 9,
+            "orderChoices": 49,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "hits": {
+          "answer": 8199,
+          "size": 4,
+          "stats": {
+            "candidates": 39,
+            "pairChecks": 290,
+            "cachedChecks": 167,
+            "newChecks": 123,
+            "discovered": 5,
+            "orderCalls": 9,
+            "orderChoices": 49,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 299,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        }
+      },
+      {
+        "id": "starSwap-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1458,
+          "nonviolatingTransitions": 612,
+          "distinctPairs": 678,
+          "weakViolatingPairs": 114,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 23,
+          "size": 4,
+          "stats": {
+            "candidates": 122,
+            "pairChecks": 1143,
+            "cachedChecks": 387,
+            "newChecks": 756,
+            "discovered": 6,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 23,
+          "size": 4,
+          "stats": {
+            "candidates": 51,
+            "pairChecks": 1012,
+            "cachedChecks": 256,
+            "newChecks": 756,
+            "discovered": 6,
+            "orderCalls": 10,
+            "orderChoices": 66,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 3
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 23,
+          "size": 4,
+          "stats": {
+            "candidates": 51,
+            "pairChecks": 1012,
+            "cachedChecks": 256,
+            "newChecks": 756,
+            "discovered": 6,
+            "orderCalls": 10,
+            "orderChoices": 66,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 490,
+            "duplicatePrunes": 3
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "starSwap-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5103,
+          "nonviolatingTransitions": 2322,
+          "distinctPairs": 1941,
+          "weakViolatingPairs": 412,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 16399,
+          "size": 5,
+          "stats": {
+            "candidates": 835,
+            "pairChecks": 6536,
+            "cachedChecks": 3975,
+            "newChecks": 2561,
+            "discovered": 14,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 16399,
+          "size": 5,
+          "stats": {
+            "candidates": 285,
+            "pairChecks": 5095,
+            "cachedChecks": 2534,
+            "newChecks": 2561,
+            "discovered": 14,
+            "orderCalls": 55,
+            "orderChoices": 390,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 92
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 16399,
+          "size": 5,
+          "stats": {
+            "candidates": 285,
+            "pairChecks": 5095,
+            "cachedChecks": 2534,
+            "newChecks": 2561,
+            "discovered": 14,
+            "orderCalls": 55,
+            "orderChoices": 390,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 5492,
+            "duplicatePrunes": 92
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      },
+      {
+        "id": "maxPropagation-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 405,
+          "nonviolatingTransitions": 306,
+          "distinctPairs": 62,
+          "weakViolatingPairs": 5,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 28,
+          "size": 3,
+          "stats": {
+            "candidates": 26,
+            "pairChecks": 197,
+            "cachedChecks": 68,
+            "newChecks": 129,
+            "discovered": 3,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "natural": {
+          "answer": 28,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 160,
+            "cachedChecks": 31,
+            "newChecks": 129,
+            "discovered": 3,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "hits": {
+          "answer": 28,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 160,
+            "cachedChecks": 31,
+            "newChecks": 129,
+            "discovered": 3,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 57,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        }
+      },
+      {
+        "id": "maxPropagation-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 192,
+          "nonviolatingTransitions": 143,
+          "distinctPairs": 49,
+          "weakViolatingPairs": 4,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 263,
+          "size": 4,
+          "stats": {
+            "candidates": 93,
+            "pairChecks": 317,
+            "cachedChecks": 254,
+            "newChecks": 63,
+            "discovered": 4,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "natural": {
+          "answer": 263,
+          "size": 4,
+          "stats": {
+            "candidates": 42,
+            "pairChecks": 232,
+            "cachedChecks": 169,
+            "newChecks": 63,
+            "discovered": 4,
+            "orderCalls": 10,
+            "orderChoices": 57,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "hits": {
+          "answer": 267,
+          "size": 4,
+          "stats": {
+            "candidates": 42,
+            "pairChecks": 225,
+            "cachedChecks": 162,
+            "newChecks": 63,
+            "discovered": 4,
+            "orderCalls": 10,
+            "orderChoices": 51,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 299,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        }
+      },
+      {
+        "id": "maxPropagation-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1458,
+          "nonviolatingTransitions": 1074,
+          "distinctPairs": 283,
+          "weakViolatingPairs": 19,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 4103,
+          "size": 4,
+          "stats": {
+            "candidates": 122,
+            "pairChecks": 692,
+            "cachedChecks": 363,
+            "newChecks": 329,
+            "discovered": 6,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 4103,
+          "size": 4,
+          "stats": {
+            "candidates": 44,
+            "pairChecks": 565,
+            "cachedChecks": 236,
+            "newChecks": 329,
+            "discovered": 6,
+            "orderCalls": 9,
+            "orderChoices": 65,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 3
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 4611,
+          "size": 4,
+          "stats": {
+            "candidates": 44,
+            "pairChecks": 564,
+            "cachedChecks": 235,
+            "newChecks": 329,
+            "discovered": 6,
+            "orderCalls": 9,
+            "orderChoices": 57,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 395,
+            "duplicatePrunes": 3
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "maxPropagation-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5103,
+          "nonviolatingTransitions": 3782,
+          "distinctPairs": 880,
+          "weakViolatingPairs": 51,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 16441,
+          "size": 5,
+          "stats": {
+            "candidates": 1031,
+            "pairChecks": 10344,
+            "cachedChecks": 5452,
+            "newChecks": 4892,
+            "discovered": 19,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 16441,
+          "size": 5,
+          "stats": {
+            "candidates": 439,
+            "pairChecks": 12276,
+            "cachedChecks": 5046,
+            "newChecks": 7230,
+            "discovered": 23,
+            "orderCalls": 90,
+            "orderChoices": 566,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 109
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 24625,
+          "size": 5,
+          "stats": {
+            "candidates": 438,
+            "pairChecks": 12280,
+            "cachedChecks": 5050,
+            "newChecks": 7230,
+            "discovered": 23,
+            "orderCalls": 90,
+            "orderChoices": 558,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 9584,
+            "duplicatePrunes": 109
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      }
+    ],
+    "dev": [
+      {
+        "id": "minPropagation-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 405,
+          "nonviolatingTransitions": 312,
+          "distinctPairs": 61,
+          "weakViolatingPairs": 5,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 276,
+          "size": 3,
+          "stats": {
+            "candidates": 27,
+            "pairChecks": 235,
+            "cachedChecks": 105,
+            "newChecks": 130,
+            "discovered": 3,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "natural": {
+          "answer": 276,
+          "size": 3,
+          "stats": {
+            "candidates": 12,
+            "pairChecks": 175,
+            "cachedChecks": 45,
+            "newChecks": 130,
+            "discovered": 3,
+            "orderCalls": 3,
+            "orderChoices": 17,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "hits": {
+          "answer": 276,
+          "size": 3,
+          "stats": {
+            "candidates": 15,
+            "pairChecks": 199,
+            "cachedChecks": 66,
+            "newChecks": 133,
+            "discovered": 4,
+            "orderCalls": 4,
+            "orderChoices": 18,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 93,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        }
+      },
+      {
+        "id": "minPropagation-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 192,
+          "nonviolatingTransitions": 142,
+          "distinctPairs": 50,
+          "weakViolatingPairs": 4,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 39,
+          "size": 4,
+          "stats": {
+            "candidates": 95,
+            "pairChecks": 635,
+            "cachedChecks": 413,
+            "newChecks": 222,
+            "discovered": 7,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "natural": {
+          "answer": 39,
+          "size": 4,
+          "stats": {
+            "candidates": 110,
+            "pairChecks": 981,
+            "cachedChecks": 758,
+            "newChecks": 223,
+            "discovered": 8,
+            "orderCalls": 20,
+            "orderChoices": 138,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 18
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "hits": {
+          "answer": 1031,
+          "size": 4,
+          "stats": {
+            "candidates": 110,
+            "pairChecks": 984,
+            "cachedChecks": 761,
+            "newChecks": 223,
+            "discovered": 8,
+            "orderCalls": 20,
+            "orderChoices": 143,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 1337,
+            "duplicatePrunes": 18
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        }
+      },
+      {
+        "id": "minPropagation-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1458,
+          "nonviolatingTransitions": 1043,
+          "distinctPairs": 318,
+          "weakViolatingPairs": 19,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 277,
+          "size": 4,
+          "stats": {
+            "candidates": 136,
+            "pairChecks": 1631,
+            "cachedChecks": 604,
+            "newChecks": 1027,
+            "discovered": 7,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 277,
+          "size": 4,
+          "stats": {
+            "candidates": 62,
+            "pairChecks": 1416,
+            "cachedChecks": 389,
+            "newChecks": 1027,
+            "discovered": 7,
+            "orderCalls": 12,
+            "orderChoices": 87,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 12
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 2321,
+          "size": 4,
+          "stats": {
+            "candidates": 62,
+            "pairChecks": 1416,
+            "cachedChecks": 389,
+            "newChecks": 1027,
+            "discovered": 7,
+            "orderCalls": 12,
+            "orderChoices": 85,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 713,
+            "duplicatePrunes": 12
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "minPropagation-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5103,
+          "nonviolatingTransitions": 3662,
+          "distinctPairs": 935,
+          "weakViolatingPairs": 57,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 647,
+          "size": 5,
+          "stats": {
+            "candidates": 839,
+            "pairChecks": 16284,
+            "cachedChecks": 9068,
+            "newChecks": 7216,
+            "discovered": 18,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 647,
+          "size": 5,
+          "stats": {
+            "candidates": 543,
+            "pairChecks": 14659,
+            "cachedChecks": 7443,
+            "newChecks": 7216,
+            "discovered": 18,
+            "orderCalls": 100,
+            "orderChoices": 923,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 356
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 675,
+          "size": 5,
+          "stats": {
+            "candidates": 591,
+            "pairChecks": 15576,
+            "cachedChecks": 8356,
+            "newChecks": 7220,
+            "discovered": 21,
+            "orderCalls": 107,
+            "orderChoices": 980,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 18971,
+            "duplicatePrunes": 365
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      },
+      {
+        "id": "reverseCopy-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 486,
+          "nonviolatingTransitions": 294,
+          "distinctPairs": 124,
+          "weakViolatingPairs": 8,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 7,
+          "size": 3,
+          "stats": {
+            "candidates": 11,
+            "pairChecks": 149,
+            "cachedChecks": 22,
+            "newChecks": 127,
+            "discovered": 1,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 7,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 151,
+            "cachedChecks": 24,
+            "newChecks": 127,
+            "discovered": 1,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 7,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 151,
+            "cachedChecks": 24,
+            "newChecks": 127,
+            "discovered": 1,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 47,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "reverseCopy-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 224,
+          "nonviolatingTransitions": 130,
+          "distinctPairs": 94,
+          "weakViolatingPairs": 8,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 389,
+          "size": 4,
+          "stats": {
+            "candidates": 108,
+            "pairChecks": 663,
+            "cachedChecks": 361,
+            "newChecks": 302,
+            "discovered": 7,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 14
+          }
+        },
+        "natural": {
+          "answer": 389,
+          "size": 4,
+          "stats": {
+            "candidates": 60,
+            "pairChecks": 557,
+            "cachedChecks": 255,
+            "newChecks": 302,
+            "discovered": 7,
+            "orderCalls": 12,
+            "orderChoices": 69,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 14
+          }
+        },
+        "hits": {
+          "answer": 389,
+          "size": 4,
+          "stats": {
+            "candidates": 60,
+            "pairChecks": 557,
+            "cachedChecks": 255,
+            "newChecks": 302,
+            "discovered": 7,
+            "orderCalls": 12,
+            "orderChoices": 69,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 455,
+            "duplicatePrunes": 2
+          },
+          "direct": {
+            "valid": true,
+            "checks": 14
+          }
+        }
+      },
+      {
+        "id": "reverseCopy-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1701,
+          "nonviolatingTransitions": 951,
+          "distinctPairs": 566,
+          "weakViolatingPairs": 38,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 16409,
+          "size": 4,
+          "stats": {
+            "candidates": 147,
+            "pairChecks": 1791,
+            "cachedChecks": 595,
+            "newChecks": 1196,
+            "discovered": 8,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 16409,
+          "size": 4,
+          "stats": {
+            "candidates": 68,
+            "pairChecks": 1231,
+            "cachedChecks": 312,
+            "newChecks": 919,
+            "discovered": 7,
+            "orderCalls": 12,
+            "orderChoices": 87,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 5
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 20497,
+          "size": 4,
+          "stats": {
+            "candidates": 68,
+            "pairChecks": 1259,
+            "cachedChecks": 340,
+            "newChecks": 919,
+            "discovered": 7,
+            "orderCalls": 12,
+            "orderChoices": 81,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 606,
+            "duplicatePrunes": 5
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      },
+      {
+        "id": "reverseCopy-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5832,
+          "nonviolatingTransitions": 3132,
+          "distinctPairs": 1645,
+          "weakViolatingPairs": 96,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 279,
+          "size": 5,
+          "stats": {
+            "candidates": 836,
+            "pairChecks": 6361,
+            "cachedChecks": 4317,
+            "newChecks": 2044,
+            "discovered": 14,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 24
+          }
+        },
+        "natural": {
+          "answer": 279,
+          "size": 5,
+          "stats": {
+            "candidates": 228,
+            "pairChecks": 4339,
+            "cachedChecks": 2295,
+            "newChecks": 2044,
+            "discovered": 14,
+            "orderCalls": 41,
+            "orderChoices": 298,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 50
+          },
+          "direct": {
+            "valid": true,
+            "checks": 24
+          }
+        },
+        "hits": {
+          "answer": 16647,
+          "size": 5,
+          "stats": {
+            "candidates": 228,
+            "pairChecks": 4615,
+            "cachedChecks": 2571,
+            "newChecks": 2044,
+            "discovered": 14,
+            "orderCalls": 41,
+            "orderChoices": 291,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 4194,
+            "duplicatePrunes": 50
+          },
+          "direct": {
+            "valid": true,
+            "checks": 24
+          }
+        }
+      }
+    ],
+    "test": [
+      {
+        "id": "pairSort-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 405,
+          "nonviolatingTransitions": 266,
+          "distinctPairs": 95,
+          "weakViolatingPairs": 5,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 273,
+          "size": 3,
+          "stats": {
+            "candidates": 14,
+            "pairChecks": 188,
+            "cachedChecks": 40,
+            "newChecks": 148,
+            "discovered": 2,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "natural": {
+          "answer": 273,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 178,
+            "cachedChecks": 30,
+            "newChecks": 148,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        },
+        "hits": {
+          "answer": 273,
+          "size": 3,
+          "stats": {
+            "candidates": 10,
+            "pairChecks": 178,
+            "cachedChecks": 30,
+            "newChecks": 148,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 13,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 55,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 15
+          }
+        }
+      },
+      {
+        "id": "pairSort-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 192,
+          "nonviolatingTransitions": 141,
+          "distinctPairs": 51,
+          "weakViolatingPairs": 4,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 2059,
+          "size": 4,
+          "stats": {
+            "candidates": 94,
+            "pairChecks": 477,
+            "cachedChecks": 317,
+            "newChecks": 160,
+            "discovered": 5,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "natural": {
+          "answer": 2059,
+          "size": 4,
+          "stats": {
+            "candidates": 55,
+            "pairChecks": 398,
+            "cachedChecks": 238,
+            "newChecks": 160,
+            "discovered": 5,
+            "orderCalls": 12,
+            "orderChoices": 74,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 10
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        },
+        "hits": {
+          "answer": 2563,
+          "size": 4,
+          "stats": {
+            "candidates": 55,
+            "pairChecks": 392,
+            "cachedChecks": 232,
+            "newChecks": 160,
+            "discovered": 5,
+            "orderCalls": 12,
+            "orderChoices": 78,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 517,
+            "duplicatePrunes": 10
+          },
+          "direct": {
+            "valid": true,
+            "checks": 12
+          }
+        }
+      },
+      {
+        "id": "pairSort-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1458,
+          "nonviolatingTransitions": 956,
+          "distinctPairs": 387,
+          "weakViolatingPairs": 17,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 2059,
+          "size": 4,
+          "stats": {
+            "candidates": 123,
+            "pairChecks": 1243,
+            "cachedChecks": 455,
+            "newChecks": 788,
+            "discovered": 6,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 2059,
+          "size": 4,
+          "stats": {
+            "candidates": 59,
+            "pairChecks": 1092,
+            "cachedChecks": 304,
+            "newChecks": 788,
+            "discovered": 6,
+            "orderCalls": 12,
+            "orderChoices": 80,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 10
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 2059,
+          "size": 4,
+          "stats": {
+            "candidates": 59,
+            "pairChecks": 1092,
+            "cachedChecks": 304,
+            "newChecks": 788,
+            "discovered": 6,
+            "orderCalls": 12,
+            "orderChoices": 80,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 588,
+            "duplicatePrunes": 10
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "pairSort-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5103,
+          "nonviolatingTransitions": 3558,
+          "distinctPairs": 1042,
+          "weakViolatingPairs": 45,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 199,
+          "size": 5,
+          "stats": {
+            "candidates": 838,
+            "pairChecks": 8329,
+            "cachedChecks": 5477,
+            "newChecks": 2852,
+            "discovered": 15,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 199,
+          "size": 5,
+          "stats": {
+            "candidates": 465,
+            "pairChecks": 6735,
+            "cachedChecks": 3883,
+            "newChecks": 2852,
+            "discovered": 15,
+            "orderCalls": 92,
+            "orderChoices": 675,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 182
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 199,
+          "size": 5,
+          "stats": {
+            "candidates": 474,
+            "pairChecks": 6887,
+            "cachedChecks": 4035,
+            "newChecks": 2852,
+            "discovered": 15,
+            "orderCalls": 92,
+            "orderChoices": 669,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 9600,
+            "duplicatePrunes": 170
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      },
+      {
+        "id": "neighborMix-4-3-10",
+        "graph": {
+          "states": 81,
+          "clauseEvaluations": 810,
+          "transitions": 486,
+          "nonviolatingTransitions": 356,
+          "distinctPairs": 99,
+          "weakViolatingPairs": 10,
+          "witnesses": 3
+        },
+        "minimum": 3,
+        "ordered": {
+          "answer": 131,
+          "size": 3,
+          "stats": {
+            "candidates": 11,
+            "pairChecks": 126,
+            "cachedChecks": 24,
+            "newChecks": 102,
+            "discovered": 2,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "natural": {
+          "answer": 131,
+          "size": 3,
+          "stats": {
+            "candidates": 8,
+            "pairChecks": 126,
+            "cachedChecks": 24,
+            "newChecks": 102,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 11,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        },
+        "hits": {
+          "answer": 131,
+          "size": 3,
+          "stats": {
+            "candidates": 8,
+            "pairChecks": 126,
+            "cachedChecks": 24,
+            "newChecks": 102,
+            "discovered": 2,
+            "orderCalls": 3,
+            "orderChoices": 11,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 49,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 18
+          }
+        }
+      },
+      {
+        "id": "neighborMix-5-2-14",
+        "graph": {
+          "states": 32,
+          "clauseEvaluations": 448,
+          "transitions": 224,
+          "nonviolatingTransitions": 161,
+          "distinctPairs": 63,
+          "weakViolatingPairs": 4,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 305,
+          "size": 4,
+          "stats": {
+            "candidates": 125,
+            "pairChecks": 768,
+            "cachedChecks": 504,
+            "newChecks": 264,
+            "discovered": 7,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 14
+          }
+        },
+        "natural": {
+          "answer": 305,
+          "size": 4,
+          "stats": {
+            "candidates": 63,
+            "pairChecks": 590,
+            "cachedChecks": 326,
+            "newChecks": 264,
+            "discovered": 7,
+            "orderCalls": 13,
+            "orderChoices": 81,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 8
+          },
+          "direct": {
+            "valid": true,
+            "checks": 14
+          }
+        },
+        "hits": {
+          "answer": 401,
+          "size": 4,
+          "stats": {
+            "candidates": 92,
+            "pairChecks": 905,
+            "cachedChecks": 630,
+            "newChecks": 275,
+            "discovered": 8,
+            "orderCalls": 18,
+            "orderChoices": 115,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 1065,
+            "duplicatePrunes": 13
+          },
+          "direct": {
+            "valid": true,
+            "checks": 14
+          }
+        }
+      },
+      {
+        "id": "neighborMix-5-3-16",
+        "graph": {
+          "states": 243,
+          "clauseEvaluations": 3888,
+          "transitions": 1701,
+          "nonviolatingTransitions": 1139,
+          "distinctPairs": 474,
+          "weakViolatingPairs": 32,
+          "witnesses": 3
+        },
+        "minimum": 4,
+        "ordered": {
+          "answer": 58,
+          "size": 4,
+          "stats": {
+            "candidates": 225,
+            "pairChecks": 2217,
+            "cachedChecks": 949,
+            "newChecks": 1268,
+            "discovered": 10,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "natural": {
+          "answer": 58,
+          "size": 4,
+          "stats": {
+            "candidates": 54,
+            "pairChecks": 1087,
+            "cachedChecks": 308,
+            "newChecks": 779,
+            "discovered": 8,
+            "orderCalls": 11,
+            "orderChoices": 64,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 1
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        },
+        "hits": {
+          "answer": 58,
+          "size": 4,
+          "stats": {
+            "candidates": 54,
+            "pairChecks": 1087,
+            "cachedChecks": 308,
+            "newChecks": 779,
+            "discovered": 8,
+            "orderCalls": 11,
+            "orderChoices": 64,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 534,
+            "duplicatePrunes": 1
+          },
+          "direct": {
+            "valid": true,
+            "checks": 21
+          }
+        }
+      },
+      {
+        "id": "neighborMix-6-3-18",
+        "graph": {
+          "states": 729,
+          "clauseEvaluations": 13122,
+          "transitions": 5832,
+          "nonviolatingTransitions": 3858,
+          "distinctPairs": 1704,
+          "weakViolatingPairs": 98,
+          "witnesses": 3
+        },
+        "minimum": 5,
+        "ordered": {
+          "answer": 31,
+          "size": 5,
+          "stats": {
+            "candidates": 835,
+            "pairChecks": 5893,
+            "cachedChecks": 3721,
+            "newChecks": 2172,
+            "discovered": 14,
+            "orderCalls": 0,
+            "orderChoices": 0,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 0
+          },
+          "direct": {
+            "valid": true,
+            "checks": 24
+          }
+        },
+        "natural": {
+          "answer": 31,
+          "size": 5,
+          "stats": {
+            "candidates": 208,
+            "pairChecks": 3998,
+            "cachedChecks": 1826,
+            "newChecks": 2172,
+            "discovered": 14,
+            "orderCalls": 42,
+            "orderChoices": 251,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 0,
+            "duplicatePrunes": 27
+          },
+          "direct": {
+            "valid": true,
+            "checks": 24
+          }
+        },
+        "hits": {
+          "answer": 31,
+          "size": 5,
+          "stats": {
+            "candidates": 208,
+            "pairChecks": 3998,
+            "cachedChecks": 1826,
+            "newChecks": 2172,
+            "discovered": 14,
+            "orderCalls": 42,
+            "orderChoices": 251,
+            "featureEvaluations": 0,
+            "recurrentUpdates": 0,
+            "heuristicChecks": 3287,
+            "duplicatePrunes": 27
+          },
+          "direct": {
+            "valid": true,
+            "checks": 24
+          }
+        }
+      }
+    ]
+  }
+}
