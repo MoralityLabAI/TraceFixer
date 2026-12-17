@@ -1,0 +1,267 @@
+{
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e798ad45c5fe0a1097e9eeb7d30650eaed9b620ada889ebe9ca602bc91089506",
+      "size": 461
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "5637f5d8d73e33473c45618f66794c31eca4badb402dd5b3d7fbfedcdc6963ea",
+      "size": 1070
+    },
+    {
+      "path": "research/trace_fsc_01/HANDOFF.md",
+      "sha256": "9ca0a86492d7a9468293171374e8018313de10144d36a1b0f13dd7527e926ee7",
+      "size": 4941
+    },
+    {
+      "path": "research/trace_fsc_01/README.md",
+      "sha256": "7927e69d8bbb10c286273fbed5afb6cfda34180f17073c2dc753d918b6d331b0",
+      "size": 3712
+    },
+    {
+      "path": "research/trace_fsc_01/pilot.js",
+      "sha256": "c3c6ef96313fded6e57810fda5bc31f7e77a9ca567fc9cf21378f1139fd83c1c",
+      "size": 5337
+    },
+    {
+      "path": "research/trace_fsc_01/receipt.json",
+      "sha256": "7e823fe5fbaf7db608fa40992405272ad5f826f059f6134d7200144bb9ccbf26",
+      "size": 5993
+    },
+    {
+      "path": "research/trace_fsc_02/.gitignore",
+      "sha256": "03a8d4705326538311fefece60c2ccdc565edb77035b5c5f3638cc0e329ebb3a",
+      "size": 36
+    },
+    {
+      "path": "research/trace_fsc_02/HANDOFF.md",
+      "sha256": "1443cc438fd7771a7734c28973a4225d785e0ca4c67e1368b928f0e82db92b51",
+      "size": 4573
+    },
+    {
+      "path": "research/trace_fsc_02/MATHEMATICAL_CLAIM_COVERAGE.md",
+      "sha256": "bcb1924169cef7688a57cf31e380adddc03297355040e2c4c75626d1dfdbd0ce",
+      "size": 6892
+    },
+    {
+      "path": "research/trace_fsc_02/METRICS.md",
+      "sha256": "0069e4b525fee0482a2a82ac6e3b0cafb0fd095ef727b0fbc3444415baf5d6e8",
+      "size": 8169
+    },
+    {
+      "path": "research/trace_fsc_02/MODEL_EXPERIMENT.md",
+      "sha256": "bec3a1b7c2c9302afaafe2a86914b72ed4b1ba3aaf5b3d63c07dc8567e0e45c8",
+      "size": 4122
+    },
+    {
+      "path": "research/trace_fsc_02/README.md",
+      "sha256": "b2a2256a5c5242f386cc73c44538d5c4482a64cd5dc73287e7cc980b321cb2bc",
+      "size": 3019
+    },
+    {
+      "path": "research/trace_fsc_02/REPORT.md",
+      "sha256": "b10bf7324ff449c39d84684a74ace63dae943b122692997bc83323055268b89e",
+      "size": 9448
+    },
+    {
+      "path": "research/trace_fsc_02/SOURCES.md",
+      "sha256": "6864b3789262b25f5135cb425c25c5446644ed1e040793c9bd148a26ceddbf26",
+      "size": 2677
+    },
+    {
+      "path": "research/trace_fsc_02/candidates.py",
+      "sha256": "fc41e21e3768b7d4fa13e50e91602db0744ee2dd435a9a3e8cf2798fe7c7f130",
+      "size": 7175
+    },
+    {
+      "path": "research/trace_fsc_02/checker.py",
+      "sha256": "40127d794e859061f172d6407cf208582eac736c5036cab6f98e31a52a3980f7",
+      "size": 16558
+    },
+    {
+      "path": "research/trace_fsc_02/dataset/split_manifest.json",
+      "sha256": "e8644460bde0b9fd091d9214eb898815c51cd68a5dee7cb5e5191f91b5f3ef19",
+      "size": 613
+    },
+    {
+      "path": "research/trace_fsc_02/dataset/test.jsonl",
+      "sha256": "4aa791ebedbf212f4006ce03f5554cedc54f921503accbd903d5075482243248",
+      "size": 37441
+    },
+    {
+      "path": "research/trace_fsc_02/dataset/train.jsonl",
+      "sha256": "6ba75930bc78cdda128029825391575296ffbbdc288156a3c1e8ebc8f9b2ac61",
+      "size": 37109
+    },
+    {
+      "path": "research/trace_fsc_02/dataset/validation.jsonl",
+      "sha256": "9b3b208b05917c52921d368e15870ba2278c1a250cf998665b90300081702d33",
+      "size": 13685
+    },
+    {
+      "path": "research/trace_fsc_02/independent_replay.py",
+      "sha256": "e353d3cb1019ed5f48519d7b827041d65ca9ec386264c21030eec9262a7ddc0b",
+      "size": 16771
+    },
+    {
+      "path": "research/trace_fsc_02/lean/.gitignore",
+      "sha256": "b6b9aa0d8f666b29dc6373a2bef7eb750db0f7ea65b36c7cd6591db56bfc6baa",
+      "size": 40
+    },
+    {
+      "path": "research/trace_fsc_02/lean/Coverage.lean",
+      "sha256": "533048fe861e8fc6354837b52d27b4add4e0d30d175f853d4325d9edeefb5a08",
+      "size": 13547
+    },
+    {
+      "path": "research/trace_fsc_02/lean/axioms.txt",
+      "sha256": "edc354c066f267b90067e79fdbead318cc2cd8d863b2442424c285c33209f658",
+      "size": 2942
+    },
+    {
+      "path": "research/trace_fsc_02/lean/check.py",
+      "sha256": "fc094fd6db67ac81338023b59ae3590e20bf2aac170542eb066506eb9b7e786f",
+      "size": 5700
+    },
+    {
+      "path": "research/trace_fsc_02/lean/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "size": 25
+    },
+    {
+      "path": "research/trace_fsc_02/lean/statements.json",
+      "sha256": "22938f529496bfbf50033206d8f3d9900a9cedd1f5ef73cfedf6abd0fb3c21c8",
+      "size": 8386
+    },
+    {
+      "path": "research/trace_fsc_02/lean/toolchain.json",
+      "sha256": "a115611b089c3e20cf219cac14d86bbc87995e63622b2381a0c44c081d583a9a",
+      "size": 691
+    },
+    {
+      "path": "research/trace_fsc_02/lean_notes.md",
+      "sha256": "3944cf97f4ff9030c574953b1d55c5f786669f521419ca1fcbb2f0c7bffbb9b2",
+      "size": 7677
+    },
+    {
+      "path": "research/trace_fsc_02/make_bundle.py",
+      "sha256": "a2c4c2f9dc20df965c73872ddc7e5e468ceedc68cac3ede36aa0471a2087eba1",
+      "size": 3101
+    },
+    {
+      "path": "research/trace_fsc_02/mcc_cases.json",
+      "sha256": "d1a355786170ae1805f3b25ce8b0b33686266765f5f4e7ac1c2763a1c631ba03",
+      "size": 8308
+    },
+    {
+      "path": "research/trace_fsc_02/mcc_verify.py",
+      "sha256": "c94ad010d8795fd408e8326e04e74d826d8b58a446291e28fb1aff4cc5e28cb3",
+      "size": 3144
+    },
+    {
+      "path": "research/trace_fsc_02/receipt.schema.json",
+      "sha256": "9c9668ebbe7aad33eb98e1426868c630ddf0cd135a298f369654ac54a868fb84",
+      "size": 2577
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/coverage.jsonl",
+      "sha256": "925920e6704b4a67b49fcd794d0f86af1556bcf4d28a4931e01fc65d920b9f7d",
+      "size": 114404
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/lean_build.json",
+      "sha256": "4de975fe65e5abf7a61838d5e1ca5f5d1cbb9d2627bd9f49c9c5bc4581a3159d",
+      "size": 3807
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/mcc_checks.json",
+      "sha256": "3a7f546834683dde8b4c6b239d335b5b9accf020c80536845aae60b74ed77fa5",
+      "size": 1875
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/pilot_replay.json",
+      "sha256": "ea13d7903d638ae1ef0cd8d2c7b5897b87ebacbd80a0fff5a69bdecc9fee70cb",
+      "size": 37085
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/reference_audit.json",
+      "sha256": "188c53f728cfc765dd8c336d36ad85aad483ab10399281b50c2b7262f72dffe5",
+      "size": 6400
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/reference_controls.json",
+      "sha256": "8ed5375f8ab3facd25e15f8a70eef0023aa3d78d478cec69a74af75b7078506c",
+      "size": 41553
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/reference_probes.json",
+      "sha256": "58d5531b292d18b4290bc4b76d10ef7c9f9ae337c45eb08dd21e143d03367126",
+      "size": 41628
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/repairs.jsonl",
+      "sha256": "ea2343f873ea82b85867a86560d2e3523d75a72574b69315c15ccf190f71cfe9",
+      "size": 26263
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/schema_validation.json",
+      "sha256": "192e8da0ce615f847c79888e43044ac9c17bc26ab7f9e23bf6dc3b1ccaa99217",
+      "size": 253
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/summary.json",
+      "sha256": "a9de139ef72b209b76827028f3b5e3de2d97099414c3df9e0edc0ad1d0e1fa66",
+      "size": 3849
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/unknown_probes.json",
+      "sha256": "9fd874cbf6faccea2a9432bdcf9addeeb1ef7613bf3f7c62573617b501db2280",
+      "size": 14478
+    },
+    {
+      "path": "research/trace_fsc_02/receipts/validation.json",
+      "sha256": "a0c347edac1d2170b4235aacf1c520778e4762be76360ca5016ac38fdfde6b1d",
+      "size": 967
+    },
+    {
+      "path": "research/trace_fsc_02/reference_review.md",
+      "sha256": "997f8606d448217206de31ca644bcecbfa96d062450cd7f9cfeb37ef21bdad96",
+      "size": 7483
+    },
+    {
+      "path": "research/trace_fsc_02/references.py",
+      "sha256": "06b22a4ec710eea0f4c3c532cfcc26728798e4db55c6ebc9216703c7601eecbb",
+      "size": 11287
+    },
+    {
+      "path": "research/trace_fsc_02/repair.py",
+      "sha256": "de4b6880bb55dccc182c9d6aa5791bfc5ed783eb92439599889b379ac34538a8",
+      "size": 2816
+    },
+    {
+      "path": "research/trace_fsc_02/replay_report.md",
+      "sha256": "b3da98c3d6a63909eec9ac88ea22fc06b40df2acd47ce0bb636966501d8caa2c",
+      "size": 6881
+    },
+    {
+      "path": "research/trace_fsc_02/run.py",
+      "sha256": "bf7ce5e46476e75e4b51602ef5ce1bfa87e41df0a61a15f967e6add1405d5b70",
+      "size": 10180
+    },
+    {
+      "path": "research/trace_fsc_02/test_fsc.py",
+      "sha256": "600ecd853be478740aab55b27452e47bd745fd675bdaf8dee14405c6846bceb8",
+      "size": 7968
+    },
+    {
+      "path": "research/trace_fsc_02/verify.py",
+      "sha256": "abb8d9e4ae763b9b8d3dabfe1bfc4f8a48371c853d8adc79565d78063c4a3cf9",
+      "size": 3605
+    }
+  ],
+  "pilot_base_commit": "05152604a1918e70ba07a0259563e655fc6c2968",
+  "schema": "trace-fsc-02/source-bundle-v1",
+  "scope": "Source, original pilot, receipts and continuation; external Lean distribution is pinned separately."
+}

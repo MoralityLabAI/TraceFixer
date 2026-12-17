@@ -1,0 +1,147 @@
+{
+  "candidate_count": 52,
+  "candidate_pair_evaluations": 67223,
+  "coverage_pass_utility_fail": [
+    "workflow/block_completion"
+  ],
+  "invalid_reference_probes": 2,
+  "obligation_status_counts": {
+    "CERTIFIED_BOUNDED": 63,
+    "INCONSISTENT": 24,
+    "REFUTED_BOUNDED": 39
+  },
+  "per_family": {
+    "bounded_addition": {
+      "candidates": 9,
+      "covered": 3,
+      "qualified": 3,
+      "repaired": 3
+    },
+    "sorting": {
+      "candidates": 12,
+      "covered": 3,
+      "qualified": 3,
+      "repaired": 7
+    },
+    "stable_dedup": {
+      "candidates": 10,
+      "covered": 2,
+      "qualified": 2,
+      "repaired": 5
+    },
+    "stable_filter": {
+      "candidates": 10,
+      "covered": 2,
+      "qualified": 2,
+      "repaired": 6
+    },
+    "workflow": {
+      "candidates": 11,
+      "covered": 4,
+      "qualified": 3,
+      "repaired": 5
+    }
+  },
+  "python": "3.12.16",
+  "qualified_count": 13,
+  "reference_families": 5,
+  "reference_pair_count": 6277,
+  "repair_checker_calls": 37,
+  "repair_pair_evaluations": 52621,
+  "repair_status_counts": {
+    "ALREADY_QUALIFIED": 13,
+    "REPAIRED_BOUNDED": 26,
+    "REQUIRES_RELAXATION": 13
+  },
+  "schema": "trace-fsc-02/1",
+  "scope": "Public hand-authored finite fixtures; no model evaluation, unseen holdout, or deployed-system qualification.",
+  "source_hashes": {
+    "candidates.py": "fc41e21e3768b7d4fa13e50e91602db0744ee2dd435a9a3e8cf2798fe7c7f130",
+    "checker.py": "40127d794e859061f172d6407cf208582eac736c5036cab6f98e31a52a3980f7",
+    "references.py": "06b22a4ec710eea0f4c3c532cfcc26728798e4db55c6ebc9216703c7601eecbb",
+    "repair.py": "de4b6880bb55dccc182c9d6aa5791bfc5ed783eb92439599889b379ac34538a8",
+    "run.py": "bf7ce5e46476e75e4b51602ef5ce1bfa87e41df0a61a15f967e6add1405d5b70"
+  },
+  "splits": {
+    "test": {
+      "candidate_count": 21,
+      "dataset_rows": 23,
+      "families": [
+        "stable_dedup",
+        "workflow"
+      ],
+      "statuses": {
+        "CERTIFIED_BOUNDED": 6,
+        "INCONSISTENT": 4,
+        "REFUTED_BOUNDED": 11
+      }
+    },
+    "train": {
+      "candidate_count": 22,
+      "dataset_rows": 24,
+      "families": [
+        "sorting",
+        "stable_filter"
+      ],
+      "statuses": {
+        "CERTIFIED_BOUNDED": 5,
+        "INCONSISTENT": 4,
+        "REFUTED_BOUNDED": 13
+      }
+    },
+    "validation": {
+      "candidate_count": 9,
+      "dataset_rows": 10,
+      "families": [
+        "bounded_addition"
+      ],
+      "statuses": {
+        "CERTIFIED_BOUNDED": 3,
+        "INCONSISTENT": 2,
+        "REFUTED_BOUNDED": 4
+      }
+    }
+  },
+  "status_counts": {
+    "CERTIFIED_BOUNDED": 14,
+    "INCONSISTENT": 10,
+    "REFUTED_BOUNDED": 28
+  },
+  "syntactic_baseline": {
+    "confusion": {
+      "false_negative": 6,
+      "false_positive": 5,
+      "true_negative": 33,
+      "true_positive": 8
+    },
+    "false_positive_cases": [
+      {
+        "candidate_id": "sorting/partial_domain",
+        "status": "INCONSISTENT"
+      },
+      {
+        "candidate_id": "stable_filter/partial_domain",
+        "status": "INCONSISTENT"
+      },
+      {
+        "candidate_id": "stable_dedup/partial_domain",
+        "status": "INCONSISTENT"
+      },
+      {
+        "candidate_id": "workflow/partial_domain",
+        "status": "INCONSISTENT"
+      },
+      {
+        "candidate_id": "bounded_addition/positive_inputs_only",
+        "status": "INCONSISTENT"
+      }
+    ],
+    "false_positive_numerator": 5,
+    "predicted_positive_denominator": 13,
+    "prediction_target": "Realizable contract with full bounded coverage; utility is reported separately.",
+    "rule": "All reference obligation names occur in candidate clause names."
+  },
+  "test_proof_scores": "NOT_MEASURED: S3/S4 and H3/H4 require actual implementation test and proof results.",
+  "unknown_probes": 5,
+  "validated_total_countermodels": 39
+}

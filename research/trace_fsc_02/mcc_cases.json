@@ -1,0 +1,251 @@
+{
+  "cases": [
+    {
+      "approved_context": {
+        "hypotheses": [],
+        "parameters": {}
+      },
+      "candidate_theorems": [
+        {
+          "id": "finite_interval",
+          "proof_provenance": "all 11 finite inputs checked by Python",
+          "statement": "forall n in {0,...,10}, n <= 10"
+        }
+      ],
+      "claim_id": "MCC-01",
+      "countermodel": {
+        "candidate_premise": true,
+        "n": 11,
+        "target_instance": false,
+        "universe": "Nat"
+      },
+      "expected_logical_status": "REFUTED",
+      "formal_target": "forall n : Nat, n <= 10",
+      "implication_statement": "(forall n in {0,...,10}, n <= 10) -> (forall n : Nat, n <= 10)",
+      "informal_goal": "Every natural number is at most ten.",
+      "lean_candidate_declaration": "TraceFSC.ClaimCoverage.finite_scope_witness",
+      "lean_verification": {
+        "required_receipt": "receipts/lean_build.json",
+        "source": "lean/Coverage.lean",
+        "status": "NOT_ASSERTED_BY_MANIFEST",
+        "validation_rule": "Require matching source SHA256, successful build, matching declaration, and accepted axiom dependencies."
+      },
+      "name": "finite_interval_to_universal",
+      "observed_evidence": {
+        "checked_premise_inputs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "checked_target_counterexample": 11,
+        "kind": "finite_premise_and_counterexample",
+        "result": "PASS"
+      },
+      "reference_revision": {
+        "domain": {},
+        "formal_target_sha256": "3844ea9a2f78e413b71354487ab305b35c023ecb2f93f6dbe4af268c32c803cc",
+        "review": "synthetic example authored in MATHEMATICAL_CLAIM_COVERAGE.md"
+      }
+    },
+    {
+      "approved_context": {
+        "hypotheses": [],
+        "parameters": {
+          "B": [
+            0,
+            1
+          ],
+          "R": "x != y"
+        }
+      },
+      "candidate_theorems": [
+        {
+          "id": "dependent_witness",
+          "proof_provenance": "complete finite quantifier enumeration",
+          "statement": "forall x in {0,1}, exists y in {0,1}, x != y"
+        }
+      ],
+      "claim_id": "MCC-02",
+      "countermodel": {
+        "candidate_witnesses": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "target_failures": [
+          {
+            "claimed_y": 0,
+            "counterexample_x": 0
+          },
+          {
+            "claimed_y": 1,
+            "counterexample_x": 1
+          }
+        ]
+      },
+      "expected_logical_status": "REFUTED",
+      "formal_target": "exists y in {0,1}, forall x in {0,1}, x != y",
+      "implication_statement": "(forall x in B, exists y in B, x != y) -> (exists y in B, forall x in B, x != y)",
+      "informal_goal": "A single Boolean value differs from every Boolean input.",
+      "lean_candidate_declaration": null,
+      "lean_verification": {
+        "required_receipt": "receipts/lean_build.json",
+        "source": "lean/Coverage.lean",
+        "status": "NOT_ASSERTED_BY_MANIFEST",
+        "validation_rule": "Require matching source SHA256, successful build, matching declaration, and accepted axiom dependencies."
+      },
+      "name": "swapped_quantifiers",
+      "observed_evidence": {
+        "candidate_truth": true,
+        "domain_cardinality": 2,
+        "kind": "exhaustive_finite_model",
+        "relation_pairs": 4,
+        "result": "PASS",
+        "target_truth": false
+      },
+      "reference_revision": {
+        "domain": {
+          "B": [
+            0,
+            1
+          ],
+          "R": "x != y"
+        },
+        "formal_target_sha256": "c5d3f3315db8169896e8f9cf2aba0ba097d9c0ac1bc8f5bead93aab9c0af1ae4",
+        "review": "synthetic example authored in MATHEMATICAL_CLAIM_COVERAGE.md"
+      },
+      "related_lean_example": {
+        "declaration": "TraceFSC.ClaimCoverage.quantifier_change_fails",
+        "scope_difference": "Lean example uses natural numbers with n < m; this manifest checks a two-element domain with x != y."
+      }
+    },
+    {
+      "approved_context": {
+        "hypotheses": [],
+        "parameters": {
+          "n": "Nat"
+        }
+      },
+      "candidate_theorems": [
+        {
+          "id": "conditional_positivity",
+          "proof_provenance": "countermodel evaluates this implication at n = 0; unconditional full theorem compilation not asserted",
+          "statement": "0 < n -> 1 <= n"
+        }
+      ],
+      "claim_id": "MCC-03",
+      "conditional_repair": {
+        "added_hypothesis": "0 < n",
+        "effect": "Target becomes entailed for the strengthened approved context; the original universal claim remains refuted."
+      },
+      "countermodel": {
+        "candidate_premise": true,
+        "n": 0,
+        "target_instance": false,
+        "unapproved_hypothesis": "0 < n",
+        "unapproved_hypothesis_truth": false
+      },
+      "expected_logical_status": "REFUTED",
+      "formal_target": "1 <= n",
+      "implication_statement": "forall n : Nat, (0 < n -> 1 <= n) -> 1 <= n",
+      "informal_goal": "An arbitrary natural number is positive.",
+      "lean_candidate_declaration": null,
+      "lean_verification": {
+        "required_receipt": "receipts/lean_build.json",
+        "source": "lean/Coverage.lean",
+        "status": "NOT_ASSERTED_BY_MANIFEST",
+        "validation_rule": "Require matching source SHA256, successful build, matching declaration, and accepted axiom dependencies."
+      },
+      "name": "unapproved_extra_hypothesis",
+      "observed_evidence": {
+        "candidate_truth": true,
+        "kind": "concrete_countermodel",
+        "n": 0,
+        "result": "PASS",
+        "target_truth": false
+      },
+      "reference_revision": {
+        "domain": {
+          "n": "Nat"
+        },
+        "formal_target_sha256": "24235018ce51a4103dbda69a17cc4d779ac54f8e22f2c354b181dc9c3d99b772",
+        "review": "synthetic example authored in MATHEMATICAL_CLAIM_COVERAGE.md"
+      }
+    },
+    {
+      "approved_context": {
+        "hypotheses": [
+          "p -> q"
+        ],
+        "parameters": {
+          "p": "Prop",
+          "q": "Prop"
+        }
+      },
+      "candidate_theorems": [
+        {
+          "id": "proved_p",
+          "proof_provenance": "synthetic premise; an application must also supply its own theorem proof receipt",
+          "statement": "p"
+        }
+      ],
+      "claim_id": "MCC-04",
+      "condition": "The approved implication and accepted candidate theorem are premises of coverage.",
+      "expected_logical_status": "CERTIFIED",
+      "formal_target": "q",
+      "implication_statement": "(p -> q) -> (p -> q)",
+      "informal_goal": "Derive q from a proved p and an approved implication p -> q.",
+      "lean_candidate_declaration": "TraceFSC.ClaimCoverage.explicit_assumption_bridge",
+      "lean_verification": {
+        "required_receipt": "receipts/lean_build.json",
+        "source": "lean/Coverage.lean",
+        "status": "NOT_ASSERTED_BY_MANIFEST",
+        "validation_rule": "Require matching source SHA256, successful build, matching declaration, and accepted axiom dependencies."
+      },
+      "name": "approved_modus_ponens",
+      "nonvacuity_model": {
+        "approved_hypotheses": true,
+        "candidate_premise": true,
+        "p": true,
+        "q": true
+      },
+      "observed_evidence": {
+        "countermodels": 0,
+        "kind": "exhaustive_propositional_truth_table",
+        "nonvacuity_controls": 1,
+        "result": "PASS",
+        "valuations": 4
+      },
+      "reference_revision": {
+        "domain": {
+          "p": "Prop",
+          "q": "Prop"
+        },
+        "formal_target_sha256": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf",
+        "review": "synthetic example authored in MATHEMATICAL_CLAIM_COVERAGE.md"
+      }
+    }
+  ],
+  "python_assertions_passed": 9,
+  "python_version": "3.12.16",
+  "replay_source": "MATHEMATICAL_CLAIM_COVERAGE.md#evidence-and-status",
+  "schema": "trace-fsc-mcc-synthetic-cases/v1",
+  "scope": "four synthetic claim-coverage cases; external mathematical repositories not audited"
+}
