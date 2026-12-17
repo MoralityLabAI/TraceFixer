@@ -6,8 +6,10 @@ __all__ = [
     "atlas",
     "corpus_gen",
     "gym",
+    "h100_burst",
     "ldt",
     "ldt_audit",
     "mcp_app",
+    "moe_atlas",
     "topology",
 ]

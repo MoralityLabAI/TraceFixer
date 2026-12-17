@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from tracefixer.controlmesh.gym import RSIGymConfig, run_rsi_generation
+from tracefixer.controlmesh.h100_burst import H100BurstConfig, run_h100_moe_burst
 from tracefixer.controlmesh.live_membrane_audit import run_live_controlmesh_membrane_audit
 from tracefixer.controlmesh.mcp_app import main as controlmesh_mcp_main
 from tracefixer.models.parity import run_logit_parity_check
@@ -110,6 +111,36 @@ def cmd_controlmesh(args: argparse.Namespace) -> int:
         )
         print(json.dumps(res["summary"], indent=2))
         return 0
+    if args.cm_cmd == "h100-burst":
+        layers = tuple(int(x.strip()) for x in args.layers.split(",") if x.strip()) if args.layers else ()
+        cfg = H100BurstConfig(
+            output_dir=Path(args.out),
+            model_id=args.model,
+            mock_moe=args.mock_moe,
+            dtype=args.dtype,
+            device_map=args.device_map,
+            device=args.device,
+            dev_roots_per_family=args.dev_roots,
+            heldout_roots_per_family=args.heldout_roots,
+            capture_layers=layers,
+            max_selected_experts_per_layer=args.max_experts,
+            max_attr_dev_cases=args.max_attr_dev,
+            vpd_components=args.vpd_components,
+            vpd_steps=args.vpd_steps,
+            sae_steps=args.sae_steps,
+            ldt_epochs=args.ldt_epochs,
+            ldt_lambda_reliance=args.lambda_reliance,
+            skip_ldt_train=args.skip_ldt_train,
+            vllm_serve=args.vllm_serve,
+            vllm_port=args.vllm_port,
+            vllm_quantization=args.vllm_quantization,
+            vllm_max_model_len=args.vllm_max_model_len,
+            export_tar=Path(args.export_tar) if args.export_tar else None,
+            seed=args.seed,
+        )
+        manifest = run_h100_moe_burst(cfg)
+        print(json.dumps(manifest["headline"], indent=2))
+        return 0 if manifest.get("self_audit_all_valid", False) else 2
     if args.cm_cmd == "audit-all":
         root = Path(args.program_root)
         gen0 = Path(args.gen0_receipts)
@@ -198,6 +229,32 @@ def build_parser() -> argparse.ArgumentParser:
     pc_live.add_argument("--out", default="programs/controlmesh_rsi/gen_05/receipts/11_live_controlmesh_membrane_receipt.json")
     pc_live.add_argument("--pairs", type=int, default=4)
     pc_live.set_defaults(func=cmd_controlmesh)
+
+    pc_h100 = csub.add_parser("h100-burst", help="Run 1x H100 Frontier MoE MechInterp Burst (or --mock-moe locally)")
+    pc_h100.add_argument("--model", default="Qwen/Qwen3.5-35B-A3B-FP8")
+    pc_h100.add_argument("--out", required=True)
+    pc_h100.add_argument("--mock-moe", action="store_true")
+    pc_h100.add_argument("--dtype", default="auto", choices=["auto", "bfloat16", "float16", "float32"])
+    pc_h100.add_argument("--device-map", default="auto")
+    pc_h100.add_argument("--device", default="cuda")
+    pc_h100.add_argument("--dev-roots", type=int, default=12)
+    pc_h100.add_argument("--heldout-roots", type=int, default=8)
+    pc_h100.add_argument("--layers", default="")
+    pc_h100.add_argument("--max-experts", type=int, default=4)
+    pc_h100.add_argument("--max-attr-dev", type=int, default=36)
+    pc_h100.add_argument("--vpd-components", type=int, default=12)
+    pc_h100.add_argument("--vpd-steps", type=int, default=120)
+    pc_h100.add_argument("--sae-steps", type=int, default=240)
+    pc_h100.add_argument("--ldt-epochs", type=int, default=22)
+    pc_h100.add_argument("--lambda-reliance", type=float, default=0.25)
+    pc_h100.add_argument("--skip-ldt-train", action="store_true")
+    pc_h100.add_argument("--vllm-serve", action="store_true")
+    pc_h100.add_argument("--vllm-port", type=int, default=18290)
+    pc_h100.add_argument("--vllm-quantization", default=None)
+    pc_h100.add_argument("--vllm-max-model-len", type=int, default=8192)
+    pc_h100.add_argument("--export-tar", default=None)
+    pc_h100.add_argument("--seed", type=int, default=2026)
+    pc_h100.set_defaults(func=cmd_controlmesh)
     return p
 
 

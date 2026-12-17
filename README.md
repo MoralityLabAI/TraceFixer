@@ -85,6 +85,9 @@ pytest -v
 tracefixer controlmesh audit-all
 tracefixer controlmesh serve --http --port 18206
 tracefixer controlmesh live-audit --pairs 4
+
+# 7. Run the 1x H100 Frontier MoE MechInterp Burst (see docs/H100_MOE_BURST_RUNBOOK.md)
+tracefixer controlmesh h100-burst --mock-moe --out ./tmp_mock_h100_burst
 ```
 
 ---

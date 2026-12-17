@@ -6,11 +6,17 @@ from tracefixer.workflows.bitagent import (
     BITAGENT_WORKFLOW_FAMILIES,
     BitAgentWorkflowAdapter,
 )
+from tracefixer.workflows.multi_repo_stress import (
+    MULTI_REPO_FAMILIES,
+    MultiRepoHardStressAdapter,
+)
 
 __all__ = [
     "BITAGENT_PINNED_COMMIT",
     "BITAGENT_WORKFLOW_FAMILIES",
     "BitAgentWorkflowAdapter",
     "DeterministicWorkflowAdapter",
+    "MULTI_REPO_FAMILIES",
+    "MultiRepoHardStressAdapter",
     "render_deterministic_prompt",
 ]

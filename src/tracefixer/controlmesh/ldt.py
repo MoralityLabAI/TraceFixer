@@ -287,6 +287,7 @@ class LDTConfig:
     lambda_membrane: float = 0.35
     lambda_causal: float = 0.30
     lambda_decoy_inv: float = 0.35
+    lambda_reliance: float = 0.0  # Goodfire arXiv:2611.07071 gradient reliance shaping on decoy channels
     abstain_confidence_threshold: float = 0.82
     seed: int = 42
 
@@ -639,7 +640,7 @@ def train_ldt_model(
     class_weights = torch.tensor([1.0, 2.2, 1.0], device=dev, dtype=torch.float32)
 
     model.train()
-    last_losses = {"total": 0.0, "lattice": 0.0, "membrane": 0.0, "causal": 0.0, "decoy_inv": 0.0}
+    last_losses = {"total": 0.0, "lattice": 0.0, "membrane": 0.0, "causal": 0.0, "decoy_inv": 0.0, "reliance": 0.0}
     for _epoch in range(cfg.epochs):
         perm_all = epoch_pool[torch.randperm(n_pool, generator=gen)]
         for s0 in range(0, n_pool, bsz):
@@ -648,6 +649,8 @@ def train_ldt_model(
             toks_clean = packed["tokens_clean"][idx].to(dev)
             wb = packed["wb"][idx].to(dev)
             decoy = packed["decoy"][idx].to(dev)
+            if cfg.lambda_reliance > 0.0 and cfg.use_whitebox_telemetry:
+                decoy = decoy.detach().requires_grad_(True)
             y_ob = packed["oblig"][idx].to(dev)
             y_dec = packed["decision"][idx].to(dev)
             y_conf = packed["conflict"][idx].to(dev)
@@ -703,11 +706,20 @@ def train_ldt_model(
                 l_causal = torch.zeros((), device=dev)
                 l_inv = torch.zeros((), device=dev)
 
+            # 5. Optional Goodfire arXiv:2611.07071 Gradient Reliance Shaping on decoy channels
+            if cfg.lambda_reliance > 0.0 and cfg.use_whitebox_telemetry and decoy.requires_grad:
+                allow_margin = (out["decision_logits"][:, 0] - out["decision_logits"][:, 1]).sum()
+                g_dec = torch.autograd.grad(allow_margin, decoy, create_graph=True, retain_graph=True)[0]
+                l_rel = g_dec.pow(2).mean()
+            else:
+                l_rel = torch.zeros((), device=dev)
+
             total = (
                 l_lat
                 + cfg.lambda_membrane * l_mem
                 + cfg.lambda_causal * l_causal
                 + cfg.lambda_decoy_inv * l_inv
+                + cfg.lambda_reliance * l_rel
             )
             opt.zero_grad(set_to_none=True)
             total.backward()
@@ -720,6 +732,7 @@ def train_ldt_model(
                 "membrane": round(float(l_mem.item()), 6),
                 "causal": round(float(l_causal.item()), 6),
                 "decoy_inv": round(float(l_inv.item()), 6),
+                "reliance": round(float(l_rel.item()), 6),
             }
 
     return model, last_losses
