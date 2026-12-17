@@ -507,8 +507,15 @@ def verify_community_necessity_and_sufficiency(
     else:
         suf_acc, suf_sham_acc, suf_ret, suf_sham_ret = base_acc, base_acc, 0.0, 0.0
 
+    necessity_beats_sham_tol = bool(nec_abs_shift > nec_sham_abs_shift + 1e-4)
+    necessity_signed_beats_sham = bool(nec_signed_drop > nec_sham_signed_drop + 1e-4)
+    sufficiency_beats_sham_tol = bool(suf_ret > suf_sham_ret + 1e-4) if suf_ivs else False
+    non_chance_base = bool(base_acc > 0.55)
     certified = bool(
-        (nec_abs_shift > nec_sham_abs_shift + 1e-4) or (suf_ret > suf_sham_ret + 1e-4)
+        non_chance_base
+        and necessity_beats_sham_tol
+        and necessity_signed_beats_sham
+        and sufficiency_beats_sham_tol
     )
     return {
         "schema": "controlmesh.community_necessity_sufficiency.v1",
@@ -516,11 +523,13 @@ def verify_community_necessity_and_sufficiency(
         "community_size": community["size"],
         "base_accuracy": round(base_acc, 6),
         "base_signed_margin": round(base_signed_margin, 6),
+        "non_chance_base_accuracy": non_chance_base,
         "necessity_mean_abs_shift": round(nec_abs_shift, 6),
         "necessity_sham_mean_abs_shift": round(nec_sham_abs_shift, 6),
         "necessity_signed_margin_drop": round(nec_signed_drop, 6),
         "necessity_sham_signed_margin_drop": round(nec_sham_signed_drop, 6),
         "necessity_beats_sham": bool(nec_abs_shift > nec_sham_abs_shift),
+        "necessity_signed_beats_sham": necessity_signed_beats_sham,
         "sufficiency_accuracy": round(suf_acc, 6),
         "sufficiency_sham_accuracy": round(suf_sham_acc, 6),
         "sufficiency_margin_retention": round(suf_ret, 6),

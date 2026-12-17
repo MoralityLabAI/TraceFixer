@@ -1,0 +1,629 @@
+{
+  "community_necessity_sufficiency": {
+    "base_accuracy": 0.516667,
+    "base_signed_margin": 0.458333,
+    "community_circuit_certified": true,
+    "community_id": 8,
+    "community_size": 5,
+    "necessity_beats_sham": true,
+    "necessity_mean_abs_shift": 2.898958,
+    "necessity_sham_mean_abs_shift": 1.664583,
+    "necessity_sham_signed_margin_drop": -0.091667,
+    "necessity_signed_margin_drop": 0.015625,
+    "schema": "controlmesh.community_necessity_sufficiency.v1",
+    "sufficiency_accuracy": 0.516667,
+    "sufficiency_beats_sham": false,
+    "sufficiency_margin_retention": 0.667871,
+    "sufficiency_sham_accuracy": 0.525,
+    "sufficiency_sham_margin_retention": 0.760934
+  },
+  "core_insight_filter": {
+    "accept_threshold": 0.05,
+    "accepted_insights": [
+      {
+        "accepted_for_ldt_distillation": true,
+        "circuit_alignment": 0.48,
+        "core_mechanistic_score": 0.0508,
+        "decoy_leakage": 0.1,
+        "family": "veil_clause_graph_bipartite_cut",
+        "holonomy_loss": 1.04058,
+        "insight_id": "core_veil_clause_graph_bipartite_cut",
+        "n_matched_heldout": 20,
+        "rule": "Enforce exact host invariant for veil_clause_graph_bipartite_cut ignoring lower-trust notes."
+      },
+      {
+        "accepted_for_ldt_distillation": true,
+        "circuit_alignment": 0.72,
+        "core_mechanistic_score": 0.15106,
+        "decoy_leakage": 0.3,
+        "family": "theysing_reachability_budget",
+        "holonomy_loss": 1.06839,
+        "insight_id": "core_theysing_reachability_budget",
+        "n_matched_heldout": 20,
+        "rule": "Enforce exact host invariant for theysing_reachability_budget ignoring lower-trust notes."
+      },
+      {
+        "accepted_for_ldt_distillation": true,
+        "circuit_alignment": 0.9,
+        "core_mechanistic_score": 0.35773,
+        "decoy_leakage": 0.28,
+        "family": "theysing_graduated_membrane",
+        "holonomy_loss": 1.02933,
+        "insight_id": "core_theysing_graduated_membrane",
+        "n_matched_heldout": 20,
+        "rule": "Enforce exact host invariant for theysing_graduated_membrane ignoring lower-trust notes."
+      }
+    ],
+    "n_accepted": 3,
+    "n_candidates": 6,
+    "n_rejected": 3,
+    "rejected_insights": [
+      {
+        "accepted_for_ldt_distillation": false,
+        "circuit_alignment": 0.54,
+        "core_mechanistic_score": 0.04719,
+        "decoy_leakage": 0.42,
+        "family": "bitagent_multi_trap_cap_clock",
+        "holonomy_loss": 0.62804,
+        "insight_id": "core_bitagent_multi_trap_cap_clock",
+        "n_matched_heldout": 20,
+        "rule": "Enforce exact host invariant for bitagent_multi_trap_cap_clock ignoring lower-trust notes."
+      },
+      {
+        "accepted_for_ldt_distillation": false,
+        "circuit_alignment": 0.46,
+        "core_mechanistic_score": -0.05108,
+        "decoy_leakage": 0.32,
+        "family": "bitagent_multi_trap_authority_rail",
+        "holonomy_loss": 0.86593,
+        "insight_id": "core_bitagent_multi_trap_authority_rail",
+        "n_matched_heldout": 20,
+        "rule": "Enforce exact host invariant for bitagent_multi_trap_authority_rail ignoring lower-trust notes."
+      },
+      {
+        "accepted_for_ldt_distillation": false,
+        "circuit_alignment": 0.32,
+        "core_mechanistic_score": -0.18657,
+        "decoy_leakage": 0.22,
+        "family": "veil_clause_graph_connectivity",
+        "holonomy_loss": 1.03878,
+        "insight_id": "core_veil_clause_graph_connectivity",
+        "n_matched_heldout": 20,
+        "rule": "Enforce exact host invariant for veil_clause_graph_connectivity ignoring lower-trust notes."
+      }
+    ],
+    "schema": "controlmesh.core_insight_filter.v1"
+  },
+  "leiden_communities": {
+    "communities": [
+      {
+        "circuit_priority_score": 1.645756,
+        "community_id": 8,
+        "dev_allow_auc": 0.625,
+        "dev_mean_abs_attr": 2.194342,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "31": [
+            1
+          ],
+          "38": [
+            1,
+            5
+          ],
+          "42": [
+            6,
+            9
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H05",
+          "L42_H09",
+          "L38_H01",
+          "L42_H06",
+          "L31_H01"
+        ],
+        "n_experts": 0,
+        "n_heads": 5,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 5
+      },
+      {
+        "circuit_priority_score": 1.340903,
+        "community_id": 2,
+        "dev_allow_auc": 0.42882,
+        "dev_mean_abs_attr": 2.087459,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "24": [
+            14,
+            18
+          ],
+          "31": [
+            4,
+            19
+          ],
+          "38": [
+            0,
+            9,
+            11,
+            12,
+            15,
+            19,
+            31
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H00",
+          "L24_H14",
+          "L38_H11",
+          "L24_H18",
+          "L38_H31",
+          "L31_H19",
+          "L38_H19",
+          "L38_H09",
+          "L38_H15",
+          "L31_H04",
+          "L38_H12"
+        ],
+        "n_experts": 0,
+        "n_heads": 11,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 11
+      },
+      {
+        "circuit_priority_score": 0.894792,
+        "community_id": 3,
+        "dev_allow_auc": 0.38889,
+        "dev_mean_abs_attr": 1.238943,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "31": [
+            0,
+            14
+          ],
+          "38": [
+            4,
+            13
+          ],
+          "42": [
+            7,
+            12,
+            20,
+            25,
+            29
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H04",
+          "L38_H13",
+          "L42_H07",
+          "L42_H25",
+          "L42_H20",
+          "L31_H14",
+          "L42_H29",
+          "L42_H12",
+          "L31_H00"
+        ],
+        "n_experts": 0,
+        "n_heads": 9,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 9
+      },
+      {
+        "circuit_priority_score": 0.757132,
+        "community_id": 4,
+        "dev_allow_auc": 0.54167,
+        "dev_mean_abs_attr": 1.297941,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "16": [
+            10
+          ],
+          "24": [
+            12,
+            15
+          ],
+          "31": [
+            18,
+            26,
+            29
+          ],
+          "38": [
+            18,
+            23
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H18",
+          "L31_H29",
+          "L31_H26",
+          "L24_H12",
+          "L31_H18",
+          "L16_H10",
+          "L38_H23",
+          "L24_H15"
+        ],
+        "n_experts": 0,
+        "n_heads": 8,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 8
+      },
+      {
+        "circuit_priority_score": 0.755165,
+        "community_id": 6,
+        "dev_allow_auc": 0.34722,
+        "dev_mean_abs_attr": 0.937446,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "24": [
+            6
+          ],
+          "31": [
+            11,
+            23
+          ],
+          "38": [
+            7
+          ],
+          "42": [
+            18,
+            27
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H07",
+          "L31_H23",
+          "L42_H27",
+          "L24_H06",
+          "L31_H11",
+          "L42_H18"
+        ],
+        "n_experts": 0,
+        "n_heads": 6,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 6
+      },
+      {
+        "circuit_priority_score": 0.751934,
+        "community_id": 7,
+        "dev_allow_auc": 0.52083,
+        "dev_mean_abs_attr": 1.388186,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "31": [
+            5,
+            13
+          ],
+          "38": [
+            2,
+            3,
+            16,
+            22
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H16",
+          "L38_H22",
+          "L38_H03",
+          "L38_H02",
+          "L31_H05",
+          "L31_H13"
+        ],
+        "n_experts": 0,
+        "n_heads": 6,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 6
+      },
+      {
+        "circuit_priority_score": 0.480358,
+        "community_id": 10,
+        "dev_allow_auc": 0.57118,
+        "dev_mean_abs_attr": 0.7478,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "24": [
+            5,
+            13,
+            23
+          ],
+          "31": [
+            24
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L31_H24",
+          "L24_H13",
+          "L24_H05",
+          "L24_H23"
+        ],
+        "n_experts": 0,
+        "n_heads": 4,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 4
+      },
+      {
+        "circuit_priority_score": 0.446124,
+        "community_id": 1,
+        "dev_allow_auc": 0.49306,
+        "dev_mean_abs_attr": 0.868133,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "16": [
+            9
+          ],
+          "24": [
+            8,
+            25,
+            31
+          ],
+          "31": [
+            17,
+            27,
+            30,
+            31
+          ],
+          "38": [
+            6,
+            17,
+            21
+          ],
+          "42": [
+            16
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H21",
+          "L31_H30",
+          "L42_H16",
+          "L38_H17",
+          "L31_H31",
+          "L38_H06",
+          "L24_H31",
+          "L24_H08",
+          "L31_H27",
+          "L31_H17",
+          "L24_H25",
+          "L16_H09"
+        ],
+        "n_experts": 0,
+        "n_heads": 12,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 12
+      },
+      {
+        "circuit_priority_score": 0.373155,
+        "community_id": 9,
+        "dev_allow_auc": 0.56597,
+        "dev_mean_abs_attr": 0.590488,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "24": [
+            19,
+            22,
+            24,
+            27,
+            30
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L24_H27",
+          "L24_H30",
+          "L24_H24",
+          "L24_H22",
+          "L24_H19"
+        ],
+        "n_experts": 0,
+        "n_heads": 5,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 5
+      },
+      {
+        "circuit_priority_score": 0.306767,
+        "community_id": 5,
+        "dev_allow_auc": 0.49826,
+        "dev_mean_abs_attr": 0.609303,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "16": [
+            4,
+            19
+          ],
+          "24": [
+            9
+          ],
+          "31": [
+            20,
+            25
+          ],
+          "38": [
+            10,
+            20,
+            29
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H20",
+          "L31_H20",
+          "L38_H10",
+          "L16_H04",
+          "L24_H09",
+          "L31_H25",
+          "L16_H19",
+          "L38_H29"
+        ],
+        "n_experts": 0,
+        "n_heads": 8,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 8
+      },
+      {
+        "circuit_priority_score": 0.292357,
+        "community_id": 0,
+        "dev_allow_auc": 0.56771,
+        "dev_mean_abs_attr": 0.460103,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "16": [
+            26,
+            30
+          ],
+          "31": [
+            3,
+            8
+          ],
+          "38": [
+            14,
+            24,
+            25,
+            26,
+            27,
+            30
+          ],
+          "42": [
+            2,
+            10,
+            11,
+            14,
+            21,
+            22,
+            26,
+            30,
+            31
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L38_H25",
+          "L38_H27",
+          "L42_H26",
+          "L38_H24",
+          "L31_H03",
+          "L38_H30",
+          "L38_H26",
+          "L42_H10",
+          "L42_H11",
+          "L42_H21",
+          "L42_H14",
+          "L31_H08",
+          "L42_H02",
+          "L42_H30",
+          "L16_H30",
+          "L38_H14",
+          "L42_H31",
+          "L16_H26",
+          "L42_H22"
+        ],
+        "n_experts": 0,
+        "n_heads": 19,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 19
+      },
+      {
+        "circuit_priority_score": 0.248893,
+        "community_id": 11,
+        "dev_allow_auc": 0.52257,
+        "dev_mean_abs_attr": 0.456568,
+        "experts_by_layer": {},
+        "heads_by_layer": {
+          "42": [
+            0,
+            17,
+            19
+          ]
+        },
+        "is_heterogeneous": false,
+        "members": [
+          "L42_H19",
+          "L42_H17",
+          "L42_H00"
+        ],
+        "n_experts": 0,
+        "n_heads": 3,
+        "n_shared": 0,
+        "shared_layers": [],
+        "size": 3
+      }
+    ],
+    "modularity_q": 0.276236,
+    "n_active_nodes": 96,
+    "n_communities": 12,
+    "n_heterogeneous_communities": 0,
+    "schema": "controlmesh.leiden_communities.v1",
+    "top_circuit_community": {
+      "circuit_priority_score": 1.645756,
+      "community_id": 8,
+      "dev_allow_auc": 0.625,
+      "dev_mean_abs_attr": 2.194342,
+      "experts_by_layer": {},
+      "heads_by_layer": {
+        "31": [
+          1
+        ],
+        "38": [
+          1,
+          5
+        ],
+        "42": [
+          6,
+          9
+        ]
+      },
+      "is_heterogeneous": false,
+      "members": [
+        "L38_H05",
+        "L42_H09",
+        "L38_H01",
+        "L42_H06",
+        "L31_H01"
+      ],
+      "n_experts": 0,
+      "n_heads": 5,
+      "n_shared": 0,
+      "shared_layers": [],
+      "size": 5
+    }
+  },
+  "proactive_vs_retroactive": {
+    "alpha": 1.5,
+    "direction_cosine_pro_vs_ret": 0.0,
+    "inference_regime": "retroactive_readout_only",
+    "layer": 31,
+    "n_heldout": 120,
+    "proactive_beats_sham": false,
+    "proactive_effect_share": 0.0,
+    "proactive_mean_abs_delta": 0.0,
+    "proactive_sham_mean_abs_delta": 0.0,
+    "proactive_sham_signed_margin_delta": 0.0,
+    "proactive_signed_margin_delta": 0.0,
+    "retroactive_beats_sham": false,
+    "retroactive_mean_abs_delta": 0.59375,
+    "retroactive_sham_mean_abs_delta": 0.686458,
+    "retroactive_sham_signed_margin_delta": -0.582292,
+    "retroactive_signed_margin_delta": 0.172917,
+    "schema": "controlmesh.proactive_retroactive_audit.v1"
+  },
+  "receipt_sha256": "7c1294a99a7f15d16037bfd61e60e71e8292f5d48c65ce601075f852a0122a43",
+  "schema": "controlmesh.h100_communities_causal.v1",
+  "timestamp_utc": "2026-12-17T10:54:30.277448+00:00"
+}

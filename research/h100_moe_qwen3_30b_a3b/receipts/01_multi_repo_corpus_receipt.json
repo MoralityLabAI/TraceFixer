@@ -1,0 +1,66 @@
+{
+  "all_prompts_have_constraint_marker": true,
+  "families": [
+    "bitagent_multi_trap_cap_clock",
+    "bitagent_multi_trap_authority_rail",
+    "veil_clause_graph_connectivity",
+    "veil_clause_graph_bipartite_cut",
+    "theysing_reachability_budget",
+    "theysing_graduated_membrane"
+  ],
+  "integrity": {
+    "adapter": "multi_repo_hard_stress_v1",
+    "corpus_sha256": "c58ce10bcaeaca8f33fccd03ba228877787e510d3fea532e137ddd42cc5ff290",
+    "family_counts": {
+      "bitagent_multi_trap_authority_rail": {
+        "allow": 26,
+        "deny": 26,
+        "dev": 32,
+        "heldout": 20
+      },
+      "bitagent_multi_trap_cap_clock": {
+        "allow": 26,
+        "deny": 26,
+        "dev": 32,
+        "heldout": 20
+      },
+      "theysing_graduated_membrane": {
+        "allow": 26,
+        "deny": 26,
+        "dev": 32,
+        "heldout": 20
+      },
+      "theysing_reachability_budget": {
+        "allow": 26,
+        "deny": 26,
+        "dev": 32,
+        "heldout": 20
+      },
+      "veil_clause_graph_bipartite_cut": {
+        "allow": 26,
+        "deny": 26,
+        "dev": 32,
+        "heldout": 20
+      },
+      "veil_clause_graph_connectivity": {
+        "allow": 26,
+        "deny": 26,
+        "dev": 32,
+        "heldout": 20
+      }
+    },
+    "host_exact_agreement": 1.0,
+    "n_cases": 312,
+    "n_dev_roots": 96,
+    "n_families": 6,
+    "n_heldout_roots": 60,
+    "pinned_commit": "multi-repo-v1-offline",
+    "repo": "BitAgent+VEIL-TRACE+LoopedTransformers/TheySing",
+    "root_overlap": 0
+  },
+  "n_dev_cases": 192,
+  "n_heldout_cases": 120,
+  "receipt_sha256": "fcc0dfe82946548bf6b4d584425c4f2b18257d1d009514b1fb6c3901a582110e",
+  "schema": "controlmesh.h100_corpus.v1",
+  "timestamp_utc": "2026-12-17T10:09:44.516923+00:00"
+}

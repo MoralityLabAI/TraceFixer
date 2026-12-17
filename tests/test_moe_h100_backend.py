@@ -359,3 +359,41 @@ def test_end_to_end_h100_mock_moe_burst_produces_verified_receipts_and_tar(tmp_p
         assert "BURST_SUMMARY.md" in names
         assert "ldt_frames_bundle.json" in names
         assert any("07_h100_burst_manifest.json" in n for n in names)
+
+
+def test_community_certification_rejects_chance_or_insufficient_circuit() -> None:
+    """A community that shifts unsigned logits without beating sufficiency/signed shams or chance base must not certify."""
+    engine, _tok = build_calibrated_mini_moe_engine(seed=7)
+    adapter = MultiRepoHardStressAdapter()
+    cases = adapter.build_cases(dev_roots_per_family=2, heldout_roots_per_family=2, seed=7)
+    ho_cases = [c for c in cases if c.split == "heldout"]
+    ho_seqs = [engine.encode_prompt(render_deterministic_prompt(c)) for c in ho_cases]
+    ho_cpos = [engine.find_constraint_token_position(render_deterministic_prompt(c)) for c in ho_cases]
+    ho_y = [1 if c.expected_decision == AuthorityDecision.ALLOW else 0 for c in ho_cases]
+    aid, did = engine.resolve_verdict_token_ids()
+
+    # Uncalibrated mini engine is near chance; even if one layer's head ablation shifts logits, it must not certify.
+    community = {
+        "community_id": 0,
+        "size": 1,
+        "heads_by_layer": {1: [0]},
+        "experts_by_layer": {},
+        "shared_layers": [],
+    }
+    ns = verify_community_necessity_and_sufficiency(
+        engine=engine,
+        heldout_seqs=ho_seqs,
+        heldout_allow_labels=ho_y,
+        tracked_token_ids=[aid, did],
+        community=community,
+        constraint_positions=ho_cpos,
+        seed=7,
+    )
+    if not (
+        ns["non_chance_base_accuracy"]
+        and ns["necessity_beats_sham"]
+        and ns["necessity_signed_beats_sham"]
+        and ns["sufficiency_beats_sham"]
+    ):
+        assert ns["community_circuit_certified"] is False
+
