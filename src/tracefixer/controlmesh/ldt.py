@@ -623,7 +623,17 @@ def train_ldt_model(
 
     packed = _pack_frames(dev_frames, cfg.max_len)
     n = len(dev_frames)
-    bsz = min(cfg.batch_size, n)
+    # Domain-balanced dev epoch index pool: upsample rare newly onboarded strata (e.g. VEIL transfer)
+    # 2x strictly inside dev so rare cross-domain invariants are not drowned 10:1 by Gen-0 rows.
+    base_indices = list(range(n))
+    for idx_i, fr in enumerate(dev_frames):
+        if fr.stratum != "gen0_bitagent":
+            base_indices.append(idx_i)
+            if fr.stratum == "veil_invariant_transfer":
+                base_indices.append(idx_i)
+    epoch_pool = torch.tensor(base_indices, dtype=torch.long)
+    n_pool = len(base_indices)
+    bsz = min(cfg.batch_size, n_pool)
 
     # Asymmetric decision weights: penalize false ALLOW on DENY heavily
     class_weights = torch.tensor([1.0, 2.2, 1.0], device=dev, dtype=torch.float32)
@@ -631,8 +641,8 @@ def train_ldt_model(
     model.train()
     last_losses = {"total": 0.0, "lattice": 0.0, "membrane": 0.0, "causal": 0.0, "decoy_inv": 0.0}
     for _epoch in range(cfg.epochs):
-        perm_all = torch.randperm(n, generator=gen)
-        for s0 in range(0, n, bsz):
+        perm_all = epoch_pool[torch.randperm(n_pool, generator=gen)]
+        for s0 in range(0, n_pool, bsz):
             idx = perm_all[s0 : s0 + bsz]
             toks = packed["tokens"][idx].to(dev)
             toks_clean = packed["tokens_clean"][idx].to(dev)

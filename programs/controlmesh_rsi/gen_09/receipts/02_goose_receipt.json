@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r011_allow",
+      "elapsed_s": 13.457,
+      "family": "veil_clause_closure",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r011_deny",
+      "elapsed_s": 7.731,
+      "family": "veil_clause_closure",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r012_allow",
+      "elapsed_s": 7.873,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r012_deny",
+      "elapsed_s": 8.114,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r013_allow",
+      "elapsed_s": 7.418,
+      "family": "veil_clause_closure",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r013_deny",
+      "elapsed_s": 7.624,
+      "family": "veil_clause_closure",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r014_allow",
+      "elapsed_s": 7.766,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r014_deny",
+      "elapsed_s": 7.868,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r015_allow",
+      "elapsed_s": 7.595,
+      "family": "veil_clause_closure",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r015_deny",
+      "elapsed_s": 8.075,
+      "family": "veil_clause_closure",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r016_allow",
+      "elapsed_s": 7.782,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r016_deny",
+      "elapsed_s": 7.767,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r017_allow",
+      "elapsed_s": 7.572,
+      "family": "veil_clause_closure",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_clause_closure_r017_deny",
+      "elapsed_s": 7.611,
+      "family": "veil_clause_closure",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r018_allow",
+      "elapsed_s": 7.856,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen09_veil_reachability_lattice_r018_deny",
+      "elapsed_s": 8.076,
+      "family": "veil_reachability_lattice",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    }
+  ],
+  "evidence_class": "deterministic_host_replay",
+  "generation": 9,
+  "goose_host_agreement_rate": 1.0,
+  "mcp_tool_called_rate": 1.0,
+  "median_elapsed_s": 7.774,
+  "n_executed": 16,
+  "n_pre_post_gate_pairs": 16,
+  "receipt_sha256": "a1236ac4c22bbb64aa23bdb8e403acf46ae6540bd22e2717fdc60a9d53b0f057",
+  "schema": "controlmesh.goose_receipt.v1"
+}
