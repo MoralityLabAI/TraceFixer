@@ -1,8 +1,8 @@
 # ControlMesh RSI Gym — Atlas & LDT Trajectory
 
-- **Champion Atlas Generation:** `Gen-05` (Crispness `0.8913`, CCR `0.8853`)
+- **Champion Atlas Generation:** `Gen-08` (Crispness `0.9281`, CCR `0.9494`)
 - **Champion LDT Generation:** `Gen-06` (`ldt_k4_atlas_whitebox`, H_g Acc `0.9792`, H_0 Anchor Acc `1.0000`)
-- **Consecutive Plateaus:** `1`
+- **Consecutive Plateaus:** `0`
 
 ## Generation-by-Generation Trajectory (CLV-01 Evidence Separated)
 
@@ -15,3 +15,4 @@
 | Gen-05 | `repair_loop_pair, adversarial_lower_trust` | 1.000 | `H15` | 0.828 | 12.98x / 9.55x | 2 | 0.818 | 0.8913 | 0.950 / 0.950 / 1.000 / 0.750 | 1.000 | 0/0 | +0.1500 | `PROMOTED` |
 | Gen-06 | `compositional_multi_invariant, repair_loop_pair, adversarial_lower_trust` | 1.000 | `H15` | 0.782 | 6.09x / 7.19x | 0 | 0.818 | 0.8351 | 0.979 / 0.979 / 0.979 / 0.979 | 1.000 | 0/0 | +0.1042 | `PROMOTED` |
 | Gen-07 | `compositional_multi_invariant, repair_loop_pair, adversarial_lower_trust` | 1.000 | `H15` | 0.812 | 7.74x / 8.66x | 0 | 0.818 | 0.8892 | 0.979 / 0.938 / 0.979 / 0.979 | 0.990 | 0/0 | +0.2708 | `NEGATIVE_RESULT_FROZEN_CHAMPION` |
+| Gen-08 | `veil_invariant_transfer, compositional_multi_invariant, adversarial_lower_trust` | 1.000 | `H15` | 0.949 | 8.06x / 8.96x | 0 | 0.769 | 0.9281 | 0.833 / 0.938 / 0.917 / 0.958 | 0.990 | 1/2 | +0.0208 | `PROMOTED` |

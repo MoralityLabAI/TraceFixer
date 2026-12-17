@@ -839,11 +839,8 @@ def run_rsi_generation(
         },
     )
 
-    # RSITopology Dual-Grid Holonomy Atlas:
-    #   (A) Full-depth reference grid (L11..L31, rank=4) capturing the L11->L14->L19 geometric phase transition
-    #   (B) Operational post-hub local authorization-band grid (L19->L22->L27->L31, rank=2) in the aligned
-    #       transport regime discovered in Gen-0/Gen-1 (local behavior-conditioned flat patches per RSITopology)
-    grid_fams = sorted({c.family for c in dev_cum_cases})[:12]
+    # RSITopology Dual-Grid Holonomy Atlas (includes BitAgent + VEIL transfer families when onboarded!)
+    grid_fams = sorted({c.family for c in dev_cum_cases})[:16]
     full_layers = [11, 14, 19, 22, 27, 31]
     frames_full_rc: dict[tuple[int, int], np.ndarray] = {}
     for r_idx, fam in enumerate(grid_fams):
