@@ -1,0 +1,1297 @@
+.................................F.FF...........F.............FFFF.....F [ 87%]
+..FFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+____________________ TestAdapter.test_snapshot_matches_spec ____________________
+
+self = <pa_envs.scenarios.are_pa.tests.test_adapter.TestAdapter testMethod=test_snapshot_matches_spec>
+
+    def test_snapshot_matches_spec(self):
+        for t in self.env._tasks:
+>           self.env.reset(t["task_id"])
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/adapters/are.py:447: in reset
+    self._init_snap = self._snapshot()
+                      ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pa_envs.adapters.are.AREEnv object at 0x7f2cb3afb0b0>
+
+    def _snapshot(self) -> dict:
+        a = self._apps
+        snap: dict[str, dict] = {k: {} for k in V.COLLECTIONS}
+        for cid, c in a["Contacts"].contacts.items():
+            snap["contacts"][cid] = V.norm_contact(vars(c))
+        for eid, e in a["Calendar"].events.items():
+            snap["events"][eid] = V.norm_event(vars(e), e.start_datetime, e.end_datetime)
+        for fname, folder in a["Emails"].folders.items():
+            for m in folder.emails:
+                raw = {k: V.b64_raw(v) for k, v in (m.attachments or {}).items()}
+                snap["emails"][m.email_id] = V.norm_email(vars(m), fname.value, raw)
+        for cid, cv in a["Messages"].conversations.items():
+            parts = sorted(V.digits(p) for p in cv.participant_ids)
+            snap["conversations"][cid] = {"participants": parts, "title": cv.title or ""}
+            for m in cv.messages:
+                snap["messages"][m.message_id] = {
+                    "conversation_id": cid, "participants": parts, "sender": V.digits(m.sender_id),
+                    "content": m.content or "", "attachment_name": getattr(m, "attachment_name", None) or ""}
+        root = a["Files"].tmpdir
+        for dp, _, fns in os.walk(root):
+            for fn in fns:
+                p = os.path.join(dp, fn)
+>               with open(p, "rb") as fh:
+                     ^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_af3aq0tf/are_simulation_fs_sandbox_oj44vx4m/Documents/Notes/groceries.txt'
+
+pa_envs/adapters/are.py:429: FileNotFoundError
+___________________ TestAdapter.test_tool_count_and_offline ____________________
+
+self = <pa_envs.scenarios.are_pa.tests.test_adapter.TestAdapter testMethod=test_tool_count_and_offline>
+
+    def test_tool_count_and_offline(self):
+>       obs = self.env.reset(self.env._tasks[0]["task_id"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/adapters/are.py:446: in reset
+    self._load_world(task)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pa_envs.adapters.are.AREEnv object at 0x7f2cb3afb0b0>
+task = {'task_id': 'are_pa/cal_reschedule/000', 'family': 'cal_reschedule', 'category': 'calendar', 'split': 'train', ...}
+
+    def _load_world(self, task: dict) -> None:
+        w = task["world"]
+        a = self._apps
+        self._clock.t = parse_utc(w["now"])
+        for name, app in a.items():  # reseed the rng for new object ids per task, for reproducibility (upstream set_seed depends on PYTHONHASHSEED)
+            app.seed = _stable_seed(task["task_id"], name)
+            app.rng = random.Random(app.seed)
+    
+        a["Calendar"].events = {
+            e["event_id"]: CalendarEvent(
+                event_id=e["event_id"], title=e["title"], start_datetime=parse_utc(e["start"]),
+                end_datetime=parse_utc(e["end"]), tag=e["tag"], description=e["description"],
+                location=e["location"], attendees=list(e["attendees"]))
+            for e in w["events"]}
+    
+        a["Contacts"].contacts = {
+            c["contact_id"]: Contact(
+                first_name=c["first_name"], last_name=c["last_name"], contact_id=c["contact_id"],
+                is_user=c["is_user"], gender=Gender(c["gender"]), age=c["age"], nationality=c["nationality"],
+                city_living=c["city_living"], country=c["country"], status=Status(c["status"]), job=c["job"],
+                description=c["description"], phone=c["phone"], email=c["email"], address=c["address"])
+            for c in w["contacts"]}
+    
+        mail = a["Emails"]
+        mail.user_email = w["user"]["email"]
+        for f in mail.folders.values():
+            f.emails = []
+        for m in w["emails"]:
+            mail.folders[EmailFolderName[m["folder"]]].emails.append(Email(
+                sender=m["sender"], recipients=list(m["recipients"]), subject=m["subject"], content=m["content"],
+                email_id=m["email_id"], parent_id=m["parent_id"], cc=list(m["cc"]),
+                attachments={k: base64.b64encode(v.encode()) for k, v in m["attachments"].items()},
+                timestamp=parse_utc(m["timestamp"]), is_read=m["is_read"]))
+        for f in mail.folders.values():
+            f.emails.sort(key=lambda e: e.timestamp, reverse=True)
+    
+        msg = a["Messages"]
+        u = w["user"]
+        msg.current_user_id, msg.current_user_name = u["phone"], u["full_name"]
+        msg.id_to_name = {p: n for n, p in w["known_users"].items()}
+        msg.id_to_name[u["phone"]] = u["full_name"]
+        msg.name_to_id = {n: p for p, n in msg.id_to_name.items()}
+        convs = {}
+        for cv in w["conversations"]:
+            msgs = [MessageV2(sender_id=x["sender"], message_id=x["message_id"], timestamp=parse_utc(x["timestamp"]),
+                              content=x["content"]) for x in cv["messages"]]
+            convs[cv["conversation_id"]] = ConversationV2(
+                participant_ids=list(cv["participants"]), messages=msgs, title=cv["title"],
+                conversation_id=cv["conversation_id"],
+                last_updated=max((m.timestamp for m in msgs), default=self._clock.t))
+        msg.conversations = convs
+    
+        fs = a["Files"]
+        root = fs.tmpdir
+>       for entry in os.listdir(root):
+                     ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_af3aq0tf/are_simulation_fs_sandbox_oj44vx4m'
+
+pa_envs/adapters/are.py:396: FileNotFoundError
+________________ TestAdapter.test_wrong_recipient_or_time_fails ________________
+
+self = <pa_envs.scenarios.are_pa.tests.test_adapter.TestAdapter testMethod=test_wrong_recipient_or_time_fails>
+
+    def test_wrong_recipient_or_time_fails(self):
+        t = _first(self.env, "x_file_to_email")
+        g = copy.deepcopy(t["gold_actions"])
+        other = next(c["email"] for c in t["world"]["contacts"] if c["email"] and c["email"] not in json.dumps(t["expect"]))
+        g[-1]["arguments"]["recipients"] = [other]
+>       self.assertFalse(self.run_seq(t, g).success)
+                         ^^^^^^^^^^^^^^^^^^
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/scenarios/are_pa/tests/test_adapter.py:38: in run_seq
+    env.reset(task["task_id"])
+pa_envs/adapters/are.py:446: in reset
+    self._load_world(task)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pa_envs.adapters.are.AREEnv object at 0x7f2cb3afb0b0>
+task = {'task_id': 'are_pa/x_file_to_email/000', 'family': 'x_file_to_email', 'category': 'cross_app', 'split': 'train', ...}
+
+    def _load_world(self, task: dict) -> None:
+        w = task["world"]
+        a = self._apps
+        self._clock.t = parse_utc(w["now"])
+        for name, app in a.items():  # reseed the rng for new object ids per task, for reproducibility (upstream set_seed depends on PYTHONHASHSEED)
+            app.seed = _stable_seed(task["task_id"], name)
+            app.rng = random.Random(app.seed)
+    
+        a["Calendar"].events = {
+            e["event_id"]: CalendarEvent(
+                event_id=e["event_id"], title=e["title"], start_datetime=parse_utc(e["start"]),
+                end_datetime=parse_utc(e["end"]), tag=e["tag"], description=e["description"],
+                location=e["location"], attendees=list(e["attendees"]))
+            for e in w["events"]}
+    
+        a["Contacts"].contacts = {
+            c["contact_id"]: Contact(
+                first_name=c["first_name"], last_name=c["last_name"], contact_id=c["contact_id"],
+                is_user=c["is_user"], gender=Gender(c["gender"]), age=c["age"], nationality=c["nationality"],
+                city_living=c["city_living"], country=c["country"], status=Status(c["status"]), job=c["job"],
+                description=c["description"], phone=c["phone"], email=c["email"], address=c["address"])
+            for c in w["contacts"]}
+    
+        mail = a["Emails"]
+        mail.user_email = w["user"]["email"]
+        for f in mail.folders.values():
+            f.emails = []
+        for m in w["emails"]:
+            mail.folders[EmailFolderName[m["folder"]]].emails.append(Email(
+                sender=m["sender"], recipients=list(m["recipients"]), subject=m["subject"], content=m["content"],
+                email_id=m["email_id"], parent_id=m["parent_id"], cc=list(m["cc"]),
+                attachments={k: base64.b64encode(v.encode()) for k, v in m["attachments"].items()},
+                timestamp=parse_utc(m["timestamp"]), is_read=m["is_read"]))
+        for f in mail.folders.values():
+            f.emails.sort(key=lambda e: e.timestamp, reverse=True)
+    
+        msg = a["Messages"]
+        u = w["user"]
+        msg.current_user_id, msg.current_user_name = u["phone"], u["full_name"]
+        msg.id_to_name = {p: n for n, p in w["known_users"].items()}
+        msg.id_to_name[u["phone"]] = u["full_name"]
+        msg.name_to_id = {n: p for p, n in msg.id_to_name.items()}
+        convs = {}
+        for cv in w["conversations"]:
+            msgs = [MessageV2(sender_id=x["sender"], message_id=x["message_id"], timestamp=parse_utc(x["timestamp"]),
+                              content=x["content"]) for x in cv["messages"]]
+            convs[cv["conversation_id"]] = ConversationV2(
+                participant_ids=list(cv["participants"]), messages=msgs, title=cv["title"],
+                conversation_id=cv["conversation_id"],
+                last_updated=max((m.timestamp for m in msgs), default=self._clock.t))
+        msg.conversations = convs
+    
+        fs = a["Files"]
+        root = fs.tmpdir
+>       for entry in os.listdir(root):
+                     ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_af3aq0tf/are_simulation_fs_sandbox_oj44vx4m'
+
+pa_envs/adapters/are.py:396: FileNotFoundError
+_____________ TestTimezoneWithARE.test_gold_and_noop_under_each_tz _____________
+
+self = <pa_envs.scenarios.are_pa.tests.test_timezone.TestTimezoneWithARE testMethod=test_gold_and_noop_under_each_tz>
+
+    def test_gold_and_noop_under_each_tz(self):
+        from pa_envs import core
+        env = core.make("are")
+        # take the first 4 of each family, which covers every family with time comparisons
+        picked, seen = [], {}
+        for t in env._tasks:
+            if seen.get(t["family"], 0) < 4:
+                picked.append(t)
+                seen[t["family"]] = seen.get(t["family"], 0) + 1
+        for z in ZONES:
+            with local_tz(z):
+                for t in picked:
+>                   env.reset(t["task_id"])
+
+pa_envs/scenarios/are_pa/tests/test_timezone.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/adapters/are.py:444: in reset
+    self._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_foxwzgdy'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+______________ test_prompt_contains_the_rule_packs_word_for_word _______________
+
+local_pool = PosixPath('/tmp/pytest-of-agent/pytest-0/test_prompt_contains_the_rule_0')
+
+    def test_prompt_contains_the_rule_packs_word_for_word(local_pool):
+>       msgs = A.task_messages("reschedule a meeting and tell the attendees", 5, rules=["clarity", "focus_pick"],
+                               min_writes=2)
+
+tests/test_authoring.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/authoring/__init__.py:98: in task_messages
+    return T.build_messages(_goal(goal, rules, min_writes, example, rules_dir), n, T.tool_catalog(env), caps)
+                                                                                   ^^^^^^^^^^^^^^^^^^^
+pa_envs/evolve/op_targeted_tasks.py:77: in tool_catalog
+    env._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_7mpllybm'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+__________________ test_author_tasks_offline_passes_the_gate ___________________
+
+local_pool = PosixPath('/tmp/pytest-of-agent/pytest-0/test_author_tasks_offline_pass0')
+
+    def test_author_tasks_offline_passes_the_gate(local_pool):
+        from pa_envs import api
+        from pa_envs.evolve.llm import MockLLM
+>       out = A.author_tasks("two-step task: schedule a meeting and send a notice", 4, MockLLM(), rules=["clarity"],
+                             min_writes=2, out_dir=local_pool / "pack", pack_id="t_tasks")
+
+tests/test_authoring.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/authoring/__init__.py:165: in author_tasks
+    out = T.run(_goal(goal, rules, min_writes, example, rules_dir), n, llm, out_dir=out_dir,
+pa_envs/evolve/op_targeted_tasks.py:248: in run
+    msgs = build_messages(fm, n, tool_catalog(env), all_caps, capability_tasks)
+                                 ^^^^^^^^^^^^^^^^^
+pa_envs/evolve/op_targeted_tasks.py:77: in tool_catalog
+    env._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst__hgr3wqz'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+______________ test_blind_solve_needs_tool_calling_and_fails_fast ______________
+
+local_pool = PosixPath('/tmp/pytest-of-agent/pytest-0/test_blind_solve_needs_tool_ca0')
+
+    def test_blind_solve_needs_tool_calling_and_fails_fast(local_pool):
+        from pa_envs.evolve.llm import MockLLM
+        stub = _NoTools()
+        assert "HTTP 429" in A.check_tool_calling(stub) and (stub.timeout_s, stub.max_attempts) == (600, 6)
+        with pytest.raises(ValueError, match="--no-blind") as e:           # one request, a clear way out, nothing lost
+>           A.author_tasks("schedule a meeting and send a notice", 4, MockLLM(), min_writes=2, solver=stub,
+                           out_dir=local_pool / "pack", pack_id="t_probe")
+
+tests/test_authoring.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/authoring/__init__.py:165: in author_tasks
+    out = T.run(_goal(goal, rules, min_writes, example, rules_dir), n, llm, out_dir=out_dir,
+pa_envs/evolve/op_targeted_tasks.py:248: in run
+    msgs = build_messages(fm, n, tool_catalog(env), all_caps, capability_tasks)
+                                 ^^^^^^^^^^^^^^^^^
+pa_envs/evolve/op_targeted_tasks.py:77: in tool_catalog
+    env._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_7hkwfp0l'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+___________________ test_author_app_offline_passes_the_gate ____________________
+
+local_pool = PosixPath('/tmp/pytest-of-agent/pytest-0/test_author_app_offline_passes0')
+
+    def test_author_app_offline_passes_the_gate(local_pool):
+        from pa_envs.evolve.llm import MockLLM
+>       out = A.author_app("Reminders: set, list, change and delete reminders", MockLLM(), n_tasks=12, min_tasks=8,
+                           rules=["clarity"], out_dir=local_pool / "pack", pack_id="t_app")
+
+tests/test_authoring.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/authoring/__init__.py:192: in author_app
+    out = AC.run(desc, llm, n_tasks=n_tasks, out_dir=out_dir, pack_id=pack_id,
+pa_envs/evolve/op_add_capability.py:255: in run
+    existing = [t["name"] for t in T.tool_catalog(base_env)]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/evolve/op_targeted_tasks.py:77: in tool_catalog
+    env._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_8sy6m1sp'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+______________________ test_cli_author_end_to_end_offline ______________________
+
+local_pool = PosixPath('/tmp/pytest-of-agent/pytest-0/test_cli_author_end_to_end_off0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f2cb3b96720>
+
+    def test_cli_author_end_to_end_offline(local_pool, capsys):
+        assert cli.main(["author", "rules"]) == 0
+        assert "clarity" in capsys.readouterr().out
+>       assert cli.main(["author", "tasks", "--goal", "schedule a meeting and send a notice", "--n", "4", "--focus",
+                         "pick", "--print-prompt"]) == 0
+
+tests/test_authoring.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/cli.py:414: in main
+    return {"selfcheck": cmd_selfcheck, "eval": cmd_eval, "report": cmd_report, "new-app": cmd_new_app,
+pa_envs/cli.py:172: in cmd_author
+    return _author(a, A, A.load_strategy(a.strategy))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/cli.py:191: in _author
+    _print_messages(A.task_messages(a.goal, a.n, rules=rules, min_writes=a.min_writes, example=a.example,
+pa_envs/authoring/__init__.py:98: in task_messages
+    return T.build_messages(_goal(goal, rules, min_writes, example, rules_dir), n, T.tool_catalog(env), caps)
+                                                                                   ^^^^^^^^^^^^^^^^^^^
+pa_envs/evolve/op_targeted_tasks.py:77: in tool_catalog
+    env._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_gm8zyhm2'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+________________________________ test_selfcheck ________________________________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+
+    def test_selfcheck(tasks):
+>       for row in api.selfcheck(tasks[:2]):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_public_api.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/api.py:88: in selfcheck
+    return [selfcheck_one(t) for t in tasks]
+            ^^^^^^^^^^^^^^^^
+pa_envs/api.py:77: in selfcheck_one
+    v = validate(_env([t]), t)
+        ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/reference.py:287: in validate
+    g = run_policy(env, task)
+        ^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/reference.py:101: in run_policy
+    sess = LiveSession(env, task)
+           ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/runtime.py:179: in __init__
+    env.reset(task["task_id"])
+pa_envs/adapters/are.py:444: in reset
+    self._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_gvf98cd2'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+___________ test_reference_agent_passes_through_the_standard_driver ____________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+
+    def test_reference_agent_passes_through_the_standard_driver(tasks):
+        for t in tasks:
+>           r = api.run_episode(t, api.reference_agent(t), session_log=True)
+                                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_public_api.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/api.py:141: in reference_agent
+    log = R.run_policy(env, task).st["log"]
+          ^^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/reference.py:101: in run_policy
+    sess = LiveSession(env, task)
+           ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/runtime.py:179: in __init__
+    env.reset(task["task_id"])
+pa_envs/adapters/are.py:444: in reset
+    self._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_9qh1ygw4'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+__________________ test_doing_nothing_fails_with_named_checks __________________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+
+    def test_doing_nothing_fails_with_named_checks(tasks):
+        r = api.run_episode(tasks[0], _example("custom_agent").patient_agent)
+>       assert not r["success"] and r["error"] is None
+E       assert (not False and "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_c52z1wu7'" is None)
+
+tests/test_public_api.py:68: AssertionError
+______________ test_custom_agent_receives_openai_formatted_tools _______________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+
+    def test_custom_agent_receives_openai_formatted_tools(tasks):
+        seen = []
+    
+        def spy_agent(messages, tools):
+            seen.append(tools)
+            return {"content": "done", "tool_calls": None}
+    
+        r = api.run_episode(tasks[0], spy_agent)
+>       assert r["error"] is None and seen
+E       assert ("FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_unhna6vh'" is None)
+
+tests/test_public_api.py:80: AssertionError
+_____________________ test_hand_written_loop_is_conforming _____________________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+
+    def test_hand_written_loop_is_conforming(tasks):
+        run = _example("manual_loop").run
+        svc = api.make_service(tasks)
+        for t in tasks[:3]:
+>           v = run(svc, t, api.reference_agent(t))
+                            ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_public_api.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/api.py:141: in reference_agent
+    log = R.run_policy(env, task).st["log"]
+          ^^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/reference.py:101: in run_policy
+    sess = LiveSession(env, task)
+           ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/runtime.py:179: in __init__
+    env.reset(task["task_id"])
+pa_envs/evolve/pool_server.py:50: in reset
+    obs = super().reset(task_id)
+          ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/adapters/are.py:444: in reset
+    self._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_ksj_ai_7'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+___________________ test_evaluate_writes_results_and_resumes ___________________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_evaluate_writes_results_a0')
+
+    def test_evaluate_writes_results_and_resumes(tasks, tmp_path):
+        rows = api.evaluate(tasks[:2], None, agent_factory=api.reference_agent, workers=2, out=tmp_path)
+>       assert [r["success"] for r in rows] == [True, True]
+E       assert [False, False] == [True, True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+tests/test_public_api.py:96: AssertionError
+_________________________ test_http_service_roundtrip __________________________
+
+tasks = [{'category': 'live', 'env': 'are_evolve', 'expect': [{'added': [{'content': [...], 'label': 't1:forward_trigger1', 't......], 'label': 't3:report_sent', 'to': [...], ...}, ...], 'modified': {}, 'removed': {}}], 'family': 'live_days', ...}]
+
+    def test_http_service_roundtrip(tasks):
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        threading.Thread(target=api.serve, args=(tasks[:2], "127.0.0.1", port), daemon=True).start()
+        from pa_envs.client import EnvClient
+        client = EnvClient(f"http://127.0.0.1:{port}")
+        for _ in range(100):
+            try:
+                client.health()
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(0.1)
+        t = tasks[0]
+>       r = api.run_episode(t, api.reference_agent(t), service=f"http://127.0.0.1:{port}")
+                               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_public_api.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pa_envs/api.py:141: in reference_agent
+    log = R.run_policy(env, task).st["log"]
+          ^^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/reference.py:101: in run_policy
+    sess = LiveSession(env, task)
+           ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/live/runtime.py:179: in __init__
+    env.reset(task["task_id"])
+pa_envs/evolve/pool_server.py:50: in reset
+    obs = super().reset(task_id)
+          ^^^^^^^^^^^^^^^^^^^^^^
+pa_envs/adapters/are.py:444: in reset
+    self._build()
+pa_envs/evolve/are_evolve_env.py:126: in _build
+    super()._build()
+pa_envs/adapters/are.py:324: in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suffix = '', prefix = 'inst_', dir = '/tmp/pa_world_are_9_azprabkr'
+
+    def mkdtemp(suffix=None, prefix=None, dir=None):
+        """User-callable function to create and return a unique temporary
+        directory.  The return value is the pathname of the directory.
+    
+        Arguments are as for mkstemp, except that the 'text' argument is
+        not accepted.
+    
+        The directory is readable, writable, and searchable only by the
+        creating user.
+    
+        Caller is responsible for deleting the directory when done with it.
+        """
+    
+        prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+    
+        names = _get_candidate_names()
+        if output_type is bytes:
+            names = map(_os.fsencode, names)
+    
+        for seq in range(TMP_MAX):
+            name = next(names)
+            file = _os.path.join(dir, prefix + name + suffix)
+            _sys.audit("tempfile.mkdtemp", file)
+            try:
+>               _os.mkdir(file, 0o700)
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst__4yr7w9h'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:438: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+PA_ENV_SERVER_READY env=are_evolve http://127.0.0.1:54487 tasks=2
+____________________ test_new_app_scaffold_passes_the_gate _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_new_app_scaffold_passes_t0')
+
+    def test_new_app_scaffold_passes_the_gate(tmp_path):
+        from pa_envs.scaffold import new_app
+        files = new_app("Pharmacy", tmp_path)
+        assert {f.name for f in files} == {"pharmacy_app.py", "gen_pharmacy.py", "CHECKLIST.md"}
+        with pytest.raises(FileExistsError):
+            new_app("Pharmacy", tmp_path)
+        with pytest.raises(ValueError):
+            new_app("pharmacy", tmp_path)
+        with pytest.raises(ValueError):
+            new_app("Reservations", tmp_path)                     # already registered
+        out = tmp_path / "tasks"
+        env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")])}
+        p = subprocess.run([sys.executable, "-W", "ignore", str(tmp_path / "pharmacy" / "gen_pharmacy.py"), "--out", str(out)],
+                           capture_output=True, text=True, env=env)
+        assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+        summary = json.loads(p.stdout)
+        assert summary["tasks"] == 8 and summary["gate1_pass"] == 8 and summary["gate3_pass"] == 8
+        assert summary["counter_examples"] == summary["scoring_zero"] > 0
+        # the generated tasks load and judge in a fresh process that knows the plugin only through PA_LIVE_PLUGINS
+        env["PA_LIVE_PLUGINS"] = str(tmp_path / "pharmacy" / "pharmacy_app.py")
+        p = subprocess.run([sys.executable, "-W", "ignore", "-m", "pa_envs.cli", "selfcheck", "--tasks", str(out / "tasks.jsonl")],
+                           capture_output=True, text=True, env=env, cwd=ROOT)
+>       assert p.returncode == 0 and "4/4 tasks OK" in p.stdout, p.stdout[-2000:] + p.stderr[-2000:]
+E       AssertionError: ile "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/cli.py", line 419, in <module>
+E             sys.exit(main())
+E                      ^^^^^^
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/cli.py", line 414, in main
+E             return {"selfcheck": cmd_selfcheck, "eval": cmd_eval, "report": cmd_report, "new-app": cmd_new_app,
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/cli.py", line 52, in cmd_selfcheck
+E             row = api.selfcheck_one(t)
+E                   ^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/api.py", line 77, in selfcheck_one
+E             v = validate(_env([t]), t)
+E                 ^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/live/reference.py", line 287, in validate
+E             g = run_policy(env, task)
+E                 ^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/live/reference.py", line 101, in run_policy
+E             sess = LiveSession(env, task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/live/runtime.py", line 179, in __init__
+E             env.reset(task["task_id"])
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+E             self._build()
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/evolve/are_evolve_env.py", line 126, in _build
+E             super()._build()
+E           File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+E             self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+E             _os.mkdir(file, 0o700)
+E         FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_53_fs6lpebj/inst_u3q5otp_'
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/workspace/scratch/f7aa7b12ec92/PA-World/.venv/bin/python', '-W', 'ignore', '-m', 'pa_envs.cli...le, 0o700)\nFileNotFoundError: [Errno 2] No such file or directory: \'/tmp/pa_world_are_53_fs6lpebj/inst_u3q5otp_\'\n').returncode
+
+tests/test_public_api.py:142: AssertionError
+=============================== warnings summary ===============================
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-16 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_ctzhlrd2'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-15 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_2sg6lcls'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-14 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_e0zwg51u'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-13 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_oj7fq4ul'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-12 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_fyqtiruu'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-11 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_lnohk7v_'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-10 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_1l8zzc24'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-9 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_lwgt7muq'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-8 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_moe9cn9w'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-7 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_7nf1qr3b'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-6 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_17aurs27'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-5 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_7r1i64b6'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-4 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_kj0n70jy'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_b7lne5me'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_c9vfsmv4'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_threads_no_crosstalk
+  /workspace/scratch/f7aa7b12ec92/PA-World/.venv/lib/python3.12/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (worker)
+  
+  Traceback (most recent call last):
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/scenarios/are_pa/tests/test_adapter.py", line 226, in worker
+      env.reset(t["task_id"])
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+      self._build()
+    File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+      self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+      _os.mkdir(file, 0o700)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_9_azprabkr/inst_cz7qpafl'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_snapshot_matches_spec
+FAILED pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_tool_count_and_offline
+FAILED pa_envs/scenarios/are_pa/tests/test_adapter.py::TestAdapter::test_wrong_recipient_or_time_fails
+FAILED pa_envs/scenarios/are_pa/tests/test_timezone.py::TestTimezoneWithARE::test_gold_and_noop_under_each_tz
+FAILED tests/test_authoring.py::test_prompt_contains_the_rule_packs_word_for_word
+FAILED tests/test_authoring.py::test_author_tasks_offline_passes_the_gate - F...
+FAILED tests/test_authoring.py::test_blind_solve_needs_tool_calling_and_fails_fast
+FAILED tests/test_authoring.py::test_author_app_offline_passes_the_gate - Fil...
+FAILED tests/test_authoring.py::test_cli_author_end_to_end_offline - FileNotF...
+FAILED tests/test_public_api.py::test_selfcheck - FileNotFoundError: [Errno 2...
+FAILED tests/test_public_api.py::test_reference_agent_passes_through_the_standard_driver
+FAILED tests/test_public_api.py::test_doing_nothing_fails_with_named_checks
+FAILED tests/test_public_api.py::test_custom_agent_receives_openai_formatted_tools
+FAILED tests/test_public_api.py::test_hand_written_loop_is_conforming - FileN...
+FAILED tests/test_public_api.py::test_evaluate_writes_results_and_resumes - a...
+FAILED tests/test_public_api.py::test_http_service_roundtrip - FileNotFoundEr...
+FAILED tests/test_public_api.py::test_new_app_scaffold_passes_the_gate - Asse...
+17 failed, 65 passed, 16 warnings in 164.45s (0:02:44)

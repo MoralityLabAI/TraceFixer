@@ -1,0 +1,8 @@
+{
+  "callbacks": 42,
+  "canary_seen": false,
+  "episode_success": true,
+  "scope": "One synthetic canary in raw task meta/live fields; callback-input channel only",
+  "status": "PASS",
+  "task_id": "live_u1/live_days_d3_9000_pub"
+}

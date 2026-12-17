@@ -1,0 +1,66 @@
+{
+  "schema": "paw01.campaign-summary.v1",
+  "date": "2026-12-16",
+  "upstream_commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+  "tracefixer_base_commit": "dfd832f23abf7baae663b72f809d15bee2505960",
+  "upstream_cpu_gates": "PASS",
+  "upstream_checks": [
+    {
+      "name": "dev_selfcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "starter_selfcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "core_tests",
+      "exit_code": 0
+    },
+    {
+      "name": "training_cpu_tests",
+      "exit_code": 0
+    },
+    {
+      "name": "registry_lock",
+      "exit_code": 0
+    },
+    {
+      "name": "regenerate_dev",
+      "exit_code": 0
+    }
+  ],
+  "guard_tests": {
+    "schema": "paw01.guard-test-receipt.v1",
+    "tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wall_seconds": 15.487,
+    "junit_sha256": "a8bd689b41aa02248b0c91d7fec3c904e581a53936f9423631dc6cc898ab00b2",
+    "temporary_directory": "isolated before importing ARE",
+    "status": "PASS"
+  },
+  "guarded_reference": {
+    "episodes": 54,
+    "passed": 54,
+    "errors": 0,
+    "over_context": 0,
+    "tool_errors": 0,
+    "authorization_checks": 5078
+  },
+  "full_state_replay": {
+    "status": "FAIL",
+    "families": 9,
+    "families_with_raw_equality": 3,
+    "assertions_passed": 150,
+    "assertions_total": 180,
+    "independent_process_runs": 2,
+    "diagnostic_digest": "274f436e7941675b6f049cced00c48042aba8d31ef33f6f781cf800cd59998eb",
+    "root_cause": "ConversationV2.last_updated uses host time"
+  },
+  "snapshot_restore_and_isolation": "PASS_ON_NINE_SELECTED_L3_TASKS",
+  "model_calls": 0,
+  "gradient_updates": 0,
+  "public_dev_training_allowed": false
+}
