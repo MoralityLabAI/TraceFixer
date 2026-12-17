@@ -1,0 +1,14 @@
+{
+  "os": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "cpus": 20,
+    "cpuModel": "AMD Ryzen AI 9 365 w/ Radeon 880M              ",
+    "totalMemGB": 50.6
+  },
+  "node": "v22.24.0",
+  "node_source": "node-v22.24.0-win-x64 official zip",
+  "timestamp": "2026-12-15T12:40:03.637Z",
+  "timezone": "Asia/Singapore"
+}

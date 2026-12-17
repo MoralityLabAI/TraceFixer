@@ -1,0 +1,45 @@
+{
+  "study": "VEIL-TRACE-07 heterogeneous qualification",
+  "version": 1,
+  "evaluation_scope": "Public finite diagnostics; a separate agent authors the verifier; agents share a filesystem. No external sealed-test claim.",
+  "freeze": "Publish tasks.json, manifest.json, generator, exact engine and this file before fitting. Record correctness repairs. Do not regenerate tasks after policy outcomes.",
+  "tasks": {
+    "count": 176,
+    "split_counts": {"train":80,"dev":64,"test":32},
+    "train_families": ["modular_transfer","ordered_pipeline","nonlinear_energy","phase_cycle"],
+    "dev_families": ["lexicographic_meter","guarded_escrow"],
+    "test_families": ["queue_accounting","guarded_mutex"],
+    "vocabulary_sizes": [9,13],
+    "supplied_counterexamples": [0,1],
+    "domain_parameters": "2 and 3; nonlinear energy uses 3 and 4",
+    "structure_parameters": "Pipeline 3/4 stages; escrow 1/2 shadow ledgers; lexicographic meter encoded scalar/explicit pair. Cross these with domain, vocabulary and witness count.",
+    "negative_controls": "Half omit core and alternative supports, retaining target and transitions. Independently confirm unsatisfiability.",
+    "position_controls": "Shuffle clauses, actions, variable names and order from fixed seeds. Features exclude id, split, family, metadata, clause/action names and absolute positions.",
+    "alternatives": "Modular case implications, transitive pipeline bounds, energy equalities/inequalities/congruences, phase implications, ledger equalities, queue inequalities and per-owner mutex implications. Retain tautologies and reachable-refuted noise as easy controls.",
+    "shortcut_audit": "An unpublished 160-task prototype with only easy noise was strengthened before fitting. Count surviving clauses and branching choices after Houdini; do not scale a suite whose choices are forced."
+  },
+  "objective": "Minimum conjunction containing mandatory clauses, true initially and inductive over every typed state/action. Progress adds nonnegative lexicographic rank, terminal iff all rank components zero, rank unchanged on stutter, strict decrease on each nonstutter step from nonterminal, no nonstutter at terminal, and at least one nonstutter enabled at every nonterminal.",
+  "exact_controls": ["cardinality with witness reuse","branching with witness reuse","Houdini then cardinality","Houdini then branching","Houdini branching with witness-coverage ordering","independent Python interpreter and CNF exhaustive minimum checker"],
+  "policies": {
+    "parameters":553,"features":32,"hidden_width":12,"recurrent_updates":[1,4],"seeds":[17,43,101],"epochs":12,
+    "optimizer":"Unchanged VT04 Adam: lr .003, beta1 .9, beta2 .999, eps 1e-8",
+    "training":"Train-family teacher decisions only; label additions in one independently checked minimum certificate. No holdout label enters model.train.",
+    "controls":"Frozen weights at both depths. Every policy sorts all available witness-excluding additions and never prunes them. All learned/frozen arms use the same Houdini prepass and exact verification.",
+    "compute":"Match examples and optimizer steps. Four recurrent updates use more arithmetic; no matched-compute claim."
+  },
+  "measurement": {
+    "runtime":"Node 22, exact version/CPU/affinity recorded",
+    "primary":"Per-task time from graph construction through search and final certificate or unsatisfiability verification; include inference, sorting, failed candidates, Houdini and checking. Exclude common JSON parse; separately time fitting.",
+    "setup":"Record generation and fitting. Rebuild graphs per measured query. No cached-graph timing qualifies for the primary gate.",
+    "warmup":"One dev sweep per arm, then deterministic arm-order rotations",
+    "repetitions":5,
+    "unit":"Task instance. Seeds and timing repeats are dependent; report both dev families, each seed and raw times.",
+    "best_exact":"Lowest family-balanced median dev end-to-end time among the five exact controls; ties choose listed order.",
+    "time_gate":"Every seed of a trained depth must reduce family-balanced median dev time >=20 percent vs best exact, with matching validity, optimum size and unsatisfiability status. Report each family ratio too.",
+    "budget_ms":50,
+    "budget_enforcement":"Cooperative checks during graph, candidates and final verification. Discard outputs after deadline. Record overshoot; timeout is distinct from unsat.",
+    "solved_gate":"Alternative: every seed improves correctly solved dev tasks >=10 percentage points within budget, with zero incorrect accepted outputs.",
+    "test_gate":"Only a dev-passing trained depth receives one test-family timing evaluation. Independent semantic/optimum auditing of public test may run beforehand.",
+    "stop":"If both dev gates fail, stop learning and preserve the result. No GPU or larger models. Report forced-choice structural stops."
+  }
+}

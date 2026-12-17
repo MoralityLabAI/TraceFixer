@@ -1,0 +1,8 @@
+research/veil_trace_02/TraceFixerDraft.lean:216:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'TraceFixer.VeilTrace02.reachable_inv' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.forward' depends on axioms: [propext]
+'TraceFixer.VeilTrace02.rank_mono' depends on axioms: [propext, Quot.sound]
+'TraceFixer.VeilTrace02.bounded_blocks' depends on axioms: [propext, Quot.sound]

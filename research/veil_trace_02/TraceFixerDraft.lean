@@ -34,12 +34,12 @@ theorem local_preserves {W : Nat} {s t : Ticket W}
     (h : LocalStep s t) (hi : Inv s) : Inv t := by
   cases h with
   | same => exact hi
-  | reserve s p hp =>
+  | reserve p hp =>
     exact ⟨hi.1, fun _ => hi.2 (by simp [hp])⟩
-  | complete s p hp =>
+  | complete p hp =>
     have hz : s.count = 0 := hi.2 (by simp [hp])
     simp [Inv, hz]
-  | retire s p hp =>
+  | retire p hp =>
     exact ⟨hi.1, fun _ => hi.2 (by simp [hp])⟩
 
 def weight {W : Nat} (s : Ticket W) : Nat :=

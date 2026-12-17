@@ -1,0 +1,57 @@
+{
+  "scope": "elapsed wall milliseconds; runtime-dependent",
+  "training": {
+    "depth1": 96,
+    "depth4": 77
+  },
+  "repetitions": {
+    "graph": "32 graphs per sample",
+    "search": "3 x 8 test instances per sample",
+    "verify": "10 x 8 test certificates per sample"
+  },
+  "samples": {
+    "graph": [
+      33,
+      37,
+      37,
+      34,
+      33
+    ],
+    "natural": [
+      2,
+      1,
+      4,
+      1,
+      1
+    ],
+    "hits": [
+      6,
+      2,
+      3,
+      2,
+      3
+    ],
+    "learned1": [
+      40,
+      23,
+      27,
+      25,
+      28
+    ],
+    "learned4": [
+      41,
+      37,
+      34,
+      39,
+      31
+    ],
+    "verify": [
+      13,
+      11,
+      6,
+      12,
+      8
+    ]
+  },
+  "checksum": 2360
+}
