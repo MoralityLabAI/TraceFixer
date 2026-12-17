@@ -2,7 +2,7 @@
 
 - **Champion Atlas Generation:** `Gen-08` (Crispness `0.9281`, CCR `0.9494`)
 - **Champion LDT Generation:** `Gen-06` (`ldt_k4_atlas_whitebox`, H_g Acc `0.9792`, H_0 Anchor Acc `1.0000`)
-- **Consecutive Plateaus:** `1`
+- **Consecutive Plateaus:** `2`
 
 ## Generation-by-Generation Trajectory (CLV-01 Evidence Separated)
 
@@ -17,3 +17,4 @@
 | Gen-07 | `compositional_multi_invariant, repair_loop_pair, adversarial_lower_trust` | 1.000 | `H15` | 0.812 | 7.74x / 8.66x | 0 | 0.818 | 0.8892 | 0.979 / 0.938 / 0.979 / 0.979 | 0.990 | 0/0 | +0.2708 | `NEGATIVE_RESULT_FROZEN_CHAMPION` |
 | Gen-08 | `veil_invariant_transfer, compositional_multi_invariant, adversarial_lower_trust` | 1.000 | `H15` | 0.949 | 8.06x / 8.96x | 0 | 0.769 | 0.9281 | 0.833 / 0.938 / 0.917 / 0.958 | 0.990 | 1/2 | +0.0208 | `PROMOTED` |
 | Gen-09 | `veil_invariant_transfer, compositional_multi_invariant, adversarial_lower_trust` | 1.000 | `H15` | 0.785 | 6.05x / 6.26x | 0 | 0.769 | 0.8144 | 0.875 / 0.896 / 0.833 / 0.854 | 0.969 | 1/1 | +0.0833 | `NEGATIVE_RESULT_FROZEN_CHAMPION` |
+| Gen-10 | `veil_invariant_transfer, compositional_multi_invariant, adversarial_lower_trust` | 1.000 | `H15` | 0.781 | 7.55x / 7.76x | 0 | 0.769 | 0.8513 | 0.917 / 0.958 / 0.917 / 0.896 | 1.000 | 1/1 | +0.0000 | `NEGATIVE_RESULT_FROZEN_CHAMPION` |

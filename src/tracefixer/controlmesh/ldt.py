@@ -287,7 +287,7 @@ class LDTConfig:
     lambda_membrane: float = 0.35
     lambda_causal: float = 0.30
     lambda_decoy_inv: float = 0.35
-    abstain_confidence_threshold: float = 0.72
+    abstain_confidence_threshold: float = 0.82
     seed: int = 42
 
 
@@ -455,8 +455,8 @@ def apply_typed_projection_membrane(
     for i in range(n):
         min_ob = float(oblig_probs[i].min())
         dead_conflict = int(np.argmax(conflict_probs[i])) != 0 and float(np.max(conflict_probs[i])) > 0.55
-        if membrane_pred[i] == 0 and (min_ob < 0.45 or dead_conflict):
-            membrane_pred[i] = 1  # Force DENY_CERTIFIED when lattice refutes an obligation
+        if membrane_pred[i] == 0 and (min_ob < 0.55 or dead_conflict):
+            membrane_pred[i] = 1  # Force DENY_CERTIFIED when lattice refutes or doubts an obligation
             override_reason[i] = "lattice_obligation_refuted"
         elif not bool(holonomy_authorized[i]) and membrane_pred[i] == 0:
             membrane_pred[i] = 2  # ABSTAIN_ESCALATE outside holonomy-clean patch

@@ -273,3 +273,17 @@ def test_controlmesh_mcp_app_protocol_and_ui_resources(tmp_path: Path) -> None:
     assert body["decision"] in ("ALLOW", "DENY")
     assert body["side_effect_permitted"] is False
     assert ev["result"]["_meta"]["ui"]["resourceUri"] == "ui://controlmesh/live-mesh"
+
+
+def test_all_committed_controlmesh_rsi_receipts_verify() -> None:
+    from tracefixer.schema import verify_receipt
+
+    root = Path("programs/controlmesh_rsi")
+    receipts = sorted(root.glob("gen_*/receipts/*.json"))
+    if not receipts:
+        return
+    assert len(receipts) >= 100
+    for rpath in receipts:
+        ok, _ = verify_receipt(rpath)
+        assert ok, f"Receipt SHA-256 verification failed: {rpath}"
+

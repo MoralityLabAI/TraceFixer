@@ -7,7 +7,7 @@
   "champion_ldt_h0_acc": 1.0,
   "champion_ldt_hg_acc": 0.979167,
   "champion_ldt_name": "ldt_k4_atlas_whitebox",
-  "consecutive_plateaus": 1,
+  "consecutive_plateaus": 2,
   "history": [
     {
       "atlas_promoted": true,
@@ -300,6 +300,39 @@
       "top_l19_head_vpd_id": "L19_attn_output_h15_c06",
       "vpd_ratio_vs_sham_h0": 6.2631,
       "vpd_ratio_vs_sham_hg": 6.0491
+    },
+    {
+      "atlas_promoted": false,
+      "best_ldt_name": "ldt_k4_atlas_whitebox",
+      "ccr_hg": 0.781084,
+      "crispness_h0": 0.842631,
+      "crispness_hg": 0.851253,
+      "decoy_false_causal_hg": 0,
+      "elapsed_s": 4737.96,
+      "generation": 10,
+      "goose_agreement": 1.0,
+      "goose_mcp_rate": 1.0,
+      "holonomy_clean_coverage": 0.769231,
+      "ldt_bb_hg_acc": 0.916667,
+      "ldt_best_h0_acc": 1.0,
+      "ldt_false_allow_hg": 1,
+      "ldt_gvi_gap": 0.0,
+      "ldt_no_atlas_hg_acc": 0.916667,
+      "ldt_ploy_false_allow": 1,
+      "ldt_promoted": false,
+      "ldt_shallow_hg_acc": 0.895833,
+      "ldt_wb_hg_acc": 0.958333,
+      "mean_holonomy_loss": 5e-06,
+      "status": "NEGATIVE_RESULT_FROZEN_CHAMPION",
+      "strata": [
+        "veil_invariant_transfer",
+        "compositional_multi_invariant",
+        "adversarial_lower_trust"
+      ],
+      "top_l19_head": 15,
+      "top_l19_head_vpd_id": "L19_attn_output_h15_c08",
+      "vpd_ratio_vs_sham_h0": 7.7583,
+      "vpd_ratio_vs_sham_hg": 7.5514
     }
   ]
 }
