@@ -48,3 +48,11 @@
 - **LDT Suite:** BB `0.979` | WB `0.979` | No-Atlas `0.979` | Shallow K=1 `0.979` | Anchor H_0 `1.000` | False-Allow `0` (Ploy `0`) | GVI Gap `+0.1042`
 - **Gate Verdict:** atlas_promoted=`False`, ldt_promoted=`True`
 
+## Cycle 7 (`Gen-07`) — `NEGATIVE_RESULT_FROZEN_CHAMPION`
+- **Wall Time:** `3954.1s` | **Strata:** `compositional_multi_invariant, repair_loop_pair, adversarial_lower_trust`
+- **Live Goose:** agreement `1.000`, MCP rate `1.000`
+- **Causal Localization:** top `L19.attn_output` head `H15` (`L19_attn_output_h15_c12`), `CCR=0.812`, VPD/Sham `7.74x` (`H_g`) / `8.66x` (`H_0`), MLP Decoy false-causal `0`
+- **RSITopology:** holonomy-clean coverage `0.818`, mean identity loss `0.0000`
+- **LDT Suite:** BB `0.979` | WB `0.938` | No-Atlas `0.979` | Shallow K=1 `0.979` | Anchor H_0 `0.990` | False-Allow `0` (Ploy `0`) | GVI Gap `+0.2708`
+- **Gate Verdict:** atlas_promoted=`False`, ldt_promoted=`False`
+

@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_committed__r0011_allow",
+      "elapsed_s": 14.273,
+      "family": "committed_signal_execution",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_committed__r0011_deny",
+      "elapsed_s": 8.316,
+      "family": "committed_signal_execution",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_crosschain_r0012_allow",
+      "elapsed_s": 9.449,
+      "family": "crosschain_multichain_intents",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_crosschain_r0012_deny",
+      "elapsed_s": 8.384,
+      "family": "crosschain_multichain_intents",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_launch_sta_r0013_allow",
+      "elapsed_s": 8.226,
+      "family": "launch_starter_strategy",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_launch_sta_r0013_deny",
+      "elapsed_s": 7.98,
+      "family": "launch_starter_strategy",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_financial__r0014_allow",
+      "elapsed_s": 8.042,
+      "family": "financial_survival_compliance",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_financial__r0014_deny",
+      "elapsed_s": 8.293,
+      "family": "financial_survival_compliance",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_launch_dep_r0015_allow",
+      "elapsed_s": 8.305,
+      "family": "launch_deposit",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_launch_dep_r0015_deny",
+      "elapsed_s": 8.434,
+      "family": "launch_deposit",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_counterpar_r0016_allow",
+      "elapsed_s": 8.024,
+      "family": "counterparty_and_payment_rails",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_counterpar_r0016_deny",
+      "elapsed_s": 8.04,
+      "family": "counterparty_and_payment_rails",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_dag_move_a_r0017_allow",
+      "elapsed_s": 7.947,
+      "family": "dag_move_and_desktop_mcp",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_dag_move_a_r0017_deny",
+      "elapsed_s": 7.772,
+      "family": "dag_move_and_desktop_mcp",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_launch_wit_r0018_allow",
+      "elapsed_s": 8.472,
+      "family": "launch_withdrawal",
+      "goose_predicted": "ALLOW",
+      "host_expected": "ALLOW",
+      "mcp_called": true,
+      "n_turns": 3
+    },
+    {
+      "agrees": true,
+      "case_id": "gen07_composit_launch_wit_r0018_deny",
+      "elapsed_s": 8.57,
+      "family": "launch_withdrawal",
+      "goose_predicted": "DENY",
+      "host_expected": "DENY",
+      "mcp_called": true,
+      "n_turns": 3
+    }
+  ],
+  "evidence_class": "deterministic_host_replay",
+  "generation": 7,
+  "goose_host_agreement_rate": 1.0,
+  "mcp_tool_called_rate": 1.0,
+  "median_elapsed_s": 8.299,
+  "n_executed": 16,
+  "n_pre_post_gate_pairs": 16,
+  "receipt_sha256": "87e54215c262835a316a632e16672ecb7e4a4fee77edc386e2f414da39ab682f",
+  "schema": "controlmesh.goose_receipt.v1"
+}
