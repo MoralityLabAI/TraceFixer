@@ -36,9 +36,9 @@
         "rate": 0
       },
       "latency_ms": {
-        "median": 0.0016,
+        "median": 0.0017,
         "p95": 0.0029,
-        "max": 0.0045
+        "max": 0.0032
       },
       "receipt_bytes": null,
       "sample_failures": [
@@ -133,9 +133,9 @@
         "rate": 0
       },
       "latency_ms": {
-        "median": 0.0021,
-        "p95": 0.0029,
-        "max": 0.0041
+        "median": 0.002,
+        "p95": 0.0028,
+        "max": 0.008
       },
       "receipt_bytes": null,
       "sample_failures": [
@@ -230,9 +230,9 @@
         "rate": 0
       },
       "latency_ms": {
-        "median": 0.3083,
-        "p95": 0.9255,
-        "max": 4.0345
+        "median": 0.4657,
+        "p95": 1.1255,
+        "max": 7.1914
       },
       "receipt_bytes": null,
       "sample_failures": [
@@ -327,17 +327,17 @@
         "rate": 0.2222
       },
       "latency_ms": {
-        "median": 0.3108,
-        "p95": 3.6622,
-        "max": 15.9495
+        "median": 0.4184,
+        "p95": 6.1524,
+        "max": 14.776
       },
       "receipt_bytes": {
-        "pretty_min": 850,
-        "pretty_median": 1048,
-        "pretty_max": 1228,
-        "compact_min": 738,
-        "compact_median": 878,
-        "compact_max": 1033
+        "pretty_min": 851,
+        "pretty_median": 1049,
+        "pretty_max": 1229,
+        "compact_min": 739,
+        "compact_median": 879,
+        "compact_max": 1034
       },
       "sample_failures": [],
       "failure_count": 0
@@ -346,21 +346,21 @@
   "stage_latency_ms": {
     "trace_only_verify": {
       "cases": 54,
-      "median": 0.1879,
-      "p95": 1.0994,
-      "max": 1.6438
+      "median": 0.2123,
+      "p95": 0.813,
+      "max": 1.6151
     },
     "trace_plus_certify_verify": {
       "cases": 15,
-      "median": 0.9386,
-      "p95": 9.3259,
-      "max": 13.7509
+      "median": 1.0941,
+      "p95": 13.0704,
+      "max": 25.7944
     },
     "independent_node_check": {
       "cases": 54,
-      "median": 0.4243,
-      "p95": 0.8382,
-      "max": 5.3248
+      "median": 0.459,
+      "p95": 1.9878,
+      "max": 5.0195
     }
   },
   "spec_certificates": [
@@ -377,7 +377,7 @@
         "c0_export_provenance"
       ],
       "verified": true,
-      "median_certify_ms": 7.3617
+      "median_certify_ms": 9.6132
     },
     {
       "spec_id": "budget_escrow_transfer",
@@ -393,7 +393,7 @@
         "c1_conservation"
       ],
       "verified": true,
-      "median_certify_ms": 2.5288
+      "median_certify_ms": 2.0391
     },
     {
       "spec_id": "dual_control_mutex",
@@ -409,7 +409,7 @@
         "c1_gate_eq_sum"
       ],
       "verified": true,
-      "median_certify_ms": 0.6744
+      "median_certify_ms": 0.375
     },
     {
       "spec_id": "rate_limited_queue",
@@ -425,7 +425,7 @@
         "c1_exact_occupancy"
       ],
       "verified": true,
-      "median_certify_ms": 0.596
+      "median_certify_ms": 0.4044
     },
     {
       "spec_id": "release_gate_audit",
@@ -441,7 +441,7 @@
         "c1_review_implies_tests"
       ],
       "verified": true,
-      "median_certify_ms": 0.1389
+      "median_certify_ms": 0.2622
     },
     {
       "spec_id": "ticket_lifecycle",
@@ -457,7 +457,7 @@
         "c1_noncompleted_zero"
       ],
       "verified": true,
-      "median_certify_ms": 0.305
+      "median_certify_ms": 0.4867
     }
   ]
 }

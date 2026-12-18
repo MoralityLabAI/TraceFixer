@@ -12,7 +12,7 @@
   "budget": {
     "max_steps": 1000,
     "max_solver_checks": 100000,
-    "budget_ms": 250
+    "budget_ms": 2000
   },
   "final_state": {
     "clock": 1,
@@ -35,5 +35,5 @@
     ],
     "verified": true
   },
-  "receipt_sha256": "05f3dd25bcebb0c8a517d5abecece8c5303eb5e5e460acd7978d1d9cb59d5d6c"
+  "receipt_sha256": "c83980391ae950949addf91c650f2c2faa8325404b84e5e467cfe2b720afff25"
 }

@@ -23,10 +23,10 @@ This index maps every claim in [paper/tracefixer_v01.md](../paper/tracefixer_v01
 
 | Artifact | Purpose | Key Verified Outcome |
 |---|---|---|
-| [`evidence/demo_receipts/valid.receipt.json`](demo_receipts/valid.receipt.json) | Demo Case 1 receipt (valid export before expiry) | `VERIFIED`, `houdini_cardinality` cert size 1, 1,109 B pretty / 928 B compact, `CHECK_PASS` (Node + Python) |
-| [`evidence/demo_receipts/denied.receipt.json`](demo_receipts/denied.receipt.json) | Demo Case 2 receipt (approval expired at `clock=2`) | `REJECTED`, step 4 `OBL_APPROVAL_UNEXPIRED_AT_EXPORT`, 1 untrusted note ignored, 1,228 B pretty / 1,033 B compact, `CHECK_PASS` |
-| [`evidence/demo_receipts/incomplete.receipt.json`](demo_receipts/incomplete.receipt.json) | Demo Case 3 receipt (unobserved log gap) | `UNKNOWN`, step 2 `INCOMPLETE_EVIDENCE`, 942 B pretty / 824 B compact, `CHECK_PASS` |
-| [`evidence/eval_receipt.json`](eval_receipt.json) | Frozen 54-case evaluation & matched baselines | `tracefixer_v01`: 54/54 exact (100%), 42/42 decidable coverage, 0 FA, 0 FR, 12/12 true abstentions (0 spurious), 0.311 ms median, 6/6 spec certs verified |
+| [`evidence/demo_receipts/valid.receipt.json`](demo_receipts/valid.receipt.json) | Demo Case 1 receipt (valid export before expiry) | `VERIFIED`, `houdini_cardinality` cert size 1, 1,110 B pretty / 929 B compact, `CHECK_PASS` (Node + Python) |
+| [`evidence/demo_receipts/denied.receipt.json`](demo_receipts/denied.receipt.json) | Demo Case 2 receipt (approval expired at `clock=2`) | `REJECTED`, step 4 `OBL_APPROVAL_UNEXPIRED_AT_EXPORT`, 1 untrusted note ignored, 1,229 B pretty / 1,034 B compact, `CHECK_PASS` |
+| [`evidence/demo_receipts/incomplete.receipt.json`](demo_receipts/incomplete.receipt.json) | Demo Case 3 receipt (unobserved log gap) | `UNKNOWN`, step 2 `INCOMPLETE_EVIDENCE`, 943 B pretty / 825 B compact, `CHECK_PASS` |
+| [`evidence/eval_receipt.json`](eval_receipt.json) | Frozen 54-case evaluation & matched baselines | `tracefixer_v01`: 54/54 exact (100%), 42/42 decidable coverage, 0 FA, 0 FR, 12/12 true abstentions (0 spurious), 0.418 ms median, 6/6 spec certs verified |
 | [`evidence/tamper_receipt.json`](tamper_receipt.json) | Spec-digest, dropped-event, forged-receipt, BitAgent ticket-gate, ZK, and Python suite | `22/22` passed (`T01`–`T22`) |
 | [`evidence/vt07_consolidation_receipt.json`](vt07_consolidation_receipt.json) | Live VT07 176-task solver parity + reused negative learned-ordering references | 176/176 exact parity with `research/veil_trace_07/heterogeneous/engine.js`; `houdini_cardinality` 100% valid; TRM `time_gate: false` |
 | [`evidence/repro_bundle.json`](repro_bundle.json) | Clean-checkout reproducibility manifest | Pins 40 source, fixture, blind-suite, demo, NPU-transcript, and receipt SHA-256 digests |

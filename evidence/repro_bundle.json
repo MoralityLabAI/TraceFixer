@@ -30,9 +30,9 @@
       "verdict": "VERIFIED",
       "reason": "ALL_OBLIGATIONS_SATISFIED",
       "check_status": "CHECK_PASS",
-      "pretty_bytes": 1109,
-      "compact_bytes": 928,
-      "receipt_sha256": "05f3dd25bcebb0c8a517d5abecece8c5303eb5e5e460acd7978d1d9cb59d5d6c"
+      "pretty_bytes": 1110,
+      "compact_bytes": 929,
+      "receipt_sha256": "c83980391ae950949addf91c650f2c2faa8325404b84e5e467cfe2b720afff25"
     },
     {
       "label": "denied",
@@ -40,9 +40,9 @@
       "verdict": "REJECTED",
       "reason": "OBLIGATION_VIOLATED",
       "check_status": "CHECK_PASS",
-      "pretty_bytes": 1228,
-      "compact_bytes": 1033,
-      "receipt_sha256": "968850bdf8971e288e22082d901be43bc5cf5b62c8304e9b2706592757e7bf03"
+      "pretty_bytes": 1229,
+      "compact_bytes": 1034,
+      "receipt_sha256": "293981d0ee6b3683129cb8a46ec8a7fd86d0fcd5a38ff86c7704392c44f86736"
     },
     {
       "label": "incomplete",
@@ -50,17 +50,17 @@
       "verdict": "UNKNOWN",
       "reason": "INCOMPLETE_EVIDENCE",
       "check_status": "CHECK_PASS",
-      "pretty_bytes": 942,
-      "compact_bytes": 824,
-      "receipt_sha256": "ab4817b3e33cfde48912b5079f81733efcb03b05a0a88da73d66bf92ade8aacd"
+      "pretty_bytes": 943,
+      "compact_bytes": 825,
+      "receipt_sha256": "558241c47c04ac86447e2901ef750c47e740dc2e48b9f18b4a122a0537651e1d"
     }
   ],
   "deterministic_file_sha256_lf": {
     "package.json": "b15189e9fc9690f449758ce27c46d995e532a09bd975c545751b9e2f8a4601a3",
-    "bin/tracefixer.js": "c1c6e6255425909e77bb7940ffb8dc82d83d696a67d058548a46b631f4b6f1f3",
+    "bin/tracefixer.js": "e88a298d5d1f63038edcd18bf3d0a0ae9eebfa8415c06bc55c877a44765aadcb",
     "src/canonical.js": "f9bf711953214a11e0cc39b9dad9c1fd722641a64ea710a681d2ac086e9de600",
     "src/dsl.js": "551af668fd373cee26e41c5441a04dd29b403bb53da3df7a6f20dba893454d16",
-    "src/verifier.js": "2f84082c308e1e27c44a99477c3a1f41670b5fd549cf2e941391b965c3403137",
+    "src/verifier.js": "a0650761612974e801e535b6c5feec0200a9a37a5977e7ea396b694d693ab09e",
     "src/checker.js": "ed92a177e2f02fce738e176827298c3f97656de1b0ea436fcdefc07905d7c45d",
     "src/baselines.js": "1044085cd9afc097aabf8403c6cdaac98d5fb752c51eae334e2b9e68a10b0a79",
     "src/bitagent_workflow.js": "fc7e585ed714b1ce2339d2e4462f3532a1c737ae37470367ac02ba1f0677e85c",
@@ -89,9 +89,9 @@
     "fixtures/specs/rate_limited_queue.json": "9b4b6c9f64d2ae717b01874cdf907130e9f3aa2f7363dd7e1521b46ac8df009b",
     "fixtures/specs/release_gate_audit.json": "4948e81de7a606813788fe02e6096be9ccc58472eea998f9323dfa1e02bfcb1b",
     "fixtures/specs/ticket_lifecycle.json": "836e02dcb0727fd7bdf202e353174e2a8a5cf5de5ae86139e598400422e1524a",
-    "evidence/demo_receipts/valid.receipt.json": "681aab9901941d94ba511a5015ea8932e5b111486cc5b91031b9e9b9872a5b6c",
-    "evidence/demo_receipts/denied.receipt.json": "fc80a1cac933b39d9bf8902e94cd74fd79d9bd739723a20b88e68a801f58468e",
-    "evidence/demo_receipts/incomplete.receipt.json": "3ce3eefac2fe9fca2d28cf8eea38b9e27eee24112059c1c6870e239b6c7ddefe",
+    "evidence/demo_receipts/valid.receipt.json": "8c21c84c5e411f335825d4fb9d22669e12f13428e58920e1769669400e681fd6",
+    "evidence/demo_receipts/denied.receipt.json": "297c727fc7d4f145cd50b975e503f3cf42a1fd69f0e6991caf9fa36f766cab48",
+    "evidence/demo_receipts/incomplete.receipt.json": "f26fc79f479df0c8269fe6f99fdaa6a74f57754ac18081807ec1e363ee81ee1b",
     "evidence/tamper_receipt.json": "2db70d806f68255bf79ea607d47e3f411550779de1386cef68b67cfc4e0185fe",
     "evidence/live_npu_transcripts.json": "dff84af2d885d559299821a640ab57a901bae5cbb7272fd870c3f31ca4b479a9",
     "evidence/zk_receipts/workflow_zk_receipt.json": "c738e8182415abc945ad2c5eba960c389497572ce9d5c858c55b7fb7bdbe82fa",

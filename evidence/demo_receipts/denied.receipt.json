@@ -12,7 +12,7 @@
   "budget": {
     "max_steps": 1000,
     "max_solver_checks": 100000,
-    "budget_ms": 250
+    "budget_ms": 2000
   },
   "final_state": null,
   "final_state_sha256": null,
@@ -35,5 +35,5 @@
   },
   "unknown_detail": null,
   "certificate": null,
-  "receipt_sha256": "968850bdf8971e288e22082d901be43bc5cf5b62c8304e9b2706592757e7bf03"
+  "receipt_sha256": "293981d0ee6b3683129cb8a46ec8a7fd86d0fcd5a38ff86c7704392c44f86736"
 }

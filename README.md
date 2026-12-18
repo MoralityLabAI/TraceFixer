@@ -71,7 +71,7 @@ Committed under [`evidence/zk_receipts/`](evidence/zk_receipts/) (`workflow_zk_p
 
 ### 3. Frozen 54-Case Baseline Roster & VT07 Solver Consolidation
 
-On [`fixtures/manifest.json`](fixtures/manifest.json) ([`evidence/eval_receipt.json`](evidence/eval_receipt.json)): `tracefixer_v01` achieves **`54/54` exact (100%)**, `42/42` decidable coverage, **`0` false accepts**, **`0` false rejects**, `12/12` true abstentions (`0` spurious), `0.311 ms` median (`1,048 B` pretty / `878 B` compact), vs `note_trusting` (`13/54`, 35 FA), `event_presence` (`32/54`, 21 FA), and `replay_no_abstention` (`42/54`, 10 FA / 2 FR). `22/22` tamper/gate/ZK tests pass ([`evidence/tamper_receipt.json`](evidence/tamper_receipt.json)); `houdini_cardinality` reproduces **`176/176`** frozen VT07 tasks with exact parity ([`evidence/vt07_consolidation_receipt.json`](evidence/vt07_consolidation_receipt.json)).
+On [`fixtures/manifest.json`](fixtures/manifest.json) ([`evidence/eval_receipt.json`](evidence/eval_receipt.json)): `tracefixer_v01` achieves **`54/54` exact (100%)**, `42/42` decidable coverage, **`0` false accepts**, **`0` false rejects**, `12/12` true abstentions (`0` spurious), `0.418 ms` median (`1,049 B` pretty / `879 B` compact), vs `note_trusting` (`13/54`, 35 FA), `event_presence` (`32/54`, 21 FA), and `replay_no_abstention` (`42/54`, 10 FA / 2 FR). `22/22` tamper/gate/ZK tests pass ([`evidence/tamper_receipt.json`](evidence/tamper_receipt.json)); `houdini_cardinality` reproduces **`176/176`** frozen VT07 tasks with exact parity ([`evidence/vt07_consolidation_receipt.json`](evidence/vt07_consolidation_receipt.json)).
 
 ---
 

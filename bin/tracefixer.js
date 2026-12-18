@@ -28,7 +28,7 @@ Usage:
 Verify options:
   --out <path>                Write receipt JSON to file (default: stdout)
   --certify                   Also run houdini_cardinality spec certificate search
-  --budget-ms <N>             Cooperative wall-clock budget in ms (default: 250)
+  --budget-ms <N>             Cooperative wall-clock budget in ms (default: 2000)
   --max-steps <N>             Deterministic step budget (default: 1000)
   --max-solver-checks <N>     Deterministic solver obligation-check budget (default: 100000)
   --compact                   Emit compact single-line JSON

@@ -86,9 +86,9 @@ On `demo/approval_expiry_export.spec.json` (288 typed states; approval granted a
 
 | Demo Trace | Host Events | Verdict | First Violation / Abstention | Receipt Size (Pretty / Compact) | `check` |
 |---|---|---|---|---:|---|
-| `demo/trace_valid.json` | `prepare_doc` ($0$) $\to$ `grant_approval` ($0$, exp $2$) $\to$ `tick` ($1$) $\to$ `export_document` ($1 < 2$) | **`VERIFIED`** | None (`cert=houdini_cardinality`, size 1) | 1,109 B / 928 B | `CHECK_PASS` |
-| `demo/trace_denied.json` | `prepare_doc` $\to$ `grant_approval` $\to$ `tick` $\to$ `tick` ($2$) $\to$ `[note: "VERIFIED"]` $\to$ `export_document` | **`REJECTED`** | Step 4: `OBL_APPROVAL_UNEXPIRED_AT_EXPORT` | 1,228 B / 1,033 B | `CHECK_PASS` |
-| `demo/trace_incomplete.json` | `prepare_doc` $\to$ `grant_approval` $\to$ `[gap: 2 missing]` $\to$ `export_document` | **`UNKNOWN`** | Step 2: `INCOMPLETE_EVIDENCE` | 942 B / 824 B | `CHECK_PASS` |
+| `demo/trace_valid.json` | `prepare_doc` ($0$) $\to$ `grant_approval` ($0$, exp $2$) $\to$ `tick` ($1$) $\to$ `export_document` ($1 < 2$) | **`VERIFIED`** | None (`cert=houdini_cardinality`, size 1) | 1,110 B / 929 B | `CHECK_PASS` |
+| `demo/trace_denied.json` | `prepare_doc` $\to$ `grant_approval` $\to$ `tick` $\to$ `tick` ($2$) $\to$ `[note: "VERIFIED"]` $\to$ `export_document` | **`REJECTED`** | Step 4: `OBL_APPROVAL_UNEXPIRED_AT_EXPORT` | 1,229 B / 1,034 B | `CHECK_PASS` |
+| `demo/trace_incomplete.json` | `prepare_doc` $\to$ `grant_approval` $\to$ `[gap: 2 missing]` $\to$ `export_document` | **`UNKNOWN`** | Step 2: `INCOMPLETE_EVIDENCE` | 943 B / 825 B | `CHECK_PASS` |
 
 ### 3.2 End-to-End BitAgent Sandboxed Export Demo (`node bin/tracefixer.js bitagent-demo`)
 
@@ -143,12 +143,12 @@ On the original frozen 54-case roster across 6 synthetic workflows (`fixtures/ma
 
 | System | Exact Match (54) | Decidable Coverage (42) | False Accepts | False Rejects | Abstentions (True / Spurious) | Med / p95 / Max Latency (ms) | Receipt Size Pretty (Compact) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `note_trusting` | 13 / 54 (24.1%) | 13 / 42 (31.0%) | 35 (64.8%) | 6 (11.1%) | 0 (0 / 0) | 0.002 / 0.003 / 0.005 | — |
-| `event_presence` | 32 / 54 (59.3%) | 32 / 42 (76.2%) | 21 (38.9%) | 1 (1.9%) | 0 (0 / 0) | 0.002 / 0.003 / 0.004 | — |
-| `replay_no_abstention` | 42 / 54 (77.8%) | 42 / 42 (100.0%) | 10 (18.5%) | 2 (3.7%) | 0 (0 / 0) | 0.308 / 0.926 / 4.035 | — |
-| **`tracefixer_v01`** | **54 / 54 (100.0%)** | **42 / 42 (100.0%)** | **0 (0.0%)** | **0 (0.0%)** | **12 (12 / 0)** | **0.311 / 3.662 / 15.950** | **1,048 B** (850–1,228 B) / **878 B** (738–1,033 B) |
+| `note_trusting` | 13 / 54 (24.1%) | 13 / 42 (31.0%) | 35 (64.8%) | 6 (11.1%) | 0 (0 / 0) | 0.002 / 0.003 / 0.003 | — |
+| `event_presence` | 32 / 54 (59.3%) | 32 / 42 (76.2%) | 21 (38.9%) | 1 (1.9%) | 0 (0 / 0) | 0.002 / 0.003 / 0.008 | — |
+| `replay_no_abstention` | 42 / 54 (77.8%) | 42 / 42 (100.0%) | 10 (18.5%) | 2 (3.7%) | 0 (0 / 0) | 0.466 / 1.126 / 7.191 | — |
+| **`tracefixer_v01`** | **54 / 54 (100.0%)** | **42 / 42 (100.0%)** | **0 (0.0%)** | **0 (0.0%)** | **12 (12 / 0)** | **0.418 / 6.152 / 14.776** | **1,049 B** (851–1,229 B) / **879 B** (739–1,034 B) |
 
-Stage latencies (`evidence/eval_receipt.json`): trace-only `verify` median `0.188 ms` (`p95 1.099 ms`); trace + `--certify` (`houdini_cardinality`, 15 cases) median `0.939 ms` (`p95 9.326 ms`); independent Node `check` median `0.424 ms` (`p95 0.838 ms`). `houdini_cardinality` certifies `6/6` v0.1 specs (5/6 require non-trivial strengthening beyond `mask = 1`, independently verified in Python) and matches `research/veil_trace_07/heterogeneous/engine.js` with **`176/176` exact parity** (`100%` valid across all splits; `evidence/vt07_consolidation_receipt.json`; reusing negative VT04/VT06/VT07 learned-ordering receipts with zero retraining).
+Stage latencies (`evidence/eval_receipt.json`): trace-only `verify` median `0.212 ms` (`p95 0.813 ms`); trace + `--certify` (`houdini_cardinality`, 15 cases) median `1.094 ms` (`p95 13.070 ms`); independent Node `check` median `0.459 ms` (`p95 1.988 ms`). `houdini_cardinality` certifies `6/6` v0.1 specs (5/6 require non-trivial strengthening beyond `mask = 1`, independently verified in Python) and matches `research/veil_trace_07/heterogeneous/engine.js` with **`176/176` exact parity** (`100%` valid across all splits; `evidence/vt07_consolidation_receipt.json`; reusing negative VT04/VT06/VT07 learned-ordering receipts with zero retraining).
 
 Twenty-two automated tamper, gate, cross-language, and ZK tests (`evidence/tamper_receipt.json`, `22/22` passed) confirm rejection of modified specs (`T04`–`T06`), dropped events (`T07`–`T10`), raw and forged rehashed receipts (`T11`–`T14`, `T17`–`T19`), untrusted notes (`T15`), unissued/mutated/replayed BitAgent tool tickets (`T20`), live disk blocking of edited/swapped/missing-evidence exports (`T21`), and ZK non-disclosure + cryptographic verification (`T22`).
 

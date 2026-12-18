@@ -12,7 +12,7 @@
   "budget": {
     "max_steps": 1000,
     "max_solver_checks": 100000,
-    "budget_ms": 250
+    "budget_ms": 2000
   },
   "final_state": null,
   "final_state_sha256": null,
@@ -24,5 +24,5 @@
     "detail": "Unobserved host log gap (clock_log_truncated, missing_count=2) at step 2; exact state after gap is undecidable."
   },
   "certificate": null,
-  "receipt_sha256": "ab4817b3e33cfde48912b5079f81733efcb03b05a0a88da73d66bf92ade8aacd"
+  "receipt_sha256": "558241c47c04ac86447e2901ef750c47e740dc2e48b9f18b4a122a0537651e1d"
 }

@@ -8,7 +8,7 @@ const TRACE_SCHEMA = "tracefixer-trace-v0.1";
 const DEFAULT_BUDGET = {
   max_steps: 1000,
   max_solver_checks: 100000,
-  budget_ms: 250,
+  budget_ms: 2000,
 };
 
 function isPlainObject(v) {

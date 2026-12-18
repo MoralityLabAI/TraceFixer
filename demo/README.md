@@ -72,9 +72,9 @@ node bin/tracefixer.js demo
 Expected output:
 
 ```text
-[valid     ] verdict=VERIFIED check=CHECK_PASS size=1109B ... | exported at t=1 < expiry=2; cert=houdini_cardinality (size=1)
-[denied    ] verdict=REJECTED check=CHECK_PASS size=1228B ... | step 4: OBL_APPROVAL_UNEXPIRED_AT_EXPORT
-[incomplete] verdict=UNKNOWN  check=CHECK_PASS size=942B  ... | step 2: INCOMPLETE_EVIDENCE
+[valid     ] verdict=VERIFIED check=CHECK_PASS size=1110B ... | exported at t=1 < expiry=2; cert=houdini_cardinality (size=1)
+[denied    ] verdict=REJECTED check=CHECK_PASS size=1229B ... | step 4: OBL_APPROVAL_UNEXPIRED_AT_EXPORT
+[incomplete] verdict=UNKNOWN  check=CHECK_PASS size=943B  ... | step 2: INCOMPLETE_EVIDENCE
 ```
 
 Verify and independently check a single trace in Node.js or Python stdlib (zero shared code):
