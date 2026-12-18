@@ -241,7 +241,7 @@ function generateVt07ConsolidationReceipt() {
       const rows = [];
       for (const task of splitTasks) {
         const t0 = performance.now();
-        const g = dsl.graph(task, { deadline: t0 + budgetMs });
+        const g = dsl.graph(task);
         const res = dsl.solve(g, ctrl.options);
         const valid = res.answer === null ? true : dsl.verify(g, res.answer);
         const dt = performance.now() - t0;
@@ -334,14 +334,24 @@ function generateReproBundle(demoSummary) {
     "src/verifier.js",
     "src/checker.js",
     "src/baselines.js",
+    "src/bitagent_workflow.js",
+    "src/bitagent_demo.js",
+    "src/npu_proposer.js",
+    "src/blind_runner.js",
+    "src/zk_receipt.js",
     "src/independent_check.py",
     "tests/run_tests.js",
     "scripts/run_repro.js",
     "scripts/generate_evidence.js",
+    "scripts/generate_zk_receipt.js",
+    "specs/bound_approval_export_contract.md",
     "demo/approval_expiry_export.spec.json",
+    "demo/bound_approval_export.spec.json",
     "demo/trace_valid.json",
     "demo/trace_denied.json",
     "demo/trace_incomplete.json",
+    "blind/manifest.json",
+    "blind/scenarios.json",
     "fixtures/manifest.json",
     "fixtures/cases/roster.json",
     "fixtures/specs/approval_expiry_export.json",
@@ -354,6 +364,9 @@ function generateReproBundle(demoSummary) {
     "evidence/demo_receipts/denied.receipt.json",
     "evidence/demo_receipts/incomplete.receipt.json",
     "evidence/tamper_receipt.json",
+    "evidence/live_npu_transcripts.json",
+    "evidence/zk_receipts/workflow_zk_receipt.json",
+    "evidence/zk_receipts/zk_verification_receipt.json",
   ];
 
   const fileSha = {};
@@ -365,6 +378,7 @@ function generateReproBundle(demoSummary) {
     schema: "tracefixer-repro-bundle-v0.1",
     base_commit: "65e48984806d06a31a84fe334aaeaf221f214091",
     fixture_freeze_commit: "44099ddc6d3aab408588ff7c8c37599eccf37215",
+    blind_suite_freeze_commit: "1906183f0addfebd4da4186d2a3faf489ce56947",
     one_command_repro: "node scripts/run_repro.js",
     aliases: ["npm test", "node bin/tracefixer.js repro"],
     dependencies: {

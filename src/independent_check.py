@@ -264,9 +264,17 @@ def replay_trace_py(spec: dict[str, Any], trace: dict[str, Any], max_steps: int)
 
     state_invs = [o for o in spec["obligations"] if o["kind"] == "state_invariant"]
     action_pre: dict[str, list[dict[str, Any]]] = {}
+    action_allowlists: dict[str, list[dict[str, Any]]] = {}
+    action_bindings: dict[str, list[dict[str, Any]]] = {}
+    all_bindings = [o for o in spec["obligations"] if o["kind"] == "evidence_binding"]
+    binding_values: dict[str, Any] = {o["id"]: None for o in all_bindings}
     for o in spec["obligations"]:
         if o["kind"] == "action_precondition":
             action_pre.setdefault(o["action"], []).append(o)
+        elif o["kind"] == "evidence_in_allowlist":
+            action_allowlists.setdefault(o["action"], []).append(o)
+        elif o["kind"] == "evidence_binding":
+            action_bindings.setdefault(o["action"], []).append(o)
     req_events = [o for o in spec["obligations"] if o["kind"] == "required_event"]
     term_obls = [o for o in spec["obligations"] if o["kind"] == "terminal_obligation"]
     action_map = {a["name"]: a for a in spec["actions"]}
@@ -336,6 +344,27 @@ def replay_trace_py(spec: dict[str, Any], trace: dict[str, Any], max_steps: int)
             if not has_valid_evidence(ev.get("evidence"), field):
                 return out_unknown("MISSING_EVIDENCE", "MISSING_EVIDENCE", checked_steps, seq)
 
+        for obl in action_allowlists.get(act_name, []):
+            if not has_valid_evidence(ev.get("evidence"), obl["field"]):
+                return out_unknown("MISSING_EVIDENCE", "MISSING_EVIDENCE", checked_steps, seq)
+            val = ev["evidence"][obl["field"]]
+            if val not in spec.get(obl["allowlist_key"], []):
+                return out_reject(
+                    "OBLIGATION_VIOLATED",
+                    {"step_index": checked_steps, "seq": seq, "action": act_name, "obligation_id": obl["id"], "kind": "evidence_in_allowlist"},
+                )
+
+        for obl in action_bindings.get(act_name, []):
+            if not has_valid_evidence(ev.get("evidence"), obl["field"]):
+                return out_unknown("MISSING_EVIDENCE", "MISSING_EVIDENCE", checked_steps, seq)
+            expected_bound = binding_values.get(obl["id"])
+            observed_val = ev["evidence"][obl["field"]]
+            if expected_bound is None or observed_val != expected_bound:
+                return out_reject(
+                    "OBLIGATION_VIOLATED",
+                    {"step_index": checked_steps, "seq": seq, "action": act_name, "obligation_id": obl["id"], "kind": "evidence_binding"},
+                )
+
         nxt_obj = state_vec_to_env(spec, nxt_vec)
         if "claimed_state_after" in ev:
             ok_c, c_vec, _ = parse_state_obj(spec, ev["claimed_state_after"])
@@ -350,6 +379,13 @@ def replay_trace_py(spec: dict[str, Any], trace: dict[str, Any], max_steps: int)
         expected_seq += 1
         checked_steps += 1
         action_counts[act_name] = action_counts.get(act_name, 0) + 1
+
+        for obl in all_bindings:
+            if act_name in obl.get("clear_on_actions", []):
+                binding_values[obl["id"]] = None
+            elif act_name in obl["source_actions"]:
+                ev_map = ev.get("evidence")
+                binding_values[obl["id"]] = ev_map.get(obl["source_field"]) if isinstance(ev_map, dict) else None
 
         for inv in state_invs:
             if not eval_expr(inv["expr"], state_obj):

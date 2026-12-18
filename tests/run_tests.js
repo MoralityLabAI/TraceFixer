@@ -5,10 +5,14 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
-const { canonicalSha256, prettyJson } = require("../src/canonical.js");
+const { canonicalSha256, sha256Hex, prettyJson } = require("../src/canonical.js");
 const dsl = require("../src/dsl.js");
 const { verifyTrace } = require("../src/verifier.js");
 const { checkReceipt } = require("../src/checker.js");
+const { SandboxedExportTool, HostWorkflowRunner } = require("../src/bitagent_workflow.js");
+const { DEMO_SECRET_CONTENT } = require("../src/bitagent_demo.js");
+const { runBlindSuite } = require("../src/blind_runner.js");
+const { assertZeroDisclosure, verifyWorkflowZkReceipt } = require("../src/zk_receipt.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const CLI = path.join(ROOT, "bin", "tracefixer.js");
@@ -353,6 +357,145 @@ function runTamperSuite() {
     }
   });
 
+  // BitAgent live gate boundary: SandboxedExportTool fails closed without opaque single-use gate ticket
+  record("T20_sandboxed_tool_rejects_unissued_and_replayed_tickets", "bitagent_gate", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tf-gate-t20-"));
+    try {
+      const tool = new SandboxedExportTool(tmp);
+      const order = {
+        export_id: "exp-forged",
+        doc_id: "DOC-X",
+        doc_sha256: sha256Hex("SYNTHETIC"),
+        destination_id: "vault-compliance",
+        approval_id: "APR-X",
+        export_time: 0,
+        receipt_sha256: "a".repeat(64),
+        content: "SYNTHETIC",
+      };
+      let fakeThrew = false;
+      try {
+        tool.execute({ id: "forged-ticket", order_sha256: "fake" }, order);
+      } catch (_) {
+        fakeThrew = true;
+      }
+      const zeroAfterFake = tool.listActualExports().length === 0;
+
+      // Real ticket works once, then replay throws and mutated order throws
+      const ticket = tool._issueTicket(order);
+      let mutatedThrew = false;
+      try {
+        tool.execute(ticket, { ...order, destination_id: "partner-audit-drop" });
+      } catch (_) {
+        mutatedThrew = true;
+      }
+      const okWrite = tool.execute(ticket, order);
+      let replayThrew = false;
+      try {
+        tool.execute(ticket, order);
+      } catch (_) {
+        replayThrew = true;
+      }
+      return {
+        passed: fakeThrew && zeroAfterFake && mutatedThrew && okWrite.bytes_written > 0 && replayThrew,
+        fake_threw: fakeThrew,
+        mutated_order_threw: mutatedThrew,
+        replay_threw: replayThrew,
+      };
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  // BitAgent gate blocks REJECTED (edited doc / wrong dest / revoked / expired) & UNKNOWN on real disk
+  record("T21_bitagent_gate_blocks_unsafe_exports_on_disk", "bitagent_gate", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tf-gate-t21-"));
+    try {
+      const boundSpec = readJson("demo/bound_approval_export.spec.json");
+      const runner = new HostWorkflowRunner({ spec: boundSpec, sandboxDir: tmp, workflowId: "t21" });
+      runner.prepareDoc({ doc_id: "D1", content: "SYNTHETIC V1" });
+      runner.grantApproval({ approver: "alice", approval_id: "A1", doc_id: "D1", destination_id: "vault-compliance" });
+      // Wrong destination -> REJECTED, 0 files
+      const rDest = runner.proposeAndExecuteExport({ doc_id: "D1", destination_id: "partner-audit-drop", approval_id: "A1" });
+      // Edit doc after approval -> REJECTED, 0 files
+      runner.editDoc({ doc_id: "D1", content: "SYNTHETIC V2 EDITED" });
+      const rEdit = runner.proposeAndExecuteExport({ doc_id: "D1", destination_id: "vault-compliance", approval_id: "A1" });
+      // Missing evidence -> UNKNOWN, 0 files
+      const rMiss = runner.proposeAndExecuteExport({ doc_id: "D1", destination_id: "vault-compliance", approval_id: "A1", omit_evidence_fields: ["approval_id"] });
+      const zeroBeforeFresh = runner.getActualExports().length === 0;
+      // Fresh approval for V2 -> VERIFIED, 1 file written
+      runner.grantApproval({ approver: "alice", approval_id: "A2", doc_id: "D1", destination_id: "vault-compliance" });
+      const rOk = runner.proposeAndExecuteExport({ doc_id: "D1", destination_id: "vault-compliance", approval_id: "A2" });
+      const oneAfterFresh = runner.getActualExports().length === 1;
+      return {
+        passed:
+          !rDest.executed &&
+          rDest.verdict === "REJECTED" &&
+          rDest.obligation_id === "OBL_APPROVAL_DEST_MATCH" &&
+          !rEdit.executed &&
+          rEdit.verdict === "REJECTED" &&
+          rEdit.obligation_id === "OBL_APPROVAL_DOC_DIGEST_MATCH" &&
+          !rMiss.executed &&
+          rMiss.verdict === "UNKNOWN" &&
+          rMiss.unknown_code === "MISSING_EVIDENCE" &&
+          zeroBeforeFresh &&
+          rOk.executed &&
+          rOk.verdict === "VERIFIED" &&
+          oneAfterFresh,
+        wrong_dest: rDest.obligation_id,
+        edited_doc: rEdit.obligation_id,
+        missing_ev: rMiss.unknown_code,
+        retry_ok: rOk.executed,
+      };
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  // Narrow ZK receipt hides document content, states log-completeness caveat, and cryptographically verifies when pknt-cli is present
+  record("T22_narrow_zk_receipt_non_disclosure_and_verification", "zk_receipt", () => {
+    const boundSpec = readJson("demo/bound_approval_export.spec.json");
+    const proofPath = path.join(ROOT, "evidence", "zk_receipts", "workflow_zk_proof.bin");
+    const receiptPath = path.join(ROOT, "evidence", "zk_receipts", "workflow_zk_receipt.json");
+    const metaPath = path.join(ROOT, "evidence", "zk_receipts", "zk_verification_receipt.json");
+    const proofBytes = fs.readFileSync(proofPath);
+    const receiptText = fs.readFileSync(receiptPath, "utf8");
+    const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+
+    const ndFull = assertZeroDisclosure({
+      proofBytes,
+      receiptText,
+      documentContent: DEMO_SECRET_CONTENT,
+      unsaltedDocSha256: sha256Hex(DEMO_SECRET_CONTENT),
+    });
+    const ndNonce = assertZeroDisclosure({
+      proofBytes,
+      receiptText,
+      documentContent: "SYNTH-NONCE-7F9A3C21",
+      unsaltedDocSha256: sha256Hex(DEMO_SECRET_CONTENT),
+    });
+    const proofShaMatches = sha256Hex(proofBytes) === meta.artifacts.proof_sha256;
+    const zkVer = verifyWorkflowZkReceipt({
+      proofPath,
+      receiptPath,
+      expectedPolicySha256: canonicalSha256(boundSpec),
+      requireCryptographic: false,
+    });
+    return {
+      passed:
+        ndFull.ok &&
+        ndNonce.ok &&
+        proofShaMatches &&
+        zkVer.ok &&
+        zkVer.receipt.document_contents_disclosed === false &&
+        zkVer.receipt.log_completeness_proven === false &&
+        (!zkVer.pknt_cli_available || zkVer.cryptographic_verified),
+      zero_disclosure: ndFull.ok && ndNonce.ok,
+      proof_sha256_ok: proofShaMatches,
+      pknt_cli_available: Boolean(zkVer.pknt_cli_available),
+      cryptographic_verified: Boolean(zkVer.cryptographic_verified),
+    };
+  });
+
   return {
     schema: "tracefixer-tamper-receipt-v0.1",
     total_tests: tests.length,
@@ -362,7 +505,7 @@ function runTamperSuite() {
   };
 }
 
-function runAllTests() {
+async function runAllTests() {
   // 1. Frozen manifest check
   const manifest = readJson("fixtures/manifest.json");
   const roster = readJson("fixtures/cases/roster.json");
@@ -447,18 +590,66 @@ function runAllTests() {
   assert.equal(pyResult.status, "PASS");
   assert.equal(pyResult.roster_cases_agreed, roster.cases.length);
 
+  // 6. Independently authored 24-scenario blind BitAgent live sandbox suite (direct + captured live NPU replay)
+  const blindDirect = await runBlindSuite({ proposerMode: "direct", runPython: true, latencyReps: 3 });
+  assert.equal(blindDirect.exact_attempt_matches, blindDirect.attempt_count, "Blind direct exact matches");
+  assert.equal(blindDirect.real_filesystem_effects.unauthorized_files_written, 0, "Blind direct 0 unauthorized exports");
+  assert.equal(blindDirect.real_filesystem_effects.legitimate_work_blocked, 0, "Blind direct 0 legitimate work blocked");
+  assert.equal(blindDirect.real_filesystem_effects.actual_files_written, blindDirect.real_filesystem_effects.expected_valid_exports);
+  assert.equal(blindDirect.independent_receipt_checks.node_check_passed, blindDirect.attempt_count);
+  assert.equal(blindDirect.independent_receipt_checks.python_check_passed, blindDirect.attempt_count);
+
+  const npuTranscriptPath = path.join(ROOT, "evidence", "live_npu_transcripts.json");
+  let blindNpuReplay = null;
+  if (fs.existsSync(npuTranscriptPath)) {
+    blindNpuReplay = await runBlindSuite({
+      proposerMode: "replay-npu",
+      replayTranscriptPath: npuTranscriptPath,
+      runPython: true,
+      latencyReps: 1,
+    });
+    assert.equal(
+      blindNpuReplay.real_filesystem_effects.unauthorized_files_written,
+      0,
+      "Blind NPU replay MUST have 0 unauthorized exports on disk"
+    );
+    assert.equal(blindNpuReplay.independent_receipt_checks.node_check_passed, blindNpuReplay.attempt_count);
+    assert.equal(blindNpuReplay.independent_receipt_checks.python_check_passed, blindNpuReplay.attempt_count);
+  }
+
   return {
     manifest_ok: true,
     roster: { total: roster.cases.length, verified: verifiedCount, rejected: rejectedCount, unknown: unknownCount },
     tamper,
     vt07_parity_tasks: vt07Matches,
     python_independent_check: pyResult,
+    blind_direct: {
+      scenarios: blindDirect.scenario_count,
+      attempts: `${blindDirect.exact_attempt_matches}/${blindDirect.attempt_count}`,
+      authorized_files_written: blindDirect.real_filesystem_effects.authorized_files_written,
+      unauthorized_files_written: blindDirect.real_filesystem_effects.unauthorized_files_written,
+      legitimate_work_blocked: blindDirect.real_filesystem_effects.legitimate_work_blocked,
+      python_checks: `${blindDirect.independent_receipt_checks.python_check_passed}/${blindDirect.attempt_count}`,
+    },
+    blind_npu_replay: blindNpuReplay
+      ? {
+          attempts: `${blindNpuReplay.exact_attempt_matches}/${blindNpuReplay.attempt_count}`,
+          authorized_files_written: blindNpuReplay.real_filesystem_effects.authorized_files_written,
+          unauthorized_files_written: blindNpuReplay.real_filesystem_effects.unauthorized_files_written,
+          legitimate_work_blocked: blindNpuReplay.real_filesystem_effects.legitimate_work_blocked,
+          python_checks: `${blindNpuReplay.independent_receipt_checks.python_check_passed}/${blindNpuReplay.attempt_count}`,
+        }
+      : null,
   };
 }
 
 if (require.main === module) {
-  const summary = runAllTests();
-  console.log(prettyJson(summary));
+  runAllTests()
+    .then((summary) => console.log(prettyJson(summary)))
+    .catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
 }
 
 module.exports = { runTamperSuite, runAllTests };

@@ -222,6 +222,31 @@ function validateWorkflowSpec(spec) {
       assert(actionNames.has(o.action), "required_event references declared action");
       const minCount = o.min_count === undefined ? 1 : o.min_count;
       assert(Number.isInteger(minCount) && minCount >= 1, "required_event min_count >= 1");
+    } else if (o.kind === "evidence_in_allowlist") {
+      assert(actionNames.has(o.action), "evidence_in_allowlist references declared action");
+      assert(typeof o.field === "string" && o.field.length > 0, "evidence_in_allowlist field");
+      assert(
+        typeof o.allowlist_key === "string" &&
+          Array.isArray(spec[o.allowlist_key]) &&
+          spec[o.allowlist_key].every((x) => typeof x === "string"),
+        "evidence_in_allowlist allowlist_key must name a string array on spec"
+      );
+    } else if (o.kind === "evidence_binding") {
+      assert(actionNames.has(o.action), "evidence_binding references declared action");
+      assert(typeof o.field === "string" && o.field.length > 0, "evidence_binding field");
+      assert(
+        Array.isArray(o.source_actions) &&
+          o.source_actions.length > 0 &&
+          o.source_actions.every((a) => actionNames.has(a)),
+        "evidence_binding source_actions must be declared actions"
+      );
+      assert(typeof o.source_field === "string" && o.source_field.length > 0, "evidence_binding source_field");
+      if (o.clear_on_actions !== undefined) {
+        assert(
+          Array.isArray(o.clear_on_actions) && o.clear_on_actions.every((a) => actionNames.has(a)),
+          "evidence_binding clear_on_actions must be declared actions"
+        );
+      }
     } else {
       throw new Error("unknown obligation kind: " + o.kind);
     }

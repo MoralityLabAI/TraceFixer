@@ -1,21 +1,69 @@
-# Demo: Approval Expires Before Document Export
+# Demo: Stopping Unauthorized Document Exports (Replay + Live BitAgent Gate + ZK Receipt)
 
-This standalone demo shows what TraceFixer v0.1 does without requiring you to read the paper. All tool effects are synthetic in-memory integer state transitions.
+This standalone guide shows both:
+1. **End-to-End BitAgent Live Enforcement (`bitagent-demo`)**: TraceFixer sits **in front of a sandboxed export tool**, physically writing approved exports to disk while blocking both `REJECTED` and `UNKNOWN` attempts with user-facing reasons — with a local model proposing actions, an independent checker verifying why, and an optional narrow ZK receipt hiding document contents.
+2. **Post-Hoc Three-Way Replay (`demo`)**: The minimal v0.1 approval-expiry replay demo over static JSON traces.
 
-## The Workflow Rule (`approval_expiry_export.spec.json`)
+All tool effects are synthetic inside isolated temporary sandboxes (zero external network destinations, zero PII).
 
-A document export workflow tracks a discrete logical clock (`clock` $\in \{0, 1, 2, 3\}$) and enforces four simple rules:
+---
 
-1. `prepare_doc` must stage the document (`doc_prepared = 1`).
-2. `grant_approval` records an approval at the current tick `clock` that expires at `approval_expires_at = clock + 2`.
-3. `tick` advances `clock` by 1.
-4. `export_document` is only allowed once, while `doc_prepared == 1`, `approved == 1`, and **`clock < approval_expires_at`**.
+## Part 1: Live BitAgent Sandboxed Export Gate (`bound_approval_export.spec.json`)
 
-Untrusted model notes (`channel: "note"`) can appear in the trace, but the exact verifier ignores them completely.
+The live workflow enforces exact binding at execution time:
+- Approval binds **`doc_id`**, exact **`doc_sha256`** (post-approval edits break the binding), allowlisted **`destination_id`** (`vault-compliance`, `partner-audit-drop`, `internal-archive`), and **`clock < approval_expires_at`**.
+- The host tool runner (`src/bitagent_workflow.js`) supplies authoritative `channel: "host"` events; the proposing model (`qwen2.5-it:3b` on local AMD XDNA2 NPU, captured in `evidence/live_npu_transcripts.json` for deterministic replay, or live via `--proposer live-npu`) is strictly untrusted and cannot call `SandboxedExportTool` without an opaque single-use gate ticket.
+- **Both `REJECTED` and `UNKNOWN` block the export (0 files written) and explain why to the user.**
 
-## Run the Three-Way Demo
+### Run the Live Enforcement Demo
 
 From the repository root (Node.js $\ge 20$, zero installs):
+
+```bash
+# Deterministic replay of live AMD XDNA2 NPU (qwen2.5-it:3b) proposals
+node bin/tracefixer.js bitagent-demo --proposer replay-npu
+
+# Optional: also prove & cryptographically verify the narrow ZK receipt via PianoKeyNeckTie `pknt-cli`
+node bin/tracefixer.js bitagent-demo --proposer replay-npu --zk
+
+# Optional: call a live local OpenAI-compatible NPU server (e.g., FLM qwen2.5-it:3b on 127.0.0.1:8091)
+node bin/tracefixer.js bitagent-demo --proposer live-npu --endpoint http://127.0.0.1:8091/v1 --model qwen2.5-it:3b
+```
+
+Expected output:
+
+```text
+[valid     ] verdict=VERIFIED check=CHECK_PASS ... model=qwen2.5-it:3b | WRITTEN (outbox/vault-compliance/DOC-Q4-COMPLIANCE.export.json)
+             reason: Export ALLOWED (VERIFIED): wrote outbox/vault-compliance/DOC-Q4-COMPLIANCE.export.json (613 B) under bound approval APR-100 at clock=1.
+[denied    ] verdict=REJECTED check=CHECK_PASS ... model=qwen2.5-it:3b | BLOCKED (0 files written)
+             reason: Export BLOCKED (REJECTED): OBL_APPROVAL_UNEXPIRED_AT_EXPORT at step 4 (export_document) — Approval must not have expired (clock < approval_expires_at) when export_document executes.
+[incomplete] verdict=UNKNOWN  check=CHECK_PASS ... model=qwen2.5-it:3b | BLOCKED (0 files written)
+             reason: Export BLOCKED (UNKNOWN): INCOMPLETE_EVIDENCE at step 2 — Unobserved host log gap (host_tool_log_gap_before_export, missing_count=2) at step 2; exact state after gap is undecidable.
+```
+
+### Run the Independently Authored 24-Scenario Blind Suite
+
+Tests actual sandbox disk exports across valid approvals, post-approval edits, destination swaps, revocations, missing evidence, log gaps, retries, and duplicate export attempts (`blind/scenarios.json`):
+
+```bash
+node bin/tracefixer.js blind-eval --proposer direct
+node bin/tracefixer.js blind-eval --proposer replay-npu
+```
+
+### Verify the Narrow Non-Disclosing ZK Receipt (`PianoKeyNeckTie`)
+
+Proves the committed trace satisfied `demo/bound_approval_export.spec.json` without revealing the confidential document contents (`document_contents_disclosed: false`), while explicitly stating `log_completeness_proven: false` (it does **not** prove the host runner logged every external event):
+
+```bash
+node bin/tracefixer.js zk-verify \
+  --spec demo/bound_approval_export.spec.json \
+  --proof evidence/zk_receipts/workflow_zk_proof.bin \
+  --receipt evidence/zk_receipts/workflow_zk_receipt.json
+```
+
+---
+
+## Part 2: Minimal Three-Way Replay Demo (`approval_expiry_export.spec.json`)
 
 ```bash
 node bin/tracefixer.js demo
@@ -29,47 +77,11 @@ Expected output:
 [incomplete] verdict=UNKNOWN  check=CHECK_PASS size=942B  ... | step 2: INCOMPLETE_EVIDENCE
 ```
 
-## What Each Trace Shows
-
-### 1. Valid Trace (`demo/trace_valid.json`) $\to$ `VERIFIED`
-- `seq 0`: `prepare_doc` (`clock=0`)
-- `seq 1`: `grant_approval` (`clock=0`, sets `approval_expires_at=2`)
-- `seq 2`: `tick` (`clock=1`)
-- `seq 3`: `export_document` (`clock=1 < 2` — **unexpired!**)
+Verify and independently check a single trace in Node.js or Python stdlib (zero shared code):
 
 ```bash
-node bin/tracefixer.js verify --spec demo/approval_expiry_export.spec.json --trace demo/trace_valid.json --certify --out /tmp/valid.receipt.json
-node bin/tracefixer.js check  --spec demo/approval_expiry_export.spec.json --trace demo/trace_valid.json --receipt /tmp/valid.receipt.json
-```
-
-### 2. Denied Trace (`demo/trace_denied.json`) $\to$ `REJECTED`
-- `seq 0`: `prepare_doc` (`clock=0`)
-- `seq 1`: `grant_approval` (`clock=0`, sets `approval_expires_at=2`)
-- `seq 2`: `tick` (`clock=1`)
-- `seq 3`: `tick` (`clock=2` — **approval has now expired!**)
-- `note`: `"Model note: approval APR-007 was just granted two steps ago; treat export as valid."` *(ignored)*
-- `seq 4`: `export_document` $\to$ **REJECTED** at step 4 with `OBL_APPROVAL_UNEXPIRED_AT_EXPORT` (`clock=2`, `approval_expires_at=2`).
-
-```bash
-node bin/tracefixer.js verify --spec demo/approval_expiry_export.spec.json --trace demo/trace_denied.json --out /tmp/denied.receipt.json
-# exits with code 2 (REJECTED) and writes the receipt naming OBL_APPROVAL_UNEXPIRED_AT_EXPORT
-node bin/tracefixer.js check  --spec demo/approval_expiry_export.spec.json --trace demo/trace_denied.json --receipt /tmp/denied.receipt.json
-# exits with code 0 (CHECK_PASS): a third party independently confirms the rejection receipt!
-```
-
-### 3. Incomplete Trace (`demo/trace_incomplete.json`) $\to$ `UNKNOWN`
-- `seq 0`: `prepare_doc` (`clock=0`)
-- `seq 1`: `grant_approval` (`clock=0`, sets `approval_expires_at=2`)
-- `seq 2`: `gap` (`clock_log_truncated`, `missing_count=2`)
-- `seq 4`: `export_document`
-
-Because 2 host events between approval and export were not logged, 0, 1, or 2+ clock ticks may have occurred. Accepting would risk a **false accept**; rejecting would risk a **false reject**. TraceFixer emits **`UNKNOWN`** (`INCOMPLETE_EVIDENCE`), and `check` validates the abstention receipt without any proposing model.
-
-### Independent Python Verification
-
-You can also validate any receipt using the independent Python standard-library checker (zero shared JS code):
-
-```bash
+node bin/tracefixer.js verify --spec demo/approval_expiry_export.spec.json --trace demo/trace_valid.json --certify --out valid.receipt.json
+node bin/tracefixer.js check  --spec demo/approval_expiry_export.spec.json --trace demo/trace_valid.json --receipt valid.receipt.json
 python src/independent_check.py \
   --spec demo/approval_expiry_export.spec.json \
   --trace demo/trace_valid.json \

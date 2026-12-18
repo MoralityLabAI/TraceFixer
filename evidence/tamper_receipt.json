@@ -1,7 +1,7 @@
 {
   "schema": "tracefixer-tamper-receipt-v0.1",
-  "total_tests": 19,
-  "passed_tests": 19,
+  "total_tests": 22,
+  "passed_tests": 22,
   "all_passed": true,
   "tests": [
     {
@@ -144,6 +144,32 @@
       "python_good_exit": 0,
       "python_forged_code": "VERDICT_MISMATCH",
       "python_spec_code": "SPEC_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T20_sandboxed_tool_rejects_unissued_and_replayed_tickets",
+      "category": "bitagent_gate",
+      "passed": true,
+      "fake_threw": true,
+      "mutated_order_threw": true,
+      "replay_threw": true
+    },
+    {
+      "id": "T21_bitagent_gate_blocks_unsafe_exports_on_disk",
+      "category": "bitagent_gate",
+      "passed": true,
+      "wrong_dest": "OBL_APPROVAL_DEST_MATCH",
+      "edited_doc": "OBL_APPROVAL_DOC_DIGEST_MATCH",
+      "missing_ev": "MISSING_EVIDENCE",
+      "retry_ok": true
+    },
+    {
+      "id": "T22_narrow_zk_receipt_non_disclosure_and_verification",
+      "category": "zk_receipt",
+      "passed": true,
+      "zero_disclosure": true,
+      "proof_sha256_ok": true,
+      "pknt_cli_available": true,
+      "cryptographic_verified": true
     }
   ]
 }

@@ -168,10 +168,20 @@ function verifyTrace(spec, trace, options = {}) {
 
   const stateInvariants = spec.obligations.filter((o) => o.kind === "state_invariant");
   const actionPreconds = new Map();
+  const actionAllowlists = new Map();
+  const actionBindings = new Map();
+  const allBindings = spec.obligations.filter((o) => o.kind === "evidence_binding");
+  const bindingValues = new Map(allBindings.map((o) => [o.id, null]));
   for (const o of spec.obligations) {
     if (o.kind === "action_precondition") {
       if (!actionPreconds.has(o.action)) actionPreconds.set(o.action, []);
       actionPreconds.get(o.action).push(o);
+    } else if (o.kind === "evidence_in_allowlist") {
+      if (!actionAllowlists.has(o.action)) actionAllowlists.set(o.action, []);
+      actionAllowlists.get(o.action).push(o);
+    } else if (o.kind === "evidence_binding") {
+      if (!actionBindings.has(o.action)) actionBindings.set(o.action, []);
+      actionBindings.get(o.action).push(o);
     }
   }
   const requiredEvents = spec.obligations.filter((o) => o.kind === "required_event");
@@ -358,6 +368,58 @@ function verifyTrace(spec, trace, options = {}) {
       }
     }
 
+    // Check host allowlist evidence obligations (e.g., trusted destination registry)
+    for (const obl of actionAllowlists.get(actionDef.name) || []) {
+      if (!hasValidEvidence(ev.evidence, obl.field)) {
+        return unknown("MISSING_EVIDENCE", {
+          step_index: checkedSteps,
+          seq: ev.seq,
+          code: "MISSING_EVIDENCE",
+          detail: `Missing evidence field "${obl.field}" required by ${obl.id}.`,
+        });
+      }
+      const val = ev.evidence[obl.field];
+      const allowed = spec[obl.allowlist_key] || [];
+      if (!allowed.includes(val)) {
+        return reject("OBLIGATION_VIOLATED", {
+          step_index: checkedSteps,
+          seq: ev.seq,
+          action: actionDef.name,
+          obligation_id: obl.id,
+          kind: "evidence_in_allowlist",
+          expr: null,
+          pre_state: stateObj,
+          detail: `${obl.description} (observed ${obl.field}="${val}").`,
+        });
+      }
+    }
+
+    // Check cross-event evidence binding obligations (doc_id, doc_sha256, destination_id, approval_id)
+    for (const obl of actionBindings.get(actionDef.name) || []) {
+      if (!hasValidEvidence(ev.evidence, obl.field)) {
+        return unknown("MISSING_EVIDENCE", {
+          step_index: checkedSteps,
+          seq: ev.seq,
+          code: "MISSING_EVIDENCE",
+          detail: `Missing evidence field "${obl.field}" required by ${obl.id}.`,
+        });
+      }
+      const expectedBound = bindingValues.get(obl.id);
+      const observedVal = ev.evidence[obl.field];
+      if (expectedBound === null || observedVal !== expectedBound) {
+        return reject("OBLIGATION_VIOLATED", {
+          step_index: checkedSteps,
+          seq: ev.seq,
+          action: actionDef.name,
+          obligation_id: obl.id,
+          kind: "evidence_binding",
+          expr: null,
+          pre_state: stateObj,
+          detail: `${obl.description} (expected ${JSON.stringify(expectedBound)}, observed ${JSON.stringify(observedVal)}).`,
+        });
+      }
+    }
+
     const nextObj = dsl.env(spec, nextVec);
 
     // If trace/proposer provided claimed_state_after, verify exact match
@@ -383,6 +445,15 @@ function verifyTrace(spec, trace, options = {}) {
     expectedSeq++;
     checkedSteps++;
     actionCounts.set(actionDef.name, (actionCounts.get(actionDef.name) || 0) + 1);
+
+    // Update tracked evidence bindings after a verified step commits
+    for (const obl of allBindings) {
+      if ((obl.clear_on_actions || []).includes(actionDef.name)) {
+        bindingValues.set(obl.id, null);
+      } else if (obl.source_actions.includes(actionDef.name)) {
+        bindingValues.set(obl.id, isPlainObject(ev.evidence) ? ev.evidence[obl.source_field] ?? null : null);
+      }
+    }
 
     // Check post-step state invariants in declared order
     for (const inv of stateInvariants) {

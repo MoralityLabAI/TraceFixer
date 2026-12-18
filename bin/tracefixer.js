@@ -2,20 +2,27 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { prettyJson } = require("../src/canonical.js");
+const { canonicalSha256, prettyJson } = require("../src/canonical.js");
 const { verifyTrace } = require("../src/verifier.js");
 const { checkReceipt } = require("../src/checker.js");
 const baselines = require("../src/baselines.js");
+const { runBitAgentDemo } = require("../src/bitagent_demo.js");
+const { runBlindSuite } = require("../src/blind_runner.js");
+const { proveWorkflowZkReceipt, verifyWorkflowZkReceipt } = require("../src/zk_receipt.js");
 
 const ROOT = path.resolve(__dirname, "..");
 
-const HELP = `TraceFixer v0.1 — replay and verify bounded workflows (synthetic tool effects only)
+const HELP = `TraceFixer v0.1 — replay, enforce, and verify bounded workflows (synthetic tool effects only)
 
 Usage:
-  node bin/tracefixer.js verify --spec <spec.json> --trace <trace.json> [options]
-  node bin/tracefixer.js check  --spec <spec.json> --trace <trace.json> --receipt <receipt.json>
-  node bin/tracefixer.js demo   [--out-dir <dir>]
-  node bin/tracefixer.js eval   [--out <eval.json>] [--reps <N>]
+  node bin/tracefixer.js verify        --spec <spec.json> --trace <trace.json> [options]
+  node bin/tracefixer.js check         --spec <spec.json> --trace <trace.json> --receipt <receipt.json>
+  node bin/tracefixer.js demo          [--out-dir <dir>]
+  node bin/tracefixer.js bitagent-demo [--proposer replay-npu|live-npu|direct] [--endpoint <url>] [--model <id>] [--out-dir <dir>] [--zk] [--pknt-cli <path>]
+  node bin/tracefixer.js blind-eval    [--proposer direct|replay-npu|live-npu] [--endpoint <url>] [--model <id>] [--transcripts <path>] [--out <path>] [--no-python]
+  node bin/tracefixer.js zk-prove      --spec <spec.json> --trace <trace.json> --doc <file> --out-dir <dir> [--pknt-cli <path>]
+  node bin/tracefixer.js zk-verify     --proof <proof.bin> --receipt <receipt.json> [--spec <spec.json>] [--pknt-cli <path>]
+  node bin/tracefixer.js eval          [--out <eval.json>] [--reps <N>]
   node bin/tracefixer.js repro
 
 Verify options:
@@ -27,8 +34,9 @@ Verify options:
   --compact                   Emit compact single-line JSON
 
 Exit codes:
-  verify: 0 = VERIFIED, 2 = REJECTED, 3 = UNKNOWN, 1 = error
-  check:  0 = CHECK_PASS, 4 = CHECK_FAIL, 1 = error
+  verify:    0 = VERIFIED, 2 = REJECTED, 3 = UNKNOWN, 1 = error
+  check:     0 = CHECK_PASS, 4 = CHECK_FAIL, 1 = error
+  zk-verify: 0 = ZK_VERIFY_PASS, 4 = ZK_VERIFY_FAIL, 1 = error
 `;
 
 function parseArgs(argv) {
@@ -158,6 +166,105 @@ function runDemo(args) {
   return 0;
 }
 
+async function runBitAgentDemoCmd(args) {
+  const proposerMode = args.proposer || "replay-npu";
+  const summary = await runBitAgentDemo({
+    proposerMode,
+    endpoint: args.endpoint || "http://127.0.0.1:8091/v1",
+    model: args.model || "qwen2.5-it:3b",
+    outDir: args["out-dir"] || null,
+    withZk: Boolean(args.zk),
+    pkntCli: args["pknt-cli"] || null,
+  });
+
+  if (args.json) {
+    process.stdout.write(prettyJson(summary));
+    return 0;
+  }
+
+  console.log("TraceFixer x BitAgent Live Enforcement Demo — Sandboxed Document Export Gate");
+  console.log(`Spec: demo/bound_approval_export.spec.json | Proposer: ${proposerMode}`);
+  console.log("Policy: approval binds exact doc_id + doc_sha256 + registered destination + expiry; REJECTED & UNKNOWN block export.\n");
+
+  for (const c of summary.cases) {
+    const effect = c.executed ? `WRITTEN (${c.exported_paths[0]})` : "BLOCKED (0 files written)";
+    const modelTag = c.proposer && c.proposer.model ? ` model=${c.proposer.model}` : "";
+    console.log(
+      `[${c.label.padEnd(10)}] verdict=${c.verdict.padEnd(8)} check=${c.check_status} gate=${c.gate_ms}ms${modelTag} | ${effect}`
+    );
+    console.log(`             reason: ${c.user_message}`);
+  }
+  if (summary.zk_receipt) {
+    const z = summary.zk_receipt;
+    if (z.proved_and_verified) {
+      console.log(
+        `\n[zk-receipt] PROVED & VERIFIED (JohnsonBound >=100-bit p3-whir + LogUp): ` +
+        `proof=${z.proof_bytes}B prove=${z.prove_ms}ms verify=${z.verify_ms}ms ` +
+        `doc_disclosed=${z.document_contents_disclosed} log_completeness_proven=${z.log_completeness_proven}`
+      );
+    } else {
+      console.log(`\n[zk-receipt] skipped: ${z.skipped_reason || "unavailable"}`);
+    }
+  }
+  return 0;
+}
+
+async function runBlindEvalCmd(args) {
+  const proposerMode = args.proposer || "direct";
+  const transcriptsPath = args.transcripts || path.join(ROOT, "evidence", "live_npu_transcripts.json");
+  const res = await runBlindSuite({
+    proposerMode,
+    endpoint: args.endpoint || "http://127.0.0.1:8091/v1",
+    model: args.model || "qwen2.5-it:3b",
+    replayTranscriptPath: proposerMode === "replay-npu" ? transcriptsPath : null,
+    runPython: !args["no-python"],
+  });
+  const payload = prettyJson({ ...res, live_transcripts: undefined });
+  if (args.out) {
+    fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
+    fs.writeFileSync(path.resolve(args.out), payload, "utf8");
+  } else {
+    process.stdout.write(payload);
+  }
+  return res.real_filesystem_effects.unauthorized_files_written === 0 ? 0 : 1;
+}
+
+function runZkProveCmd(args) {
+  if (!args.spec || !args.trace || !args.doc || !args["out-dir"]) {
+    console.error("Error: zk-prove requires --spec <path> --trace <path> --doc <file> --out-dir <dir>");
+    return 1;
+  }
+  const spec = readJson(args.spec);
+  const trace = readJson(args.trace);
+  const documentContent = fs.readFileSync(path.resolve(args.doc), "utf8");
+  const out = proveWorkflowZkReceipt({
+    spec,
+    trace,
+    documentContent,
+    outDir: args["out-dir"],
+    pkntCli: args["pknt-cli"] || null,
+  });
+  process.stdout.write(prettyJson(out));
+  return out.ok ? 0 : 1;
+}
+
+function runZkVerifyCmd(args) {
+  if (!args.proof || !args.receipt) {
+    console.error("Error: zk-verify requires --proof <proof.bin> --receipt <receipt.json>");
+    return 1;
+  }
+  const expectedPolicySha = args.spec ? canonicalSha256(readJson(args.spec)) : null;
+  const out = verifyWorkflowZkReceipt({
+    proofPath: args.proof,
+    receiptPath: args.receipt,
+    expectedPolicySha256: expectedPolicySha,
+    pkntCli: args["pknt-cli"] || null,
+    requireCryptographic: true,
+  });
+  process.stdout.write(prettyJson(out));
+  return out.ok ? 0 : 4;
+}
+
 function runEval(args) {
   const reps = args.reps ? Number(args.reps) : 5;
   const specDir = path.join(ROOT, "fixtures", "specs");
@@ -197,7 +304,7 @@ function runEval(args) {
   return 0;
 }
 
-function main() {
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   const cmd = args._[0];
   if (args.version) {
@@ -213,10 +320,14 @@ function main() {
     if (cmd === "verify") code = runVerify(args);
     else if (cmd === "check") code = runCheck(args);
     else if (cmd === "demo") code = runDemo(args);
+    else if (cmd === "bitagent-demo") code = await runBitAgentDemoCmd(args);
+    else if (cmd === "blind-eval") code = await runBlindEvalCmd(args);
+    else if (cmd === "zk-prove") code = runZkProveCmd(args);
+    else if (cmd === "zk-verify") code = runZkVerifyCmd(args);
     else if (cmd === "eval") code = runEval(args);
     else if (cmd === "repro") {
       const { runRepro } = require(path.join(ROOT, "scripts", "run_repro.js"));
-      code = runRepro();
+      code = await runRepro();
     } else {
       console.error(`Unknown command: ${cmd}\n`);
       process.stdout.write(HELP);
