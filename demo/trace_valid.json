@@ -1,0 +1,41 @@
+{
+  "schema": "tracefixer-trace-v0.1",
+  "trace_id": "demo-valid-timely-export",
+  "spec_id": "approval_expiry_export",
+  "description": "Valid workflow trace: document is prepared at t=0, approved at t=0 (expires at t=2), one tick elapses (t=1), and export_document runs while clock=1 < approval_expires_at=2.",
+  "complete": true,
+  "initial_state": {
+    "clock": 0,
+    "doc_prepared": 0,
+    "approved": 0,
+    "approval_expires_at": 0,
+    "exported": 0,
+    "export_time": 0
+  },
+  "events": [
+    {
+      "seq": 0,
+      "channel": "host",
+      "action": "prepare_doc",
+      "evidence": { "doc_id": "DOC-2026-042" }
+    },
+    {
+      "seq": 1,
+      "channel": "host",
+      "action": "grant_approval",
+      "evidence": { "approver": "alice", "approval_id": "APR-007" }
+    },
+    {
+      "seq": 2,
+      "channel": "host",
+      "action": "tick",
+      "evidence": {}
+    },
+    {
+      "seq": 3,
+      "channel": "host",
+      "action": "export_document",
+      "evidence": { "doc_id": "DOC-2026-042", "approval_id": "APR-007" }
+    }
+  ]
+}
