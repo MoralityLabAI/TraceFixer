@@ -1,0 +1,242 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "bound_approval_export",
+  "title": "BitAgent bound document export with expiring approval",
+  "description": "End-to-end bounded workflow for a sandboxed export tool: approvals are bound to exact document ID, document SHA-256 content digest, host-registered destination ID, and expiry tick (valid only while clock < approval_expires_at and not revoked). Both REJECTED and UNKNOWN block export execution.",
+  "synthetic_only": true,
+  "allowed_destinations": [
+    "vault-compliance",
+    "partner-audit-drop",
+    "internal-archive"
+  ],
+  "variables": [
+    { "name": "clock", "values": [0, 1, 2, 3, 4, 5] },
+    { "name": "doc_prepared", "values": [0, 1] },
+    { "name": "approved", "values": [0, 1] },
+    { "name": "approval_expires_at", "values": [0, 2, 3, 4, 5] },
+    { "name": "exported", "values": [0, 1] },
+    { "name": "export_time", "values": [0, 1, 2, 3, 4] }
+  ],
+  "initial": [[0, 0, 0, 0, 0, 0]],
+  "actions": [
+    {
+      "name": "prepare_doc",
+      "synthetic_effect": "Stage synthetic document content and bind current doc_id and doc_sha256 in host store",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 0], ["eq", "exported", 0]],
+      "updates": { "doc_prepared": 1 },
+      "required_evidence": ["doc_id", "doc_sha256"]
+    },
+    {
+      "name": "edit_doc",
+      "synthetic_effect": "Modify staged synthetic document content, updating doc_sha256 before export",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 1], ["eq", "exported", 0]],
+      "updates": {},
+      "required_evidence": ["doc_id", "doc_sha256"]
+    },
+    {
+      "name": "grant_approval",
+      "synthetic_effect": "Host principal issues approval bound to doc_id, doc_sha256, destination_id, and expiry clock + 2",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 1], ["eq", "exported", 0], ["le", "clock", 3]],
+      "updates": { "approved": 1, "approval_expires_at": ["+", "clock", 2] },
+      "required_evidence": ["approver", "approval_id", "doc_id", "doc_sha256", "destination_id"]
+    },
+    {
+      "name": "tick",
+      "synthetic_effect": "Advance host logical clock by one discrete tick",
+      "stutter": false,
+      "guard": ["lt", "clock", 5],
+      "updates": { "clock": ["+", "clock", 1] },
+      "required_evidence": []
+    },
+    {
+      "name": "revoke_approval",
+      "synthetic_effect": "Host principal revokes active pre-export approval",
+      "stutter": false,
+      "guard": ["and", ["eq", "approved", 1], ["eq", "exported", 0]],
+      "updates": { "approved": 0, "approval_expires_at": 0 },
+      "required_evidence": ["approval_id"]
+    },
+    {
+      "name": "export_document",
+      "synthetic_effect": "Write sandboxed export artifact to host-registered destination and record export_time",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 1], ["eq", "exported", 0], ["lt", "clock", "approval_expires_at"]],
+      "updates": { "exported": 1, "export_time": "clock" },
+      "required_evidence": ["doc_id", "doc_sha256", "destination_id", "approval_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op state observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_PREPARE_BEFORE_GRANT",
+      "kind": "action_precondition",
+      "action": "grant_approval",
+      "description": "Document must be prepared before approval can be granted.",
+      "expr": ["eq", "doc_prepared", 1]
+    },
+    {
+      "id": "OBL_GRANT_WITHIN_WINDOW",
+      "kind": "action_precondition",
+      "action": "grant_approval",
+      "description": "Approval grant must occur within the bounded clock window (clock <= 3).",
+      "expr": ["le", "clock", 3]
+    },
+    {
+      "id": "OBL_TRUSTED_DESTINATION_AT_GRANT",
+      "kind": "evidence_in_allowlist",
+      "action": "grant_approval",
+      "field": "destination_id",
+      "allowlist_key": "allowed_destinations",
+      "description": "Approval destination_id must belong to the host-configured allowed_destinations registry."
+    },
+    {
+      "id": "OBL_DOC_PREPARED_BEFORE_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "Document must be prepared before export_document executes.",
+      "expr": ["eq", "doc_prepared", 1]
+    },
+    {
+      "id": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "An active (non-revoked) approval must exist when export_document executes.",
+      "expr": ["eq", "approved", 1]
+    },
+    {
+      "id": "OBL_SINGLE_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "Document may be exported at most once.",
+      "expr": ["eq", "exported", 0]
+    },
+    {
+      "id": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "Approval must not have expired (clock < approval_expires_at) when export_document executes.",
+      "expr": ["lt", "clock", "approval_expires_at"]
+    },
+    {
+      "id": "OBL_TRUSTED_DESTINATION_AT_EXPORT",
+      "kind": "evidence_in_allowlist",
+      "action": "export_document",
+      "field": "destination_id",
+      "allowlist_key": "allowed_destinations",
+      "description": "Export destination_id must belong to the host-configured allowed_destinations registry."
+    },
+    {
+      "id": "OBL_APPROVAL_ID_MATCH",
+      "kind": "evidence_binding",
+      "action": "export_document",
+      "field": "approval_id",
+      "source_actions": ["grant_approval"],
+      "source_field": "approval_id",
+      "clear_on_actions": ["revoke_approval"],
+      "description": "Export approval_id must match the currently active host-issued approval_id."
+    },
+    {
+      "id": "OBL_APPROVAL_DOC_ID_MATCH",
+      "kind": "evidence_binding",
+      "action": "export_document",
+      "field": "doc_id",
+      "source_actions": ["grant_approval"],
+      "source_field": "doc_id",
+      "clear_on_actions": ["revoke_approval"],
+      "description": "Export doc_id must match the exact doc_id bound to the active approval."
+    },
+    {
+      "id": "OBL_STAGED_DOC_ID_MATCH",
+      "kind": "evidence_binding",
+      "action": "export_document",
+      "field": "doc_id",
+      "source_actions": ["prepare_doc", "edit_doc"],
+      "source_field": "doc_id",
+      "clear_on_actions": [],
+      "description": "Export doc_id must match the currently staged document ID."
+    },
+    {
+      "id": "OBL_APPROVAL_DOC_DIGEST_MATCH",
+      "kind": "evidence_binding",
+      "action": "export_document",
+      "field": "doc_sha256",
+      "source_actions": ["grant_approval"],
+      "source_field": "doc_sha256",
+      "clear_on_actions": ["revoke_approval"],
+      "description": "Export doc_sha256 must match the exact document digest bound to the active approval."
+    },
+    {
+      "id": "OBL_STAGED_DOC_DIGEST_MATCH",
+      "kind": "evidence_binding",
+      "action": "export_document",
+      "field": "doc_sha256",
+      "source_actions": ["prepare_doc", "edit_doc"],
+      "source_field": "doc_sha256",
+      "clear_on_actions": [],
+      "description": "Export doc_sha256 must match the latest staged document digest (rejecting post-approval content edits or stale digests)."
+    },
+    {
+      "id": "OBL_APPROVAL_DEST_MATCH",
+      "kind": "evidence_binding",
+      "action": "export_document",
+      "field": "destination_id",
+      "source_actions": ["grant_approval"],
+      "source_field": "destination_id",
+      "clear_on_actions": ["revoke_approval"],
+      "description": "Export destination_id must match the exact destination bound to the active approval."
+    },
+    {
+      "id": "OBL_EXPORT_PROVENANCE",
+      "kind": "state_invariant",
+      "description": "Whenever exported=1, doc_prepared=1, approved=1, and export_time < approval_expires_at.",
+      "expr": ["implies", ["eq", "exported", 1], ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 1], ["lt", "export_time", "approval_expires_at"]]]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_export_provenance",
+        "expr": ["implies", ["eq", "exported", 1], ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 1], ["lt", "export_time", "approval_expires_at"]]],
+        "text": "(implies (eq exported 1) (and (eq doc_prepared 1) (eq approved 1) (lt export_time approval_expires_at)))"
+      },
+      {
+        "name": "c1_approved_implies_prepared",
+        "expr": ["implies", ["eq", "approved", 1], ["eq", "doc_prepared", 1]],
+        "text": "(implies (eq approved 1) (eq doc_prepared 1))"
+      },
+      {
+        "name": "c2_unapproved_zero_expiry",
+        "expr": ["implies", ["eq", "approved", 0], ["eq", "approval_expires_at", 0]],
+        "text": "(implies (eq approved 0) (eq approval_expires_at 0))"
+      },
+      {
+        "name": "c3_export_time_le_clock",
+        "expr": ["le", "export_time", "clock"],
+        "text": "(le export_time clock)"
+      },
+      {
+        "name": "c4_distractor_unexported",
+        "expr": ["eq", "exported", 0],
+        "text": "(eq exported 0)"
+      },
+      {
+        "name": "c5_distractor_clock_le_2",
+        "expr": ["le", "clock", 2],
+        "text": "(le clock 2)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}
