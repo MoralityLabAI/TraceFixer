@@ -1,0 +1,163 @@
+{
+  "schema": "tracefixer-vt07-consolidation-v0.1",
+  "vt07_tasks_manifest_sha256": "2192082d7323fec2fe8f380a31ebfd6f21168fa0f93ed6cc7f502619b03899e4",
+  "task_count": 176,
+  "parity_with_orig_engine_houdini_cardinality": 176,
+  "selected_symbolic_solver": "houdini_cardinality",
+  "budget_ms": 50,
+  "controls": [
+    {
+      "name": "cardinality_witness_reuse",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "valid_rate": 1,
+          "unsat_count": 40,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 1.7637,
+          "median_ms": 1.5909
+        },
+        "dev": {
+          "tasks": 64,
+          "valid_rate": 1,
+          "unsat_count": 32,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 4.928,
+          "median_ms": 4.9149
+        },
+        "test": {
+          "tasks": 32,
+          "valid_rate": 1,
+          "unsat_count": 16,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 1.349,
+          "median_ms": 1.361
+        }
+      }
+    },
+    {
+      "name": "branching_witness_reuse",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "valid_rate": 1,
+          "unsat_count": 40,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 0.8253,
+          "median_ms": 0.9248
+        },
+        "dev": {
+          "tasks": 64,
+          "valid_rate": 1,
+          "unsat_count": 32,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 5.9116,
+          "median_ms": 5.3509
+        },
+        "test": {
+          "tasks": 32,
+          "valid_rate": 1,
+          "unsat_count": 16,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 0.4037,
+          "median_ms": 0.379
+        }
+      }
+    },
+    {
+      "name": "houdini_cardinality",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "valid_rate": 1,
+          "unsat_count": 40,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 0.8744,
+          "median_ms": 0.8048
+        },
+        "dev": {
+          "tasks": 64,
+          "valid_rate": 1,
+          "unsat_count": 32,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 4.517,
+          "median_ms": 4.6238
+        },
+        "test": {
+          "tasks": 32,
+          "valid_rate": 1,
+          "unsat_count": 16,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 0.5939,
+          "median_ms": 0.4484
+        }
+      }
+    },
+    {
+      "name": "houdini_branching",
+      "splits": {
+        "train": {
+          "tasks": 80,
+          "valid_rate": 1,
+          "unsat_count": 40,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 0.6984,
+          "median_ms": 0.6878
+        },
+        "dev": {
+          "tasks": 64,
+          "valid_rate": 1,
+          "unsat_count": 32,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 5.5558,
+          "median_ms": 4.3926
+        },
+        "test": {
+          "tasks": 32,
+          "valid_rate": 1,
+          "unsat_count": 16,
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 0.4734,
+          "median_ms": 0.341
+        }
+      }
+    }
+  ],
+  "reused_negative_learned_ordering_evidence": {
+    "note": "Reused without re-training (no training, GPU, or paid calls).",
+    "vt07_exact_controls_report": {
+      "path": "research/veil_trace_07/heterogeneous/exact-controls-report.md",
+      "sha256_lf": "067b5f0ae6f88fb3c6f1a3b8358b80037a4c3289d83ce6ec2a78d46543a67bcc",
+      "best_exact": "houdini_cardinality",
+      "dev_family_balanced_median_ms": 2.999
+    },
+    "vt07_trm_176": {
+      "path": "research/veil_trace_07/heterogeneous/trm-results.json",
+      "sha256_lf": "41c589323f38a4861c571ee31af3c0b21e443b41c3192d5486814402c6979bf5",
+      "time_gate_passed": false,
+      "seed_dev_family_balanced_ms": {
+        "17": 3.5678,
+        "43": 2.9529,
+        "101": 2.5998
+      }
+    },
+    "vt07_trm_816_extended": {
+      "path": "research/veil_trace_07/heterogeneous/trm-extended-results.json",
+      "sha256_lf": "05ccaf889de6f4a3817a96f1e90ee49d659ab93fc76509ca377283a25d4b2ff6",
+      "time_gate_passed": false,
+      "seed_dev_family_balanced_ms": {
+        "17": 3.8301,
+        "43": 3.2062,
+        "101": 2.9165
+      }
+    },
+    "vt06_policy_receipt": {
+      "path": "research/veil_trace_06/policy_receipt.json",
+      "sha256_lf": "1eb51370844960f9095444bc3d1cf38fa120709daaa50697673b33c8b24418a6"
+    },
+    "vt04_receipt": {
+      "path": "research/veil_trace_04/receipt.json",
+      "sha256_lf": "375038ead78ba60fa147b77fd7f36394a2cbff9634d3e631e9efc16eddc08d98"
+    }
+  }
+}

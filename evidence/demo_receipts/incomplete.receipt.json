@@ -1,0 +1,28 @@
+{
+  "schema": "tracefixer-receipt-v0.1",
+  "verdict": "UNKNOWN",
+  "reason": "INCOMPLETE_EVIDENCE",
+  "spec_id": "approval_expiry_export",
+  "spec_sha256": "4f90fe66b9fbd6c76d70d828101f30810d458c749a51f5b921e62b59b30472d9",
+  "trace_id": "demo-incomplete-clock-gap",
+  "trace_sha256": "3df0d96d5de889e6dc61914d31381add2e9f1c5ca154ba1a6da0d5ec3b968b24",
+  "checked_steps": 2,
+  "total_host_events": 4,
+  "ignored_note_events": 0,
+  "budget": {
+    "max_steps": 1000,
+    "max_solver_checks": 100000,
+    "budget_ms": 250
+  },
+  "final_state": null,
+  "final_state_sha256": null,
+  "first_violation": null,
+  "unknown_detail": {
+    "step_index": 2,
+    "seq": 2,
+    "code": "INCOMPLETE_EVIDENCE",
+    "detail": "Unobserved host log gap (clock_log_truncated, missing_count=2) at step 2; exact state after gap is undecidable."
+  },
+  "certificate": null,
+  "receipt_sha256": "ab4817b3e33cfde48912b5079f81733efcb03b05a0a88da73d66bf92ade8aacd"
+}

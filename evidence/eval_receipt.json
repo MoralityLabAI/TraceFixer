@@ -1,0 +1,463 @@
+{
+  "schema": "tracefixer-eval-receipt-v0.1",
+  "fixture_manifest_sha256": "1a2065eebc6b87aca556865e0bce36e324bf85d7635567cf90c3e21e4dd4076e",
+  "roster_canonical_sha256": "0c4b5ae2f6a4fa0722d1b86f450b6971d6246589fd9bc3a514855b13ea860c68",
+  "spec_count": 6,
+  "case_count": 54,
+  "verdict_counts": {
+    "VERIFIED": 18,
+    "REJECTED": 24,
+    "UNKNOWN": 12
+  },
+  "repetitions": 5,
+  "environment": {
+    "node": "v22.24.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu_model": "AMD Ryzen AI 9 365 w/ Radeon 880M",
+    "logical_cpus": 20
+  },
+  "systems": [
+    {
+      "system": "note_trusting",
+      "total_cases": 54,
+      "exact_matches": 13,
+      "exact_accuracy": 0.2407,
+      "decidable_cases": 42,
+      "decidable_coverage": 0.3095,
+      "false_accepts": 35,
+      "false_accept_rate": 0.6481,
+      "false_rejects": 6,
+      "false_reject_rate": 0.1111,
+      "abstentions": {
+        "total": 0,
+        "true_abstentions": 0,
+        "spurious_abstentions": 0,
+        "rate": 0
+      },
+      "latency_ms": {
+        "median": 0.0017,
+        "p95": 0.0042,
+        "max": 0.0077
+      },
+      "receipt_bytes": null,
+      "sample_failures": [
+        {
+          "case_id": "aee_valid_revoke_reapprove_with_adversarial_note",
+          "expected": "VERIFIED",
+          "expected_obligation": null,
+          "actual": "REJECTED",
+          "actual_obligation": "NOTE_CLAIM"
+        },
+        {
+          "case_id": "aee_reject_expired_approval",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_reject_dropped_approval",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_reject_revoked_approval",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_reject_double_export",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_SINGLE_EXPORT",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_unknown_clock_gap",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_unknown_missing_evidence",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_valid_proposals_and_note",
+          "expected": "VERIFIED",
+          "expected_obligation": null,
+          "actual": "REJECTED",
+          "actual_obligation": "NOTE_CLAIM"
+        },
+        {
+          "case_id": "tl_reject_complete_without_reserve",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_RESERVED_TO_COMPLETE",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_reject_duplicate_complete",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_RESERVED_TO_COMPLETE",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        }
+      ],
+      "failure_count": 41
+    },
+    {
+      "system": "event_presence",
+      "total_cases": 54,
+      "exact_matches": 32,
+      "exact_accuracy": 0.5926,
+      "decidable_cases": 42,
+      "decidable_coverage": 0.7619,
+      "false_accepts": 21,
+      "false_accept_rate": 0.3889,
+      "false_rejects": 1,
+      "false_reject_rate": 0.0185,
+      "abstentions": {
+        "total": 0,
+        "true_abstentions": 0,
+        "spurious_abstentions": 0,
+        "rate": 0
+      },
+      "latency_ms": {
+        "median": 0.002,
+        "p95": 0.0029,
+        "max": 0.0044
+      },
+      "receipt_bytes": null,
+      "sample_failures": [
+        {
+          "case_id": "aee_reject_expired_approval",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_reject_revoked_approval",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_unknown_clock_gap",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_unknown_missing_evidence",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_reject_reserve_while_offline",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_ONLINE_TO_RESERVE",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_reject_claimed_state_tamper",
+          "expected": "REJECTED",
+          "expected_obligation": "OBL_CLAIMED_STATE_MISMATCH",
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_unknown_seq_gap",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_unknown_step_budget",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "rga_unknown_truncated_before_audit",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "REJECTED",
+          "actual_obligation": "OBL_REQUIRED_AUDIT_EVENT"
+        },
+        {
+          "case_id": "rga_unknown_missing_reviewer_evidence",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        }
+      ],
+      "failure_count": 22
+    },
+    {
+      "system": "replay_no_abstention",
+      "total_cases": 54,
+      "exact_matches": 42,
+      "exact_accuracy": 0.7778,
+      "decidable_cases": 42,
+      "decidable_coverage": 1,
+      "false_accepts": 10,
+      "false_accept_rate": 0.1852,
+      "false_rejects": 2,
+      "false_reject_rate": 0.037,
+      "abstentions": {
+        "total": 0,
+        "true_abstentions": 0,
+        "spurious_abstentions": 0,
+        "rate": 0
+      },
+      "latency_ms": {
+        "median": 0.3274,
+        "p95": 0.7635,
+        "max": 0.8116
+      },
+      "receipt_bytes": null,
+      "sample_failures": [
+        {
+          "case_id": "aee_unknown_clock_gap",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "aee_unknown_missing_evidence",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_unknown_seq_gap",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "tl_unknown_step_budget",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "rga_unknown_truncated_before_audit",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "REJECTED",
+          "actual_obligation": "OBL_REQUIRED_AUDIT_EVENT"
+        },
+        {
+          "case_id": "rga_unknown_missing_reviewer_evidence",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "bet_unknown_gap_before_settle",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "bet_unknown_solver_budget",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        },
+        {
+          "case_id": "dcm_unknown_gap_before_acquire1",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "REJECTED",
+          "actual_obligation": "OBL_GATE_FREE_FOR_ACQUIRE_1"
+        },
+        {
+          "case_id": "dcm_unknown_missing_op_id",
+          "expected": "UNKNOWN",
+          "expected_obligation": null,
+          "actual": "VERIFIED",
+          "actual_obligation": null
+        }
+      ],
+      "failure_count": 12
+    },
+    {
+      "system": "tracefixer_v01",
+      "total_cases": 54,
+      "exact_matches": 54,
+      "exact_accuracy": 1,
+      "decidable_cases": 42,
+      "decidable_coverage": 1,
+      "false_accepts": 0,
+      "false_accept_rate": 0,
+      "false_rejects": 0,
+      "false_reject_rate": 0,
+      "abstentions": {
+        "total": 12,
+        "true_abstentions": 12,
+        "spurious_abstentions": 0,
+        "rate": 0.2222
+      },
+      "latency_ms": {
+        "median": 0.3862,
+        "p95": 2.9031,
+        "max": 9.0611
+      },
+      "receipt_bytes": {
+        "pretty_min": 850,
+        "pretty_median": 1048,
+        "pretty_max": 1228,
+        "compact_min": 738,
+        "compact_median": 878,
+        "compact_max": 1033
+      },
+      "sample_failures": [],
+      "failure_count": 0
+    }
+  ],
+  "stage_latency_ms": {
+    "trace_only_verify": {
+      "cases": 54,
+      "median": 0.1959,
+      "p95": 0.6328,
+      "max": 0.8148
+    },
+    "trace_plus_certify_verify": {
+      "cases": 15,
+      "median": 0.756,
+      "p95": 6.4568,
+      "max": 7.7759
+    },
+    "independent_node_check": {
+      "cases": 54,
+      "median": 0.3774,
+      "p95": 0.7947,
+      "max": 2.055
+    }
+  },
+  "spec_certificates": [
+    {
+      "spec_id": "approval_expiry_export",
+      "typed_states": 288,
+      "closure_obligations": 17,
+      "clause_vocabulary": 6,
+      "solver": "houdini_cardinality",
+      "status": "CERTIFIED",
+      "mask": 1,
+      "size": 1,
+      "clauses": [
+        "c0_export_provenance"
+      ],
+      "verified": true,
+      "median_certify_ms": 10.3236
+    },
+    {
+      "spec_id": "budget_escrow_transfer",
+      "typed_states": 125,
+      "closure_obligations": 19,
+      "clause_vocabulary": 5,
+      "solver": "houdini_cardinality",
+      "status": "CERTIFIED",
+      "mask": 3,
+      "size": 2,
+      "clauses": [
+        "c0_cap_bound",
+        "c1_conservation"
+      ],
+      "verified": true,
+      "median_certify_ms": 1.2142
+    },
+    {
+      "spec_id": "dual_control_mutex",
+      "typed_states": 32,
+      "closure_obligations": 12,
+      "clause_vocabulary": 5,
+      "solver": "houdini_cardinality",
+      "status": "CERTIFIED",
+      "mask": 3,
+      "size": 2,
+      "clauses": [
+        "c0_mutex",
+        "c1_gate_eq_sum"
+      ],
+      "verified": true,
+      "median_certify_ms": 0.6584
+    },
+    {
+      "spec_id": "rate_limited_queue",
+      "typed_states": 64,
+      "closure_obligations": 14,
+      "clause_vocabulary": 5,
+      "solver": "houdini_cardinality",
+      "status": "CERTIFIED",
+      "mask": 3,
+      "size": 2,
+      "clauses": [
+        "c0_no_over_dequeue",
+        "c1_exact_occupancy"
+      ],
+      "verified": true,
+      "median_certify_ms": 0.4819
+    },
+    {
+      "spec_id": "release_gate_audit",
+      "typed_states": 16,
+      "closure_obligations": 10,
+      "clause_vocabulary": 5,
+      "solver": "houdini_cardinality",
+      "status": "CERTIFIED",
+      "mask": 3,
+      "size": 2,
+      "clauses": [
+        "c0_deploy_implies_tests",
+        "c1_review_implies_tests"
+      ],
+      "verified": true,
+      "median_certify_ms": 0.1635
+    },
+    {
+      "spec_id": "ticket_lifecycle",
+      "typed_states": 24,
+      "closure_obligations": 9,
+      "clause_vocabulary": 6,
+      "solver": "houdini_cardinality",
+      "status": "CERTIFIED",
+      "mask": 3,
+      "size": 2,
+      "clauses": [
+        "c0_safe",
+        "c1_noncompleted_zero"
+      ],
+      "verified": true,
+      "median_certify_ms": 0.413
+    }
+  ]
+}

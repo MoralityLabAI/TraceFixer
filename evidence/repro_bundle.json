@@ -1,0 +1,86 @@
+{
+  "schema": "tracefixer-repro-bundle-v0.1",
+  "base_commit": "65e48984806d06a31a84fe334aaeaf221f214091",
+  "fixture_freeze_commit": "44099ddc6d3aab408588ff7c8c37599eccf37215",
+  "one_command_repro": "node scripts/run_repro.js",
+  "aliases": [
+    "npm test",
+    "node bin/tracefixer.js repro"
+  ],
+  "dependencies": {
+    "npm_packages": 0,
+    "python_third_party_packages": 0,
+    "network_required": false,
+    "gpu_required": false,
+    "model_training": false
+  },
+  "recorded_environment": {
+    "node": "v22.24.0",
+    "python": "Python 3.12.10",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu_model": "AMD Ryzen AI 9 365 w/ Radeon 880M",
+    "logical_cpus": 20
+  },
+  "demo_receipts": [
+    {
+      "label": "valid",
+      "path": "evidence/demo_receipts/valid.receipt.json",
+      "verdict": "VERIFIED",
+      "reason": "ALL_OBLIGATIONS_SATISFIED",
+      "check_status": "CHECK_PASS",
+      "pretty_bytes": 1109,
+      "compact_bytes": 928,
+      "receipt_sha256": "05f3dd25bcebb0c8a517d5abecece8c5303eb5e5e460acd7978d1d9cb59d5d6c"
+    },
+    {
+      "label": "denied",
+      "path": "evidence/demo_receipts/denied.receipt.json",
+      "verdict": "REJECTED",
+      "reason": "OBLIGATION_VIOLATED",
+      "check_status": "CHECK_PASS",
+      "pretty_bytes": 1228,
+      "compact_bytes": 1033,
+      "receipt_sha256": "968850bdf8971e288e22082d901be43bc5cf5b62c8304e9b2706592757e7bf03"
+    },
+    {
+      "label": "incomplete",
+      "path": "evidence/demo_receipts/incomplete.receipt.json",
+      "verdict": "UNKNOWN",
+      "reason": "INCOMPLETE_EVIDENCE",
+      "check_status": "CHECK_PASS",
+      "pretty_bytes": 942,
+      "compact_bytes": 824,
+      "receipt_sha256": "ab4817b3e33cfde48912b5079f81733efcb03b05a0a88da73d66bf92ade8aacd"
+    }
+  ],
+  "deterministic_file_sha256_lf": {
+    "package.json": "b15189e9fc9690f449758ce27c46d995e532a09bd975c545751b9e2f8a4601a3",
+    "bin/tracefixer.js": "444f4c38a7fce47a4f0130a884a898507200ffd5dc2e2a8675e648f355a7a0d4",
+    "src/canonical.js": "0f5e6a4e8a3d3094c0927b17e160fe1112197bab593ff8839923db893b4df423",
+    "src/dsl.js": "b9f40772fcb464a061d222eca094db979e6a62ac9d9e6a0b3b93d9bba3479add",
+    "src/verifier.js": "2a97ddf6752d499d9c51b71fac225740e6ae8a8530295d22a4decb20046508c1",
+    "src/checker.js": "ed92a177e2f02fce738e176827298c3f97656de1b0ea436fcdefc07905d7c45d",
+    "src/baselines.js": "1044085cd9afc097aabf8403c6cdaac98d5fb752c51eae334e2b9e68a10b0a79",
+    "src/independent_check.py": "f2473f71647a9dd2588dab5b0e6c871af3d88c604cf0e80a2eeeccd2761a5766",
+    "tests/run_tests.js": "6a23c98e7579aa3a75ed65fde3e1030b6563654e27778a52e6c2e4086fd13eb8",
+    "scripts/run_repro.js": "b7d7ad5b896a62e6c9f054526c39e19370cb6795b3b11f3d6ec00ee0d8968d8e",
+    "scripts/generate_evidence.js": "48efa419faf91263431848394ffb505d1ff67882fc7d2288b03bd44b2da316d3",
+    "demo/approval_expiry_export.spec.json": "6d70b3d45b1db936f600f5519d84b76edf2cc95689aee27d9facc0f353a0a231",
+    "demo/trace_valid.json": "d309d970ad7c3c0d0d3e9db45e471df5fa03faea96c8351e13d4ec66dd39522b",
+    "demo/trace_denied.json": "f81d73afee3b42c3ab1d046a58017f2a403a1bf653cb275204167e3052e4262d",
+    "demo/trace_incomplete.json": "1f66b2dcc7dfb88828e39eb8c56449edf8df5e79af96458f57246a2f31ebefcf",
+    "fixtures/manifest.json": "1a2065eebc6b87aca556865e0bce36e324bf85d7635567cf90c3e21e4dd4076e",
+    "fixtures/cases/roster.json": "e05af34533f1e802fbb57445f64ce123eae986eb3cf9fbd8097b5a0bc529f029",
+    "fixtures/specs/approval_expiry_export.json": "6d70b3d45b1db936f600f5519d84b76edf2cc95689aee27d9facc0f353a0a231",
+    "fixtures/specs/budget_escrow_transfer.json": "ea565a052991294eb49c36b5e97b9f341340a829de20cb02031d27037ae940cb",
+    "fixtures/specs/dual_control_mutex.json": "0ee93affbdfc12867f92dc95e7d2a5338e6443b202b60d87820e2e98a6ba81bb",
+    "fixtures/specs/rate_limited_queue.json": "9b4b6c9f64d2ae717b01874cdf907130e9f3aa2f7363dd7e1521b46ac8df009b",
+    "fixtures/specs/release_gate_audit.json": "4948e81de7a606813788fe02e6096be9ccc58472eea998f9323dfa1e02bfcb1b",
+    "fixtures/specs/ticket_lifecycle.json": "836e02dcb0727fd7bdf202e353174e2a8a5cf5de5ae86139e598400422e1524a",
+    "evidence/demo_receipts/valid.receipt.json": "681aab9901941d94ba511a5015ea8932e5b111486cc5b91031b9e9b9872a5b6c",
+    "evidence/demo_receipts/denied.receipt.json": "fc80a1cac933b39d9bf8902e94cd74fd79d9bd739723a20b88e68a801f58468e",
+    "evidence/demo_receipts/incomplete.receipt.json": "3ce3eefac2fe9fca2d28cf8eea38b9e27eee24112059c1c6870e239b6c7ddefe",
+    "evidence/tamper_receipt.json": "6d60c87eb274d9905f4b53876b03d800266c37a08c867348082bd9dd7c0fb0ff"
+  }
+}
