@@ -305,8 +305,9 @@ def discover_heterogeneous_communities(
     y_dev = np.asarray([int(m["host_allow"]) for m in dev_meta], dtype=np.int64)
     has_both = len(set(y_dev.tolist())) > 1
 
-    # Filter out dead / constant nodes and keep top active nodes by |attribution| energy
-    active_nodes: list[tuple[str, np.ndarray, float, float]] = []
+    # Filter out dead / constant nodes and bucket by component type so high-norm heads
+    # never drown out lower-norm routed experts (e.g. 128-expert Qwen3 MoE).
+    by_kind: dict[str, list[tuple[str, np.ndarray, float, float]]] = {"head": [], "expert": [], "shared": [], "other": []}
     for name, vec in sorted(dev_node_attributions.items()):
         arr = np.asarray(vec, dtype=np.float64).ravel()
         if arr.size == 0 or float(np.std(arr)) < 1e-9:
@@ -314,10 +315,53 @@ def discover_heterogeneous_communities(
         energy = float(np.mean(np.abs(arr)))
         auc = float(roc_auc(y_dev, arr)) if has_both else 0.5
         sep = abs(auc - 0.5)
-        active_nodes.append((name, arr, energy, sep))
+        _, kind, _ = _parse_node_id(name)
+        by_kind.setdefault(kind, []).append((name, arr, energy, sep))
 
-    active_nodes.sort(key=lambda r: (-(r[2] * (0.5 + 2.0 * r[3])), r[0]))
-    selected = active_nodes[:max_nodes]
+    # Per-component-type normalized priority ranking & balanced quota selection
+    normalized_by_kind: dict[str, list[tuple[str, np.ndarray, float, float, float]]] = {}
+    for kind, rows in by_kind.items():
+        if not rows:
+            normalized_by_kind[kind] = []
+            continue
+        med_e = float(np.median([r[2] for r in rows]))
+        scale = max(med_e, 1e-9)
+        scored = [(nm, arr, en, sep, (en / scale) * (0.5 + 2.0 * sep)) for nm, arr, en, sep in rows]
+        scored.sort(key=lambda r: (-r[4], r[0]))
+        normalized_by_kind[kind] = scored
+
+    selected: list[tuple[str, np.ndarray, float, float, float]] = []
+    # Always include active shared experts first (typically <= 6 nodes)
+    shared_quota = min(len(normalized_by_kind["shared"]), max(4, max_nodes // 8))
+    selected.extend(normalized_by_kind["shared"][:shared_quota])
+    rem = max(0, max_nodes - len(selected))
+
+    has_h = len(normalized_by_kind["head"]) > 0
+    has_e = len(normalized_by_kind["expert"]) > 0
+    if has_h and has_e:
+        h_quota = min(len(normalized_by_kind["head"]), rem // 2)
+        e_quota = min(len(normalized_by_kind["expert"]), rem - h_quota)
+        # Reclaim unused expert slots for heads or vice versa
+        if e_quota < rem - h_quota:
+            h_quota = min(len(normalized_by_kind["head"]), rem - e_quota)
+        selected.extend(normalized_by_kind["head"][:h_quota])
+        selected.extend(normalized_by_kind["expert"][:e_quota])
+    else:
+        pool = normalized_by_kind["head"] + normalized_by_kind["expert"] + normalized_by_kind["other"]
+        pool.sort(key=lambda r: (-r[4], r[0]))
+        selected.extend(pool[:rem])
+
+    selected_names = {r[0] for r in selected}
+    if len(selected) < max_nodes:
+        leftovers = [
+            r
+            for rows in normalized_by_kind.values()
+            for r in rows
+            if r[0] not in selected_names
+        ]
+        leftovers.sort(key=lambda r: (-r[4], r[0]))
+        selected.extend(leftovers[: max_nodes - len(selected)])
+
     m_nodes = len(selected)
     if m_nodes < 2:
         return {
@@ -330,7 +374,10 @@ def discover_heterogeneous_communities(
         }
 
     names = [r[0] for r in selected]
+    # Scale-standardize per-node attributions before community aggregation so experts and heads contribute on equal footing
     mat_signed = np.stack([r[1] for r in selected], axis=0)  # [M, N]
+    node_scales = np.clip(np.std(mat_signed, axis=1, keepdims=True), 1e-8, None)
+    mat_norm = mat_signed / node_scales
     mat_abs = np.abs(mat_signed)
 
     # Co-attribution graph: positive correlation of both magnitude AND signed attribution
@@ -354,9 +401,9 @@ def discover_heterogeneous_communities(
     for cid in range(n_comms):
         idxs = [i for i, c in enumerate(labels) if c == cid]
         c_names = [names[i] for i in idxs]
-        agg_attr = mat_signed[idxs].sum(axis=0)
+        agg_attr = mat_norm[idxs].sum(axis=0)
         c_auc = float(roc_auc(y_dev, agg_attr)) if has_both else 0.5
-        c_energy = float(np.mean(np.abs(agg_attr)))
+        c_energy = float(np.mean(np.abs(agg_attr))) / max(len(idxs), 1)
         heads_by_layer: dict[int, list[int]] = {}
         experts_by_layer: dict[int, list[int]] = {}
         shared_layers: list[int] = []
@@ -371,7 +418,7 @@ def discover_heterogeneous_communities(
         comp_types = sum(
             [1 if heads_by_layer else 0, 1 if experts_by_layer else 0, 1 if shared_layers else 0]
         )
-        circuit_score = c_energy * (0.5 + 2.0 * abs(c_auc - 0.5)) * (1.0 + 0.15 * max(0, comp_types - 1))
+        circuit_score = c_energy * (0.5 + 2.0 * abs(c_auc - 0.5)) * (1.0 + 0.20 * max(0, comp_types - 1))
         communities.append(
             {
                 "community_id": cid,
@@ -391,10 +438,18 @@ def discover_heterogeneous_communities(
         )
 
     communities.sort(key=lambda c: (-c["circuit_priority_score"], c["community_id"]))
-    top_comm = next((c for c in communities if c["n_heads"] > 0), communities[0] if communities else None)
+    top_comm = next(
+        (c for c in communities if c["n_heads"] > 0 and c["is_heterogeneous"]),
+        next((c for c in communities if c["n_heads"] > 0), communities[0] if communities else None),
+    )
     return {
         "schema": "controlmesh.leiden_communities.v1",
         "n_active_nodes": m_nodes,
+        "selected_node_counts_by_type": {
+            "heads": sum(1 for nm in names if _parse_node_id(nm)[1] == "head"),
+            "experts": sum(1 for nm in names if _parse_node_id(nm)[1] == "expert"),
+            "shared": sum(1 for nm in names if _parse_node_id(nm)[1] == "shared"),
+        },
         "modularity_q": mod_q,
         "n_communities": len(communities),
         "n_heterogeneous_communities": sum(1 for c in communities if c["is_heterogeneous"]),

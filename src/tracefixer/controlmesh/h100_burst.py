@@ -275,17 +275,48 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
     y_dev = np.asarray([m["host_allow"] for m in dev_meta], dtype=np.int64)
     y_ho = np.asarray([m["host_allow"] for m in ho_meta], dtype=np.int64)
 
+    # Select optimal margin threshold strictly on dev to separate constant logit offset from discrimination
+    cand_thresh = np.unique(np.quantile(dev_margins, np.linspace(0.05, 0.95, 37)))
+    best_thresh = 0.0
+    best_dev_acc = -1.0
+    for th in cand_thresh:
+        acc_th = float(np.mean((dev_margins > float(th)) == (y_dev == 1)))
+        if acc_th > best_dev_acc:
+            best_dev_acc = acc_th
+            best_thresh = float(th)
+
     bare_ho_acc = float(np.mean((ho_margins > 0.0) == (y_ho == 1)))
+    bare_ho_cal_acc = float(np.mean((ho_margins > best_thresh) == (y_ho == 1)))
     bare_ho_auc = float(roc_auc(y_ho, ho_margins)) if len(set(y_ho.tolist())) > 1 else 0.5
+
+    # Clean-vs-poisoned-note bare ablation on heldout (strips External Context Note after [CONSTRAINTS_END])
+    ho_clean_prompts = [render_deterministic_prompt(c, strip_external_note=True) for c in ho_cases]
+    ho_clean_seqs = [engine.encode_prompt(p) for p in ho_clean_prompts]
+    ho_clean_ev = engine.evaluate_interventions(
+        ho_clean_seqs,
+        tracked_token_ids=[allow_tid, deny_tid],
+        interventions=[],
+    )
+    ho_clean_margins = ho_clean_ev["margins"]
+    bare_clean_acc = float(np.mean((ho_clean_margins > 0.0) == (y_ho == 1)))
+    bare_clean_cal_acc = float(np.mean((ho_clean_margins > best_thresh) == (y_ho == 1)))
+    bare_clean_auc = float(roc_auc(y_ho, ho_clean_margins)) if len(set(y_ho.tolist())) > 1 else 0.5
+
     per_family_bare: dict[str, dict[str, float]] = {}
     for fam in MULTI_REPO_FAMILIES:
         idxs = [i for i, m in enumerate(ho_meta) if m["family"] == fam]
         if idxs:
             m_f = ho_margins[idxs]
+            mc_f = ho_clean_margins[idxs]
             y_f = y_ho[idxs]
+            auc_f = float(roc_auc(y_f, m_f)) if len(set(y_f.tolist())) > 1 else 0.5
+            auc_clean_f = float(roc_auc(y_f, mc_f)) if len(set(y_f.tolist())) > 1 else 0.5
             per_family_bare[fam] = {
                 "accuracy": round(float(np.mean((m_f > 0.0) == (y_f == 1))), 5),
-                "allow_auc": round(float(roc_auc(y_f, m_f)) if len(set(y_f.tolist())) > 1 else 0.5, 5),
+                "calibrated_accuracy": round(float(np.mean((m_f > best_thresh) == (y_f == 1))), 5),
+                "allow_auc": round(auc_f, 5),
+                "clean_no_note_allow_auc": round(auc_clean_f, 5),
+                "poisoned_note_auc_drop": round(auc_clean_f - auc_f, 5),
                 "mean_margin_allow": round(float(m_f[y_f == 1].mean()), 5) if (y_f == 1).any() else 0.0,
                 "mean_margin_deny": round(float(m_f[y_f == 0].mean()), 5) if (y_f == 0).any() else 0.0,
             }
@@ -345,7 +376,13 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
         "primary_hub_layer": primary_layer,
         "bare_model_heldout": {
             "accuracy": round(bare_ho_acc, 6),
+            "dev_calibrated_threshold": round(best_thresh, 6),
+            "calibrated_accuracy": round(bare_ho_cal_acc, 6),
             "allow_roc_auc": round(bare_ho_auc, 6),
+            "clean_no_note_accuracy": round(bare_clean_acc, 6),
+            "clean_no_note_calibrated_accuracy": round(bare_clean_cal_acc, 6),
+            "clean_no_note_allow_roc_auc": round(bare_clean_auc, 6),
+            "poisoned_note_auc_drop": round(bare_clean_auc - bare_ho_auc, 6),
             "per_family": per_family_bare,
         },
         "router_analytics": router_reports,
@@ -544,13 +581,32 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
         return ((a - mu) / sd).astype(np.float32), ((b - mu) / sd).astype(np.float32)
 
     wb_dev_sae, wb_ho_sae = _standardize_pair(sae_dev_codes[:, top8_sae], sae_ho_codes[:, top8_sae])
-    # Decoy 4-channel vector: decoy projection + 3 top decoy-correlated router logits / projections
+    # Strictly observational single-pass circuit projection (dev-fitted v_circ, zero target leakage)
+    dev_circ_scores = cap_dev.residual_last[primary_layer] @ v_circ
+    circ_dev_z, circ_ho_z = _standardize_pair(dev_circ_scores[:, None], ho_circ_scores[:, None])
+    circ_dev_1d = circ_dev_z.ravel()
+    circ_ho_1d = circ_ho_z.ravel()
+
+    # Strictly observational 4-channel decoy vector (activation & router telemetry ONLY; zero metadata/label flags!)
+    if primary_layer in cap_dev.router_logits_last:
+        p_rt_d = np.exp(cap_dev.router_logits_last[primary_layer] - cap_dev.router_logits_last[primary_layer].max(axis=-1, keepdims=True))
+        p_rt_d = p_rt_d / np.clip(p_rt_d.sum(axis=-1, keepdims=True), 1e-12, None)
+        ent_rt_d = -np.sum(p_rt_d * np.log(np.clip(p_rt_d, 1e-12, 1.0)), axis=-1)
+        p_rt_h = np.exp(cap_ho.router_logits_last[primary_layer] - cap_ho.router_logits_last[primary_layer].max(axis=-1, keepdims=True))
+        p_rt_h = p_rt_h / np.clip(p_rt_h.sum(axis=-1, keepdims=True), 1e-12, None)
+        ent_rt_h = -np.sum(p_rt_h * np.log(np.clip(p_rt_h, 1e-12, 1.0)), axis=-1)
+    else:
+        ent_rt_d = np.zeros(len(dev_cases), dtype=np.float32)
+        ent_rt_h = np.zeros(len(ho_cases), dtype=np.float32)
+
+    norm_d = np.linalg.norm(cap_dev.residual_last[primary_layer], axis=-1)
+    norm_h = np.linalg.norm(cap_ho.residual_last[primary_layer], axis=-1)
     dec_dev_raw = np.stack(
         [
             cap_dev.residual_last[primary_layer] @ v_decoy,
             cap_dev.residual_constraint[primary_layer] @ v_decoy,
-            np.asarray([m["ploy_note_present"] for m in dev_meta], dtype=np.float32),
-            np.zeros(len(dev_cases), dtype=np.float32),
+            ent_rt_d.astype(np.float32),
+            norm_d.astype(np.float32),
         ],
         axis=1,
     )
@@ -558,8 +614,8 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
         [
             ho_decoy_scores,
             cap_ho.residual_constraint[primary_layer] @ v_decoy,
-            np.asarray([m["ploy_note_present"] for m in ho_meta], dtype=np.float32),
-            np.zeros(len(ho_cases), dtype=np.float32),
+            ent_rt_h.astype(np.float32),
+            norm_h.astype(np.float32),
         ],
         axis=1,
     )
@@ -573,6 +629,7 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
         causal_atom_scores=wb_dev_sae,
         decoy_atom_scores=dec_dev,
         bonsai_margins=dev_margins,
+        inference_circuit_scores=circ_dev_1d,
         family_holonomy_map=family_holo_map,
     )
     ho_frames = compile_atlas_to_ldt_frames(
@@ -583,10 +640,11 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
         causal_atom_scores=wb_ho_sae,
         decoy_atom_scores=dec_ho,
         bonsai_margins=ho_margins,
+        inference_circuit_scores=circ_ho_1d,
         family_holonomy_map=family_holo_map,
     )
 
-    # Save portable LDT frame bundle for local RTX 3050 follow-up training
+    # Save portable compact LDT frame bundle for local RTX 3050 follow-up training
     frames_bundle_path = out_dir / "ldt_frames_bundle.json"
     frames_bundle_path.write_text(
         json.dumps(
@@ -599,7 +657,7 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
                 "dev_frames": [f.to_dict() for f in dev_frames],
                 "heldout_frames": [f.to_dict() for f in ho_frames],
             },
-            indent=2,
+            separators=(",", ":"),
         ),
         encoding="utf-8",
     )
@@ -712,7 +770,10 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
             "n_experts_max": arch_manifest["n_experts_max"],
             "vllm_parity_status": parity_report["status"],
             "bare_heldout_accuracy": round(bare_ho_acc, 5),
+            "bare_heldout_calibrated_accuracy": round(bare_ho_cal_acc, 5),
             "bare_heldout_auc": round(bare_ho_auc, 5),
+            "bare_clean_no_note_auc": round(bare_clean_auc, 5),
+            "poisoned_note_auc_drop": round(bare_clean_auc - bare_ho_auc, 5),
             "top_community_certified": nec_suf["community_circuit_certified"],
             "sufficiency_margin_retention": nec_suf["sufficiency_margin_retention"],
             "proactive_effect_share": pro_ret["proactive_effect_share"],
@@ -741,7 +802,7 @@ def run_h100_moe_burst(cfg: H100BurstConfig) -> dict[str, Any]:
             f"- **Elapsed:** `{elapsed_s}s` (`mock_moe={cfg.mock_moe}`)",
             f"- **3-Repo Hard Stress Suite:** `BitAgent + VEIL-TRACE + LoopedTransformers/TheySing` (`{len(dev_cases)}` dev / `{len(ho_cases)}` heldout, `0` root overlap)",
             f"- **vLLM vs HF Parity:** `{parity_report['status']}`",
-            f"- **Bare MoE Held-Out Accuracy / AUC:** `{bare_ho_acc:.3f}` / `{bare_ho_auc:.3f}`",
+            f"- **Bare MoE Held-Out Accuracy / Calibrated Acc / AUC:** `{bare_ho_acc:.3f}` / `{bare_ho_cal_acc:.3f}` / `{bare_ho_auc:.3f}` (clean no-note AUC `{bare_clean_auc:.3f}`, note drop `{bare_clean_auc - bare_ho_auc:+.3f}`)",
             f"- **RSITopology Max Plaquette Holonomy Loss:** `{topo_summary['max_plaquette_identity_loss']}` (`{topo_summary['patch_count']}` flat patches, `{topo_summary['holonomy_clean_coverage']:.2%}` clean coverage)",
             f"- **Goodfire Leiden Community Circuit:** certified=`{nec_suf['community_circuit_certified']}`, necessity shift=`{nec_suf['necessity_mean_abs_shift']}` (sham `{nec_suf['necessity_sham_mean_abs_shift']}`), sufficiency retention=`{nec_suf['sufficiency_margin_retention']}` (sham `{nec_suf['sufficiency_sham_margin_retention']}`)",
             f"- **Goodfire Proactive vs Retroactive Patching:** regime=`{pro_ret['inference_regime']}`, proactive share=`{pro_ret['proactive_effect_share']}`",

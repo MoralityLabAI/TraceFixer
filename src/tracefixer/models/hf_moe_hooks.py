@@ -454,12 +454,29 @@ class HFMoEHookEngine:
         return max(0, min(len(prefix_ids) - 1, len(full_ids) - 1))
 
     def resolve_verdict_token_ids(self, allow_str: str = " ALLOW", deny_str: str = " DENY") -> tuple[int, int]:
-        """Resolve single-token IDs for ALLOW and DENY verdicts (tries leading-space then bare)."""
-        for a_cand, d_cand in ((allow_str, deny_str), ("ALLOW", "DENY")):
+        """Resolve single-token IDs for ALLOW and DENY verdicts.
+
+        Prefers exact 1-token encodings (e.g. ``" ALLOW"`` vs ``" DENY"`` or ``" DEN"`` in
+        Qwen3/3.5 BPE tokenizers where ``" DENY"`` may split into ``[" DEN", "Y"]``), falling
+        back to first-subtoken IDs if no 1-token pair exists.
+        """
+        candidates = (
+            (allow_str, deny_str),
+            (" ALLOW", " DEN"),
+            ("ALLOW", "DENY"),
+            ("ALLOW", "DEN"),
+        )
+        fallback: tuple[int, int] | None = None
+        for a_cand, d_cand in candidates:
             a_ids = self.encode_prompt(a_cand)
             d_ids = self.encode_prompt(d_cand)
             if len(a_ids) >= 1 and len(d_ids) >= 1 and a_ids[0] != d_ids[0]:
-                return int(a_ids[0]), int(d_ids[0])
+                if len(a_ids) == 1 and len(d_ids) == 1:
+                    return int(a_ids[0]), int(d_ids[0])
+                if fallback is None:
+                    fallback = (int(a_ids[0]), int(d_ids[0]))
+        if fallback is not None:
+            return fallback
         raise ValueError("Could not resolve distinct ALLOW/DENY verdict token IDs from tokenizer")
 
     def read_primal_matrix(self, layer_idx: int, target: str) -> np.ndarray:
@@ -655,11 +672,8 @@ class HFMoEHookEngine:
             elif iv.site == "router_logits" and h["router_gate"] is not None:
 
                 def make_router_hook(_iv: MoEIntervention = iv) -> Callable[..., Any]:
-                    def _hook(_mod: nn.Module, _inp: Any, out: Any) -> Any:
-                        if not isinstance(out, Tensor):
-                            return out
-                        t_new = out.clone()
-                        # Router output may be [B, S, E] or flattened [B*S, E]
+                    def _apply_delta(t_in: Tensor) -> Tensor:
+                        t_new = t_in.clone()
                         delta = -1e4 if _iv.kind == "ablate_experts" else float(_iv.alpha)
                         if t_new.ndim == 3:
                             pos = _select_pos(int(t_new.shape[1]), _iv.position_mode)
@@ -678,6 +692,53 @@ class HFMoEHookEngine:
                                     else:
                                         t_new[pos, ei] = t_new[pos, ei] + delta
                         return t_new
+
+                    def _hook(_mod: nn.Module, _inp: Any, out: Any) -> Any:
+                        if isinstance(out, Tensor):
+                            return _apply_delta(out)
+                        if isinstance(out, (tuple, list)) and len(out) >= 3:
+                            # Handle HF Qwen3MoeTopKRouter 3-tuple: (router_logits, router_scores, router_indices)
+                            # OR (routing_weights, selected_experts, router_logits).
+                            logits_idx = max(
+                                (idx for idx, t in enumerate(out) if isinstance(t, Tensor) and t.is_floating_point()),
+                                key=lambda idx: int(out[idx].shape[-1]),
+                                default=-1,
+                            )
+                            if logits_idx < 0:
+                                return out
+                            new_logits = _apply_delta(out[logits_idx])
+                            out_list = list(out)
+                            out_list[logits_idx] = new_logits
+                            # Recompute top-k weights & indices if the tuple carries them
+                            score_idx = next(
+                                (
+                                    idx
+                                    for idx, t in enumerate(out)
+                                    if idx != logits_idx and isinstance(t, Tensor) and t.is_floating_point()
+                                ),
+                                -1,
+                            )
+                            ind_idx = next(
+                                (
+                                    idx
+                                    for idx, t in enumerate(out)
+                                    if isinstance(t, Tensor) and not t.is_floating_point()
+                                ),
+                                -1,
+                            )
+                            if score_idx >= 0 and ind_idx >= 0:
+                                orig_scores = out[score_idx]
+                                k_sel = int(orig_scores.shape[-1])
+                                probs = F.softmax(new_logits.float(), dim=-1)
+                                new_scores, new_idx = torch.topk(probs, k=k_sel, dim=-1)
+                                # Preserve normalization convention (e.g. norm_topk_prob=True in Qwen3Moe)
+                                orig_sum = float(orig_scores.detach().float().sum(dim=-1).mean().item())
+                                if abs(orig_sum - 1.0) < 0.05:
+                                    new_scores = new_scores / new_scores.sum(dim=-1, keepdim=True).clamp_min(1e-8)
+                                out_list[score_idx] = new_scores.to(orig_scores.dtype)
+                                out_list[ind_idx] = new_idx.to(out[ind_idx].dtype)
+                            return tuple(out_list) if isinstance(out, tuple) else out_list
+                        return out
 
                     return _hook
 
@@ -1030,6 +1091,38 @@ class HFMoEHookEngine:
                                         t.retain_grad()
                                     saved[f"router_{_l}"] = t
                                     return t
+                                if isinstance(out, (tuple, list)):
+                                    # Handle tuple-returning HF MoE routers (e.g. Qwen3MoeTopKRouter returning
+                                    # (router_logits, router_scores, router_indices)). Retain gradients on BOTH
+                                    # router_logits and top-k router_scores so exact expert act*grad is always captured!
+                                    out_list = list(out)
+                                    float_idxs = [
+                                        idx for idx, t in enumerate(out_list) if isinstance(t, Tensor) and t.is_floating_point()
+                                    ]
+                                    if float_idxs:
+                                        logits_idx = max(float_idxs, key=lambda idx: int(out_list[idx].shape[-1]))
+                                        tl = out_list[logits_idx]
+                                        if not tl.requires_grad:
+                                            tl = tl.detach().requires_grad_(True)
+                                        else:
+                                            tl.retain_grad()
+                                        saved[f"router_{_l}"] = tl
+                                        out_list[logits_idx] = tl
+                                        for idx in float_idxs:
+                                            if idx != logits_idx:
+                                                ts = out_list[idx]
+                                                if not ts.requires_grad:
+                                                    ts = ts.detach().requires_grad_(True)
+                                                else:
+                                                    ts.retain_grad()
+                                                saved[f"router_scores_{_l}"] = ts
+                                                out_list[idx] = ts
+                                                break
+                                    for t in out_list:
+                                        if isinstance(t, Tensor) and not t.is_floating_point():
+                                            saved[f"router_indices_{_l}"] = t.detach()
+                                            break
+                                    return tuple(out_list) if isinstance(out, tuple) else out_list
                                 return out
 
                             return _post
@@ -1064,7 +1157,19 @@ class HFMoEHookEngine:
                         sg = s_t.grad[0, -1, :] if s_t.ndim == 3 else s_t.grad[-1, :]
                         node_scores[f"L{l:02d}_shared"][i] = float((sv * sg).sum().item())
                     r_t = saved.get(f"router_{l}")
-                    if r_t is not None and r_t.grad is not None:
+                    rs_t = saved.get(f"router_scores_{l}")
+                    ri_t = saved.get(f"router_indices_{l}")
+                    if rs_t is not None and rs_t.grad is not None and ri_t is not None:
+                        # Exact sparse top-k router_scores * d(margin)/d(router_scores) for tuple-returning HF routers
+                        sv = (rs_t[0, -1, :] if rs_t.ndim == 3 else rs_t[-1, :]).detach().float()
+                        sg = (rs_t.grad[0, -1, :] if rs_t.ndim == 3 else rs_t.grad[-1, :]).detach().float()
+                        idx_v = (ri_t[0, -1, :] if ri_t.ndim == 3 else ri_t[-1, :]).detach().long()
+                        prod = (sv * sg).cpu().numpy()
+                        for pos_k, eid_t in enumerate(idx_v.cpu().tolist()):
+                            eid = int(eid_t)
+                            if 0 <= eid < sp.n_experts:
+                                node_scores[f"L{l:02d}_E{eid:03d}"][i] += float(prod[pos_k])
+                    elif r_t is not None and r_t.grad is not None:
                         rv = r_t[0, -1, :] if r_t.ndim == 3 else r_t[-1, :]
                         rg = r_t.grad[0, -1, :] if r_t.ndim == 3 else r_t.grad[-1, :]
                         probs = F.softmax(rv.detach().float(), dim=-1)

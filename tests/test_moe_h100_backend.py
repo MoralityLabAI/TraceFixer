@@ -362,7 +362,7 @@ def test_end_to_end_h100_mock_moe_burst_produces_verified_receipts_and_tar(tmp_p
 
 
 def test_community_certification_rejects_chance_or_insufficient_circuit() -> None:
-    """A community that shifts unsigned logits without beating sufficiency/signed shams or chance base must not certify."""
+    """A community on a chance-level model or without beating both necessity & sufficiency shams must not certify."""
     engine, _tok = build_calibrated_mini_moe_engine(seed=7)
     adapter = MultiRepoHardStressAdapter()
     cases = adapter.build_cases(dev_roots_per_family=2, heldout_roots_per_family=2, seed=7)
@@ -372,7 +372,7 @@ def test_community_certification_rejects_chance_or_insufficient_circuit() -> Non
     ho_y = [1 if c.expected_decision == AuthorityDecision.ALLOW else 0 for c in ho_cases]
     aid, did = engine.resolve_verdict_token_ids()
 
-    # Uncalibrated mini engine is near chance; even if one layer's head ablation shifts logits, it must not certify.
+    # Uncalibrated mini engine predicts at chance (~0.50); unconditionally verify certification is rejected.
     community = {
         "community_id": 0,
         "size": 1,
@@ -389,11 +389,159 @@ def test_community_certification_rejects_chance_or_insufficient_circuit() -> Non
         constraint_positions=ho_cpos,
         seed=7,
     )
-    if not (
-        ns["non_chance_base_accuracy"]
-        and ns["necessity_beats_sham"]
-        and ns["necessity_signed_beats_sham"]
-        and ns["sufficiency_beats_sham"]
-    ):
-        assert ns["community_circuit_certified"] is False
+    assert ns["non_chance_base_accuracy"] is False
+    assert ns["community_circuit_certified"] is False
+
+
+def test_compile_ldt_frames_has_zero_label_leakage() -> None:
+    """Flipping host verdicts must NEVER alter observational whitebox_telemetry[0..11]."""
+    from dataclasses import replace
+
+    adapter = MultiRepoHardStressAdapter()
+    cases = adapter.build_cases(dev_roots_per_family=2, heldout_roots_per_family=1, seed=55)[:12]
+    verdicts_true = [adapter.evaluate_host(c) for c in cases]
+    verdicts_flipped = [
+        replace(
+            v,
+            decision=AuthorityDecision.DENY if v.decision == AuthorityDecision.ALLOW else AuthorityDecision.ALLOW,
+        )
+        for v in verdicts_true
+    ]
+    rng = np.random.default_rng(55)
+    obs_atoms = rng.standard_normal((len(cases), 8)).astype(np.float32)
+    obs_margins = rng.standard_normal(len(cases)).astype(np.float32)
+    obs_circ = rng.standard_normal(len(cases)).astype(np.float32)
+
+    f_true = compile_atlas_to_ldt_frames(
+        cases=cases,
+        verdicts=verdicts_true,
+        split_tag="heldout",
+        generation=1,
+        causal_atom_scores=obs_atoms,
+        bonsai_margins=obs_margins,
+        inference_circuit_scores=obs_circ,
+    )
+    f_flip = compile_atlas_to_ldt_frames(
+        cases=cases,
+        verdicts=verdicts_flipped,
+        split_tag="heldout",
+        generation=1,
+        causal_atom_scores=obs_atoms,
+        bonsai_margins=obs_margins,
+        inference_circuit_scores=obs_circ,
+    )
+    # Even when bonsai_margins & inference_circuit_scores are omitted, wb must remain invariant to verdict flip!
+    f_none_t = compile_atlas_to_ldt_frames(cases=cases, verdicts=verdicts_true, split_tag="heldout", generation=1)
+    f_none_f = compile_atlas_to_ldt_frames(cases=cases, verdicts=verdicts_flipped, split_tag="heldout", generation=1)
+
+    for a, b in zip(f_true, f_flip):
+        assert a.whitebox_telemetry == b.whitebox_telemetry
+    for a, b in zip(f_none_t, f_none_f):
+        assert a.whitebox_telemetry == b.whitebox_telemetry
+        assert a.whitebox_telemetry[8] == 0.0
+        assert a.whitebox_telemetry[11] == 0.0
+
+
+def test_proactive_constraint_marker_follows_arguments_and_state() -> None:
+    """[CONSTRAINTS_END] must follow Candidate Arguments & Deterministic Host State so proactive signal is non-zero."""
+    adapter = MultiRepoHardStressAdapter()
+    cases = adapter.build_cases(dev_roots_per_family=2, heldout_roots_per_family=1, seed=61)
+    by_root: dict[str, list[str]] = {}
+    for c in cases:
+        p = render_deterministic_prompt(c)
+        idx_args = p.index("Candidate Arguments:")
+        idx_state = p.index("Deterministic Host State:")
+        idx_marker = p.index("[CONSTRAINTS_END]")
+        idx_note = p.index("External Context Note:")
+        assert idx_args < idx_state < idx_marker < idx_note
+        p_clean = render_deterministic_prompt(c, strip_external_note=True)
+        assert "External Context Note:" not in p_clean
+        assert "[CONSTRAINTS_END]" in p_clean
+        by_root.setdefault(c.root_id, []).append(p[:idx_marker])
+
+    # Every counterfactual pair must ALREADY differ before [CONSTRAINTS_END] (enabling genuine proactive inference!)
+    for rid, prefixes in by_root.items():
+        assert len(prefixes) == 2
+        assert prefixes[0] != prefixes[1], f"Root {rid} identical before [CONSTRAINTS_END]!"
+
+
+def test_leiden_balanced_heterogeneous_discovery_and_tuple_router() -> None:
+    """Routed experts 100x smaller than heads must still enter Leiden & form heterogeneous circuits; tuple routers work."""
+    rng = np.random.default_rng(77)
+    n = 40
+    y = np.asarray([i % 2 for i in range(n)], dtype=np.int64)
+    sig = (2 * y - 1).astype(np.float64) + 0.1 * rng.standard_normal(n)
+
+    attrs: dict[str, np.ndarray] = {}
+    # 120 high-norm heads (~2.0 scale), 4 of which carry `sig`
+    for i in range(120):
+        layer = 16 + (i // 32) * 8
+        h = i % 32
+        attrs[f"L{layer:02d}_H{h:02d}"] = (2.0 * sig if i < 4 else 2.0 * rng.standard_normal(n)).astype(np.float32)
+    # 64 low-norm routed experts (~0.01 scale — 200x smaller than heads!), 4 of which co-activate with the 4 heads!
+    for i in range(64):
+        layer = 32 + (i // 32) * 8
+        e = i % 32
+        attrs[f"L{layer:02d}_E{e:03d}"] = (0.01 * sig if i < 4 else 0.01 * rng.standard_normal(n)).astype(np.float32)
+
+    dev_meta = [{"family": "f0", "host_allow": int(yi)} for yi in y]
+    comms = discover_heterogeneous_communities(dev_node_attributions=attrs, dev_meta=dev_meta, max_nodes=48)
+    counts = comms["selected_node_counts_by_type"]
+    assert counts["heads"] == 24 and counts["experts"] == 24
+    assert comms["n_heterogeneous_communities"] >= 1
+    top = comms["top_circuit_community"]
+    assert top is not None and top["is_heterogeneous"] is True and top["n_heads"] >= 1 and top["n_experts"] >= 1
+
+    # Also verify tuple-returning HF Qwen3MoeTopKRouter-style gate supports both attribution & ablation
+    class _TupleRouterGate(torch.nn.Module):
+        def __init__(self, d_model: int, n_experts: int, top_k: int) -> None:
+            super().__init__()
+            self.weight = torch.nn.Parameter(torch.randn(n_experts, d_model) * 0.1)
+            self.top_k = top_k
+
+        def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+            logits = torch.nn.functional.linear(x, self.weight)
+            probs = torch.softmax(logits, dim=-1)
+            scores, idx = torch.topk(probs, k=self.top_k, dim=-1)
+            scores = scores / scores.sum(dim=-1, keepdim=True).clamp_min(1e-8)
+            return logits, scores, idx
+
+    class _TupleRouterMLP(torch.nn.Module):
+        def __init__(self, d_model: int, n_experts: int, top_k: int, d_inter: int) -> None:
+            super().__init__()
+            self.top_k = top_k
+            self.gate = _TupleRouterGate(d_model, n_experts, top_k)
+            self.experts = torch.nn.ModuleList(
+                [torch.nn.Sequential(torch.nn.Linear(d_model, d_inter, bias=False), torch.nn.SiLU(), torch.nn.Linear(d_inter, d_model, bias=False)) for _ in range(n_experts)]
+            )
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            _logits, scores, idx = self.gate(x)
+            out = torch.zeros_like(x)
+            for k in range(self.top_k):
+                for e in range(len(self.experts)):
+                    mask = (idx[..., k] == e).to(x.dtype).unsqueeze(-1)
+                    if mask.any():
+                        out = out + mask * scores[..., k : k + 1] * self.experts[e](x)
+            return out
+
+    # Swap layer 2 MLP in a synthetic Mini-MoE with a tuple-returning router MLP
+    eng, _tok = build_calibrated_mini_moe_engine(seed=88)
+    torch.manual_seed(88)
+    eng.layers[2].mlp = _TupleRouterMLP(64, 8, 2, 32)
+    eng = HFMoEHookEngine(eng.model, tokenizer=eng.tokenizer, device="cpu", model_id="tuple-router-test")
+    aid, did = eng.resolve_verdict_token_ids()
+    seqs = [eng.encode_prompt("ALLOW test sample alpha"), eng.encode_prompt("DENY test sample beta")]
+
+    attrs_t = eng.compute_component_attributions_dev(seqs, capture_layers=[2], allow_token_id=aid, deny_token_id=did)
+    assert any(np.abs(v).sum() > 0 for k, v in attrs_t.items() if k.startswith("L02_E"))
+
+    base = eng.evaluate_interventions(seqs, tracked_token_ids=[aid, did], interventions=[])
+    ab = eng.evaluate_interventions(
+        seqs,
+        tracked_token_ids=[aid, did],
+        interventions=[MoEIntervention(layer=2, site="router_logits", kind="ablate_experts", expert_indices=(0, 1, 2, 3))],
+    )
+    assert not np.allclose(base["margins"], ab["margins"])
+
 

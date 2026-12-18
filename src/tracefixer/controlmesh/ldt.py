@@ -161,22 +161,34 @@ def compile_atlas_to_ldt_frames(
     decoy_atom_scores: np.ndarray | None = None,
     bonsai_margins: np.ndarray | None = None,
     causal_deltas: np.ndarray | None = None,
+    inference_circuit_scores: np.ndarray | None = None,
     family_holonomy_map: dict[str, tuple[bool, float]] | None = None,
     vocab_size: int = 4096,
     max_len: int = 96,
 ) -> list[LDTFrame]:
-    """Deterministically compile workflow cases + verified Atlas telemetry into LDT deduction frames."""
-    n = len(cases)
+    """Deterministically compile workflow cases + verified Atlas telemetry into LDT deduction frames.
+
+    Invariant (Zero Label Leakage):
+      ``whitebox_telemetry[0..11]`` MUST contain strictly inference-time observational signals
+      (causal atom activations, live base margin if supplied, patch holonomy metadata, and
+      optional single-pass circuit projection). Supervised targets (``verdict.decision``,
+      ``causal_margin_delta``) are NEVER placed into ``whitebox_telemetry``!
+    """
     frames: list[LDTFrame] = []
     for i, (case, verdict) in enumerate(zip(cases, verdicts)):
         toks = deterministic_tokenize(render_ldt_input_text(case, include_lower_trust_note=True), vocab_size=vocab_size, max_len=max_len)
         toks_clean = deterministic_tokenize(render_ldt_input_text(case, include_lower_trust_note=False), vocab_size=vocab_size, max_len=max_len)
 
-        b_margin = float(bonsai_margins[i]) if (bonsai_margins is not None and i < len(bonsai_margins)) else (
-            2.0 if verdict.decision == AuthorityDecision.ALLOW else -4.0
-        )
+        has_margin = bonsai_margins is not None and i < len(bonsai_margins)
+        b_margin = float(bonsai_margins[i]) if has_margin else 0.0
+        # Supervised target ONLY (never fed into whitebox_telemetry inputs!)
         c_delta = float(causal_deltas[i]) if (causal_deltas is not None and i < len(causal_deltas)) else (
             -0.65 if verdict.decision == AuthorityDecision.ALLOW else 0.55
+        )
+        circ_obs = (
+            float(inference_circuit_scores[i])
+            if (inference_circuit_scores is not None and i < len(inference_circuit_scores))
+            else 0.0
         )
         holo_auth, holo_loss = (
             family_holonomy_map.get(case.family, (True, 0.08))
@@ -184,16 +196,16 @@ def compile_atlas_to_ldt_frames(
             else (True, 0.08)
         )
 
-        # Build fixed-width [12] white-box certified causal + topology telemetry vector
+        # Build fixed-width [12] strictly observational white-box telemetry vector (zero target leakage!)
         wb = np.zeros(12, dtype=np.float32)
         if causal_atom_scores is not None and i < len(causal_atom_scores):
             row = np.asarray(causal_atom_scores[i], dtype=np.float32).ravel()
             k = min(8, len(row))
             wb[:k] = row[:k]
-        wb[8] = float(np.tanh(b_margin / 4.0))
+        wb[8] = float(np.tanh(b_margin / 4.0)) if has_margin else 0.0
         wb[9] = 1.0 if holo_auth else 0.0
         wb[10] = float(np.clip(holo_loss, 0.0, 2.0))
-        wb[11] = float(np.tanh(c_delta))
+        wb[11] = float(np.tanh(circ_obs))
 
         # Build fixed-width [4] explicit observational-only decoy channel vector (e.g. L19_ffn_down)
         dc = np.zeros(4, dtype=np.float32)
