@@ -1,0 +1,11 @@
+{
+  "commit": "c68f9867f668b6bd81b9a821b6f0c8c54f379ed9",
+  "files": {
+    "src/bitagent_workflow.js": "fc7e585ed714b1ce2339d2e4462f3532a1c737ae37470367ac02ba1f0677e85c",
+    "src/canonical.js": "f9bf711953214a11e0cc39b9dad9c1fd722641a64ea710a681d2ac086e9de600",
+    "src/checker.js": "ed92a177e2f02fce738e176827298c3f97656de1b0ea436fcdefc07905d7c45d",
+    "src/dsl.js": "551af668fd373cee26e41c5441a04dd29b403bb53da3df7a6f20dba893454d16",
+    "src/verifier.js": "a0650761612974e801e535b6c5feec0200a9a37a5977e7ea396b694d693ab09e",
+    "demo/bound_approval_export.spec.json": "b55a873df9d28023c17c599514bae0fbdd5f751d5d8febe4b56bf25bbcaf89d9"
+  }
+}

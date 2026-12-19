@@ -1,0 +1,21 @@
+v24.24.0
+Command: TRACEFIXER_ROOT=./TraceFixer node --test binding.test.mjs
+✔ exact reference inference, actual checked sandbox write and linked receipt (79.654148ms)
+✔ wrong model profile rejected (0.707527ms)
+✔ reply token substitution rejected (0.674688ms)
+✔ request/prompt substitution rejected (0.74251ms)
+✔ claimed proof or unknown property cannot impersonate fixture replay (0.876612ms)
+✔ valid inference cannot authorize a different destination (0.814208ms)
+✔ document change blocks the previously bound request (1.003233ms)
+✔ correct model output still requires independent human approval (1.995509ms)
+✔ revocation still blocks (2.216282ms)
+✔ request expiry checked before execution (1.369025ms)
+✔ non-export token has no effect even with approval (0.732855ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.869326
