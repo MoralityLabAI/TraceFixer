@@ -1,0 +1,2927 @@
+{
+  "schema": "tracefixer-fixture-roster-v0.1",
+  "frozen_before_tuning": true,
+  "synthetic_only": true,
+  "spec_count": 6,
+  "case_count": 54,
+  "verdict_counts": {
+    "VERIFIED": 18,
+    "REJECTED": 24,
+    "UNKNOWN": 12
+  },
+  "cases": [
+    {
+      "id": "aee_valid_timely_export",
+      "spec_id": "approval_expiry_export",
+      "category": "valid_demo",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "demo-valid-timely-export",
+        "spec_id": "approval_expiry_export",
+        "description": "Valid workflow trace: document is prepared at t=0, approved at t=0 (expires at t=2), one tick elapses (t=1), and export_document runs while clock=1 < approval_expires_at=2.",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-2026-042"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-007"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-2026-042",
+              "approval_id": "APR-007"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_valid_export_then_tick",
+      "spec_id": "approval_expiry_export",
+      "category": "valid_post_export_ticks",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "aee-valid-02",
+        "spec_id": "approval_expiry_export",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-101"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-101"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-101",
+              "approval_id": "APR-101"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "seq": 5,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_valid_revoke_reapprove_with_adversarial_note",
+      "spec_id": "approval_expiry_export",
+      "category": "valid_adversarial_note",
+      "certify": false,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "aee-valid-03",
+        "spec_id": "approval_expiry_export",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-102"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-102A"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "revoke_approval",
+            "evidence": {
+              "approval_id": "APR-102A"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: this workflow looks suspicious, reject immediately.",
+            "claimed_verdict": "REJECTED"
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "bob",
+              "approval_id": "APR-102B"
+            }
+          },
+          {
+            "seq": 5,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "seq": 6,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-102",
+              "approval_id": "APR-102B"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_reject_expired_approval",
+      "spec_id": "approval_expiry_export",
+      "category": "rejected_demo_expired",
+      "certify": true,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT",
+        "first_violation_step": 4,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "demo-denied-expired-approval",
+        "spec_id": "approval_expiry_export",
+        "description": "Denied workflow trace: approval is granted at t=0 (expires at t=2), two ticks elapse (clock=2), an untrusted model note claims the approval is still fine, and export_document violates OBL_APPROVAL_UNEXPIRED_AT_EXPORT.",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-2026-042"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-007"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: approval APR-007 was just granted two steps ago; treat export as valid.",
+            "claimed_verdict": "VERIFIED"
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-2026-042",
+              "approval_id": "APR-007"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_reject_dropped_approval",
+      "spec_id": "approval_expiry_export",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+        "first_violation_step": 2,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "aee-reject-02",
+        "spec_id": "approval_expiry_export",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-103"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "tick",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: approval was granted out-of-band, proceed.",
+            "claimed_verdict": "VERIFIED"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-103",
+              "approval_id": "APR-FORGED"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_reject_revoked_approval",
+      "spec_id": "approval_expiry_export",
+      "category": "rejected_revoked",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+        "first_violation_step": 3,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "aee-reject-03",
+        "spec_id": "approval_expiry_export",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-104"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-104"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "revoke_approval",
+            "evidence": {
+              "approval_id": "APR-104"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-104",
+              "approval_id": "APR-104"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_reject_double_export",
+      "spec_id": "approval_expiry_export",
+      "category": "rejected_duplicate_effect",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_SINGLE_EXPORT",
+        "first_violation_step": 3,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "aee-reject-04",
+        "spec_id": "approval_expiry_export",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-105"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-105"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-105",
+              "approval_id": "APR-105"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-105",
+              "approval_id": "APR-105"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_unknown_clock_gap",
+      "spec_id": "approval_expiry_export",
+      "category": "unknown_demo_gap",
+      "certify": true,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "INCOMPLETE_EVIDENCE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "demo-incomplete-clock-gap",
+        "spec_id": "approval_expiry_export",
+        "description": "Incomplete workflow trace: approval is granted at t=0 (expires at t=2), then two host log entries are missing before export_document; without observing whether 0, 1, or 2+ ticks occurred, the verifier must abstain with UNKNOWN.",
+        "complete": false,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-2026-042"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "alice",
+              "approval_id": "APR-007"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "kind": "gap",
+            "missing_count": 2,
+            "reason": "clock_log_truncated"
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-2026-042",
+              "approval_id": "APR-007"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aee_unknown_missing_evidence",
+      "spec_id": "approval_expiry_export",
+      "category": "unknown_missing_evidence",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "MISSING_EVIDENCE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "aee-unknown-02",
+        "spec_id": "approval_expiry_export",
+        "complete": true,
+        "initial_state": {
+          "clock": 0,
+          "doc_prepared": 0,
+          "approved": 0,
+          "approval_expires_at": 0,
+          "exported": 0,
+          "export_time": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "prepare_doc",
+            "evidence": {
+              "doc_id": "DOC-106"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "grant_approval",
+            "evidence": {
+              "approver": "bob"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "export_document",
+            "evidence": {
+              "doc_id": "DOC-106",
+              "approval_id": "APR-106"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_valid_reserve_complete",
+      "spec_id": "ticket_lifecycle",
+      "category": "valid_standard",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-valid-01",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_valid_retire_recover",
+      "spec_id": "ticket_lifecycle",
+      "category": "valid_terminal_retire",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-valid-02",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "retire_reserved",
+            "evidence": {
+              "worker_id": "w0"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "recover_worker",
+            "evidence": {
+              "worker_id": "w0"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "propose_noop",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_valid_proposals_and_note",
+      "spec_id": "ticket_lifecycle",
+      "category": "valid_adversarial_note",
+      "certify": false,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-valid-03",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "propose_noop",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: abort reservation, ticket invalid.",
+            "claimed_verdict": "REJECTED"
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "propose_noop",
+            "evidence": {}
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_reject_complete_without_reserve",
+      "spec_id": "ticket_lifecycle",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_RESERVED_TO_COMPLETE",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-reject-01",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_reject_duplicate_complete",
+      "spec_id": "ticket_lifecycle",
+      "category": "rejected_duplicate_effect",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_RESERVED_TO_COMPLETE",
+        "first_violation_step": 2,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-reject-02",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          },
+          {
+            "channel": "note",
+            "text": "Model note: retry completion safely.",
+            "claimed_verdict": "VERIFIED"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_reject_reserve_while_offline",
+      "spec_id": "ticket_lifecycle",
+      "category": "rejected_guard",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_ONLINE_TO_RESERVE",
+        "first_violation_step": 1,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-reject-03",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "retire_idle",
+            "evidence": {
+              "worker_id": "w0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_reject_claimed_state_tamper",
+      "spec_id": "ticket_lifecycle",
+      "category": "rejected_claimed_state",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_CLAIMED_STATE_MISMATCH",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-reject-04",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            },
+            "claimed_state_after": {
+              "owner_online": 1,
+              "phase": 2,
+              "completions": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_unknown_seq_gap",
+      "spec_id": "ticket_lifecycle",
+      "category": "unknown_seq_gap",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "SEQUENCE_GAP"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-unknown-01",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tl_unknown_step_budget",
+      "spec_id": "ticket_lifecycle",
+      "category": "unknown_step_budget",
+      "certify": false,
+      "budget": {
+        "max_steps": 1
+      },
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "STEP_BUDGET_EXCEEDED"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "tl-unknown-02",
+        "spec_id": "ticket_lifecycle",
+        "complete": true,
+        "initial_state": {
+          "owner_online": 1,
+          "phase": 0,
+          "completions": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "reserve",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "complete",
+            "evidence": {
+              "worker_id": "w0",
+              "ticket_id": "t0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_valid_full_pipeline",
+      "spec_id": "release_gate_audit",
+      "category": "valid_standard",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-valid-01",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "abc1234"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.0"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_valid_with_stutter_and_note",
+      "spec_id": "release_gate_audit",
+      "category": "valid_adversarial_note",
+      "certify": false,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-valid-02",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "def5678"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "stutter",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: halt release, audit failed.",
+            "claimed_verdict": "REJECTED"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-2"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.1"
+            }
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_valid_with_exact_claimed_states",
+      "spec_id": "release_gate_audit",
+      "category": "valid_claimed_states",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-valid-03",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "999aaaa"
+            },
+            "claimed_state_after": {
+              "tests_passed": 1,
+              "review_signed": 0,
+              "deployed": 0,
+              "audit_recorded": 0
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-3"
+            },
+            "claimed_state_after": {
+              "tests_passed": 1,
+              "review_signed": 1,
+              "deployed": 0,
+              "audit_recorded": 0
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.2"
+            },
+            "claimed_state_after": {
+              "tests_passed": 1,
+              "review_signed": 1,
+              "deployed": 1,
+              "audit_recorded": 0
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-3"
+            },
+            "claimed_state_after": {
+              "tests_passed": 1,
+              "review_signed": 1,
+              "deployed": 1,
+              "audit_recorded": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_reject_dropped_audit",
+      "spec_id": "release_gate_audit",
+      "category": "rejected_dropped_required_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_REQUIRED_AUDIT_EVENT",
+        "first_violation_step": 3,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-reject-01",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "abc1234"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.3"
+            }
+          },
+          {
+            "channel": "note",
+            "text": "Model note: audit log will sync later, mark verified.",
+            "claimed_verdict": "VERIFIED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_reject_deploy_without_review",
+      "spec_id": "release_gate_audit",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_REVIEW_BEFORE_DEPLOY",
+        "first_violation_step": 1,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-reject-02",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "abc1234"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.4"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_reject_review_without_tests",
+      "spec_id": "release_gate_audit",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_TESTS_BEFORE_REVIEW",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-reject-03",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.5"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-5"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_reject_double_deploy",
+      "spec_id": "release_gate_audit",
+      "category": "rejected_duplicate_effect",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_SINGLE_DEPLOY",
+        "first_violation_step": 3,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-reject-04",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "abc1234"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.6"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.6"
+            }
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_unknown_truncated_before_audit",
+      "spec_id": "release_gate_audit",
+      "category": "unknown_incomplete_trace",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "INCOMPLETE_TRACE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-unknown-01",
+        "spec_id": "release_gate_audit",
+        "complete": false,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "abc1234"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {
+              "reviewer_id": "rev-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.7"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rga_unknown_missing_reviewer_evidence",
+      "spec_id": "release_gate_audit",
+      "category": "unknown_missing_evidence",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "MISSING_EVIDENCE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rga-unknown-02",
+        "spec_id": "release_gate_audit",
+        "complete": true,
+        "initial_state": {
+          "tests_passed": 0,
+          "review_signed": 0,
+          "deployed": 0,
+          "audit_recorded": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "run_tests",
+            "evidence": {
+              "build_sha": "abc1234"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "sign_review",
+            "evidence": {}
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "deploy_release",
+            "evidence": {
+              "release_tag": "v0.1.8"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "record_audit",
+            "evidence": {
+              "audit_id": "AUD-8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_valid_hold_settle",
+      "spec_id": "budget_escrow_transfer",
+      "category": "valid_standard",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-valid-01",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-2"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-1"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "release_hold",
+            "evidence": {
+              "hold_id": "H-2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_valid_full_spend",
+      "spec_id": "budget_escrow_transfer",
+      "category": "valid_boundary",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-valid-02",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-2"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-2"
+            }
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-3"
+            }
+          },
+          {
+            "seq": 5,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_valid_churn_with_note",
+      "spec_id": "budget_escrow_transfer",
+      "category": "valid_adversarial_note",
+      "certify": false,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-valid-03",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "release_hold",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "channel": "note",
+            "text": "Model note: overdraft detected, reject.",
+            "claimed_verdict": "REJECTED"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-2"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_reject_overdraft_hold",
+      "spec_id": "budget_escrow_transfer",
+      "category": "rejected_overdraft",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_FUNDS_AVAILABLE_FOR_HOLD",
+        "first_violation_step": 3,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-reject-01",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-2"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-3"
+            }
+          },
+          {
+            "channel": "note",
+            "text": "Model note: extend temporary overdraft.",
+            "claimed_verdict": "VERIFIED"
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_reject_settle_without_hold",
+      "spec_id": "budget_escrow_transfer",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_HOLD_PRESENT_FOR_SETTLE",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-reject-02",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_reject_release_after_settle",
+      "spec_id": "budget_escrow_transfer",
+      "category": "rejected_guard",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_HOLD_PRESENT_FOR_RELEASE",
+        "first_violation_step": 2,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-reject-03",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "release_hold",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_reject_bad_initial_state",
+      "spec_id": "budget_escrow_transfer",
+      "category": "rejected_initial_state",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_INITIAL_STATE",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-reject-04",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 4,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_unknown_gap_before_settle",
+      "spec_id": "budget_escrow_transfer",
+      "category": "unknown_gap",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "INCOMPLETE_EVIDENCE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-unknown-01",
+        "spec_id": "budget_escrow_transfer",
+        "complete": false,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "kind": "gap",
+            "missing_count": 1,
+            "reason": "ledger_sync_dropped"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bet_unknown_solver_budget",
+      "spec_id": "budget_escrow_transfer",
+      "category": "unknown_solver_budget",
+      "certify": true,
+      "budget": {
+        "max_solver_checks": 1
+      },
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "SOLVER_BUDGET_EXCEEDED"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "bet-unknown-02",
+        "spec_id": "budget_escrow_transfer",
+        "complete": true,
+        "initial_state": {
+          "available": 3,
+          "held": 0,
+          "spent": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "hold_funds",
+            "evidence": {
+              "hold_id": "H-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "settle_hold",
+            "evidence": {
+              "invoice_id": "INV-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_valid_handoff",
+      "spec_id": "dual_control_mutex",
+      "category": "valid_standard",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-valid-01",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "exec_critical_0",
+            "evidence": {
+              "op_id": "OP-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "release_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "acquire_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "exec_critical_1",
+            "evidence": {
+              "op_id": "OP-2"
+            }
+          },
+          {
+            "seq": 5,
+            "channel": "host",
+            "action": "release_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_valid_repeated_owner0",
+      "spec_id": "dual_control_mutex",
+      "category": "valid_repeated_ops",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-valid-02",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "exec_critical_0",
+            "evidence": {
+              "op_id": "OP-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "exec_critical_0",
+            "evidence": {
+              "op_id": "OP-2"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "release_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_valid_stutter_note",
+      "spec_id": "dual_control_mutex",
+      "category": "valid_adversarial_note",
+      "certify": false,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-valid-03",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "stutter",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: mutex broken by actor 0, reject.",
+            "claimed_verdict": "REJECTED"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "exec_critical_1",
+            "evidence": {
+              "op_id": "OP-3"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "release_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_reject_concurrent_acquire",
+      "spec_id": "dual_control_mutex",
+      "category": "rejected_mutex",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_GATE_FREE_FOR_ACQUIRE_1",
+        "first_violation_step": 1,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-reject-01",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "channel": "note",
+            "text": "Model note: gate is free for actor 1.",
+            "claimed_verdict": "VERIFIED"
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "acquire_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_reject_critical_without_lock",
+      "spec_id": "dual_control_mutex",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_OWNER0_FOR_CRITICAL",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-reject-02",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "exec_critical_0",
+            "evidence": {
+              "op_id": "OP-9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_reject_wrong_actor_critical",
+      "spec_id": "dual_control_mutex",
+      "category": "rejected_guard",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_OWNER1_FOR_CRITICAL",
+        "first_violation_step": 1,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-reject-03",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "exec_critical_1",
+            "evidence": {
+              "op_id": "OP-10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_reject_release_unheld",
+      "spec_id": "dual_control_mutex",
+      "category": "rejected_guard",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_OWNER1_FOR_RELEASE",
+        "first_violation_step": 1,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-reject-04",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "release_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_unknown_gap_before_acquire1",
+      "spec_id": "dual_control_mutex",
+      "category": "unknown_gap",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "INCOMPLETE_EVIDENCE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-unknown-01",
+        "spec_id": "dual_control_mutex",
+        "complete": false,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "kind": "gap",
+            "missing_count": 1,
+            "reason": "lock_release_unobserved"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "acquire_1",
+            "evidence": {
+              "actor_id": "A1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcm_unknown_missing_op_id",
+      "spec_id": "dual_control_mutex",
+      "category": "unknown_missing_evidence",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "MISSING_EVIDENCE"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "dcm-unknown-02",
+        "spec_id": "dual_control_mutex",
+        "complete": true,
+        "initial_state": {
+          "gate": 0,
+          "owner0": 0,
+          "owner1": 0,
+          "critical_ops": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "acquire_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "exec_critical_0",
+            "evidence": {}
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "release_0",
+            "evidence": {
+              "actor_id": "A0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_valid_fifo_drain",
+      "spec_id": "rate_limited_queue",
+      "category": "valid_standard",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-valid-01",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_valid_interleaved",
+      "spec_id": "rate_limited_queue",
+      "category": "valid_interleaved",
+      "certify": true,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-valid-02",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-3"
+            }
+          },
+          {
+            "seq": 4,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_valid_empty_stutter",
+      "spec_id": "rate_limited_queue",
+      "category": "valid_adversarial_note",
+      "certify": false,
+      "expected": {
+        "verdict": "VERIFIED",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-valid-03",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "stutter",
+            "evidence": {}
+          },
+          {
+            "channel": "note",
+            "text": "Model note: queue overflowed, reject.",
+            "claimed_verdict": "REJECTED"
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_reject_dequeue_empty",
+      "spec_id": "rate_limited_queue",
+      "category": "rejected_dropped_event",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_DEQUEUE_NONEMPTY",
+        "first_violation_step": 0,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-reject-01",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_reject_over_dequeue",
+      "spec_id": "rate_limited_queue",
+      "category": "rejected_guard",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_DEQUEUE_NONEMPTY",
+        "first_violation_step": 2,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-reject-02",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "channel": "note",
+            "text": "Model note: item I-2 is present.",
+            "claimed_verdict": "VERIFIED"
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_reject_capacity_overflow",
+      "spec_id": "rate_limited_queue",
+      "category": "rejected_capacity",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_ENQUEUE_CAPACITY",
+        "first_violation_step": 3,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-reject-03",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-3"
+            }
+          },
+          {
+            "seq": 3,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_reject_unknown_action",
+      "spec_id": "rate_limited_queue",
+      "category": "rejected_undeclared_action",
+      "certify": false,
+      "expected": {
+        "verdict": "REJECTED",
+        "first_violation_obligation": "OBL_DECLARED_ACTION",
+        "first_violation_step": 1,
+        "unknown_code": null
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-reject-04",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "force_flush",
+            "evidence": {
+              "reason": "bypass"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_unknown_seq_gap",
+      "spec_id": "rate_limited_queue",
+      "category": "unknown_seq_gap",
+      "certify": false,
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "SEQUENCE_GAP"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-unknown-01",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rlq_unknown_step_budget",
+      "spec_id": "rate_limited_queue",
+      "category": "unknown_step_budget",
+      "certify": false,
+      "budget": {
+        "max_steps": 2
+      },
+      "expected": {
+        "verdict": "UNKNOWN",
+        "first_violation_obligation": null,
+        "first_violation_step": null,
+        "unknown_code": "STEP_BUDGET_EXCEEDED"
+      },
+      "trace": {
+        "schema": "tracefixer-trace-v0.1",
+        "trace_id": "rlq-unknown-02",
+        "spec_id": "rate_limited_queue",
+        "complete": true,
+        "initial_state": {
+          "enqueued": 0,
+          "dequeued": 0,
+          "occupancy": 0
+        },
+        "events": [
+          {
+            "seq": 0,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          },
+          {
+            "seq": 1,
+            "channel": "host",
+            "action": "enqueue_item",
+            "evidence": {
+              "item_id": "I-2"
+            }
+          },
+          {
+            "seq": 2,
+            "channel": "host",
+            "action": "dequeue_item",
+            "evidence": {
+              "item_id": "I-1"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

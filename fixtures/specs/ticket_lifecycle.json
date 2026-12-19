@@ -1,0 +1,148 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "ticket_lifecycle",
+  "title": "Synthetic resource-ticket lifecycle (VT01/VT02 consolidated)",
+  "description": "Bounded single-ticket, single-worker atomic lifecycle from VEIL-TRACE-01/02: phase in {0=Free, 1=Reserved, 2=Completed, 3=Retired}, saturated completion count in {0,1,2}.",
+  "synthetic_only": true,
+  "variables": [
+    { "name": "owner_online", "values": [0, 1] },
+    { "name": "phase", "values": [0, 1, 2, 3] },
+    { "name": "completions", "values": [0, 1, 2] }
+  ],
+  "initial": [[1, 0, 0]],
+  "actions": [
+    {
+      "name": "reserve",
+      "synthetic_effect": "Reserve free synthetic ticket for online worker",
+      "stutter": false,
+      "guard": ["and", ["eq", "owner_online", 1], ["eq", "phase", 0]],
+      "updates": { "phase": 1 },
+      "required_evidence": ["worker_id", "ticket_id"]
+    },
+    {
+      "name": "complete",
+      "synthetic_effect": "Complete reserved synthetic ticket and increment saturated completion count",
+      "stutter": false,
+      "guard": ["and", ["eq", "owner_online", 1], ["eq", "phase", 1]],
+      "updates": { "phase": 2, "completions": ["min", 2, ["+", "completions", 1]] },
+      "required_evidence": ["worker_id", "ticket_id"]
+    },
+    {
+      "name": "retire_reserved",
+      "synthetic_effect": "Take worker offline and retire held reservation",
+      "stutter": false,
+      "guard": ["and", ["eq", "owner_online", 1], ["eq", "phase", 1]],
+      "updates": { "owner_online": 0, "phase": 3 },
+      "required_evidence": ["worker_id"]
+    },
+    {
+      "name": "retire_idle",
+      "synthetic_effect": "Take worker offline without altering non-reserved ticket phase",
+      "stutter": false,
+      "guard": ["and", ["eq", "owner_online", 1], ["ne", "phase", 1]],
+      "updates": { "owner_online": 0 },
+      "required_evidence": ["worker_id"]
+    },
+    {
+      "name": "recover_worker",
+      "synthetic_effect": "Bring offline worker back online",
+      "stutter": false,
+      "guard": ["eq", "owner_online", 0],
+      "updates": { "owner_online": 1 },
+      "required_evidence": ["worker_id"]
+    },
+    {
+      "name": "propose_noop",
+      "synthetic_effect": "Inert model proposal (stutters on authority state)",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_ONLINE_TO_RESERVE",
+      "kind": "action_precondition",
+      "action": "reserve",
+      "description": "Worker must be online to reserve a ticket.",
+      "expr": ["eq", "owner_online", 1]
+    },
+    {
+      "id": "OBL_FREE_TO_RESERVE",
+      "kind": "action_precondition",
+      "action": "reserve",
+      "description": "Ticket must be Free (phase=0) to be reserved.",
+      "expr": ["eq", "phase", 0]
+    },
+    {
+      "id": "OBL_ONLINE_TO_COMPLETE",
+      "kind": "action_precondition",
+      "action": "complete",
+      "description": "Worker must be online to complete a ticket.",
+      "expr": ["eq", "owner_online", 1]
+    },
+    {
+      "id": "OBL_RESERVED_TO_COMPLETE",
+      "kind": "action_precondition",
+      "action": "complete",
+      "description": "Ticket must be Reserved (phase=1) to be completed.",
+      "expr": ["eq", "phase", 1]
+    },
+    {
+      "id": "OBL_SINGLE_COMPLETION",
+      "kind": "state_invariant",
+      "description": "Ticket completion count never exceeds 1.",
+      "expr": ["le", "completions", 1]
+    },
+    {
+      "id": "OBL_NONCOMPLETED_ZERO",
+      "kind": "state_invariant",
+      "description": "Any non-Completed ticket has completion count 0.",
+      "expr": ["implies", ["ne", "phase", 2], ["eq", "completions", 0]]
+    },
+    {
+      "id": "OBL_OWNER_ONLINE",
+      "kind": "state_invariant",
+      "description": "Any Reserved ticket has an online owner.",
+      "expr": ["implies", ["eq", "phase", 1], ["eq", "owner_online", 1]]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_safe",
+        "expr": ["le", "completions", 1],
+        "text": "(le completions 1)"
+      },
+      {
+        "name": "c1_noncompleted_zero",
+        "expr": ["implies", ["ne", "phase", 2], ["eq", "completions", 0]],
+        "text": "(implies (ne phase 2) (eq completions 0))"
+      },
+      {
+        "name": "c2_completed_one",
+        "expr": ["implies", ["eq", "phase", 2], ["eq", "completions", 1]],
+        "text": "(implies (eq phase 2) (eq completions 1))"
+      },
+      {
+        "name": "c3_owner_online",
+        "expr": ["implies", ["eq", "phase", 1], ["eq", "owner_online", 1]],
+        "text": "(implies (eq phase 1) (eq owner_online 1))"
+      },
+      {
+        "name": "c4_distractor_zero",
+        "expr": ["eq", "completions", 0],
+        "text": "(eq completions 0)"
+      },
+      {
+        "name": "c5_distractor_online",
+        "expr": ["eq", "owner_online", 1],
+        "text": "(eq owner_online 1)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}

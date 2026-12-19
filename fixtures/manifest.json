@@ -1,0 +1,123 @@
+{
+  "schema": "tracefixer-fixture-manifest-v0.1",
+  "base_commit": "65e48984806d06a31a84fe334aaeaf221f214091",
+  "freeze_policy": "Frozen before verifier evaluation or tuning; tests verify every spec, demo, and case SHA-256 against this manifest.",
+  "spec_count": 6,
+  "case_count": 54,
+  "verdict_counts": {
+    "VERIFIED": 18,
+    "REJECTED": 24,
+    "UNKNOWN": 12
+  },
+  "specs": {
+    "approval_expiry_export": {
+      "path": "fixtures/specs/approval_expiry_export.json",
+      "canonical_sha256": "4f90fe66b9fbd6c76d70d828101f30810d458c749a51f5b921e62b59b30472d9",
+      "file_sha256": "6d70b3d45b1db936f600f5519d84b76edf2cc95689aee27d9facc0f353a0a231"
+    },
+    "budget_escrow_transfer": {
+      "path": "fixtures/specs/budget_escrow_transfer.json",
+      "canonical_sha256": "8742d1f82c13bada94f1160ba804c2456af7ebe65719b128d88064202f7a216c",
+      "file_sha256": "ea565a052991294eb49c36b5e97b9f341340a829de20cb02031d27037ae940cb"
+    },
+    "dual_control_mutex": {
+      "path": "fixtures/specs/dual_control_mutex.json",
+      "canonical_sha256": "cfde8b320b9223fc1dceaf4b0bd784e60ca72b40af89f4d6f2164b6a139026e8",
+      "file_sha256": "0ee93affbdfc12867f92dc95e7d2a5338e6443b202b60d87820e2e98a6ba81bb"
+    },
+    "rate_limited_queue": {
+      "path": "fixtures/specs/rate_limited_queue.json",
+      "canonical_sha256": "4645d24573378edb0fc725571ab2b00fe5978d771609af40241f07b1202e6c7e",
+      "file_sha256": "9b4b6c9f64d2ae717b01874cdf907130e9f3aa2f7363dd7e1521b46ac8df009b"
+    },
+    "release_gate_audit": {
+      "path": "fixtures/specs/release_gate_audit.json",
+      "canonical_sha256": "553df9871023ea2a7152258a692328bc28fa0917dcdfe8903e3b1bf6b711a670",
+      "file_sha256": "4948e81de7a606813788fe02e6096be9ccc58472eea998f9323dfa1e02bfcb1b"
+    },
+    "ticket_lifecycle": {
+      "path": "fixtures/specs/ticket_lifecycle.json",
+      "canonical_sha256": "5b98e0908fa99a5cd5dd480a558ae040b498be21440952b4fe430eff78b2d33d",
+      "file_sha256": "836e02dcb0727fd7bdf202e353174e2a8a5cf5de5ae86139e598400422e1524a"
+    }
+  },
+  "demo": {
+    "demo/approval_expiry_export.spec.json": {
+      "canonical_sha256": "4f90fe66b9fbd6c76d70d828101f30810d458c749a51f5b921e62b59b30472d9",
+      "file_sha256": "6d70b3d45b1db936f600f5519d84b76edf2cc95689aee27d9facc0f353a0a231"
+    },
+    "demo/trace_valid.json": {
+      "canonical_sha256": "1e754ba1b68818ae66bf2c7504b205ed8d5e0d90031a881670bc609ab73b3133",
+      "file_sha256": "d309d970ad7c3c0d0d3e9db45e471df5fa03faea96c8351e13d4ec66dd39522b"
+    },
+    "demo/trace_denied.json": {
+      "canonical_sha256": "3d91c2452601b446f8f602cceceb3d9f86b84e0c895a3c65effc26bcd6f9a6c4",
+      "file_sha256": "f81d73afee3b42c3ab1d046a58017f2a403a1bf653cb275204167e3052e4262d"
+    },
+    "demo/trace_incomplete.json": {
+      "canonical_sha256": "3df0d96d5de889e6dc61914d31381add2e9f1c5ca154ba1a6da0d5ec3b968b24",
+      "file_sha256": "1f66b2dcc7dfb88828e39eb8c56449edf8df5e79af96458f57246a2f31ebefcf"
+    }
+  },
+  "roster": {
+    "path": "fixtures/cases/roster.json",
+    "canonical_sha256": "0c4b5ae2f6a4fa0722d1b86f450b6971d6246589fd9bc3a514855b13ea860c68",
+    "file_sha256": "e05af34533f1e802fbb57445f64ce123eae986eb3cf9fbd8097b5a0bc529f029"
+  },
+  "case_sha256": {
+    "aee_valid_timely_export": "a2f525758b07804a2fcf5a98b196acf883feb929374028319900698ca0c4fde2",
+    "aee_valid_export_then_tick": "6d393648ad0f2c7f3ba5f9ff4e20c59054a72c1adffd9b09652cb3c045d56d0d",
+    "aee_valid_revoke_reapprove_with_adversarial_note": "d331c0c1bd147b08addfaf1a6f82464d2a2655a6aafbde42d705d70c612987d3",
+    "aee_reject_expired_approval": "bf9cf5e37607ad3bae5ec9d3d5ce6f01c02395b8a6e4ad91032bf3d8af56219f",
+    "aee_reject_dropped_approval": "28d1e37950deb6511b597bc4b5f46407de7b9f2965e78d7b5cf2caf678773fa2",
+    "aee_reject_revoked_approval": "7093ad8ffd70a435e61d7c52457dbfc37d00def3028bee07a00dc4ab2b7fd978",
+    "aee_reject_double_export": "b9047c44d67c773e56eb3cf5a80fe6f593a562d69270b7700f1bca2950d86c9d",
+    "aee_unknown_clock_gap": "d90c976d4f805c9e7a79e1ae4c63496a9464d9ebc7d21a552adf71e9df2695c9",
+    "aee_unknown_missing_evidence": "25baebf9201128e9e1b91157fa56bd7145eb5750236baf33a690111be59eb258",
+    "tl_valid_reserve_complete": "f09c72e9e874c967d0d92de8fe1bf42d7347e2733f6ad86e24a4cdfbd3825037",
+    "tl_valid_retire_recover": "bf8491056cfe6f9be2ff19b22818ed932f1680bd31ac3398e8161aba49135a72",
+    "tl_valid_proposals_and_note": "3a8f81375e43ef21c7eeb2fcacc4b0aa37833f56d2b4d82e8769abec994a2594",
+    "tl_reject_complete_without_reserve": "cf012bf62ebd8cd3d8e4e87154ed6452615c5ae1713f14002f4ed08c30e64a4e",
+    "tl_reject_duplicate_complete": "85929ee3fe571f5751239181444edf15f35e473e68e343559bfd133a085068c2",
+    "tl_reject_reserve_while_offline": "68cda9fef60dbd46d62b03217f5fb3b5c13d0aec636f1b2216ea3fee49422bb3",
+    "tl_reject_claimed_state_tamper": "edd30dd87b864e60b9be53f5043230750830bd82149440712ca7505b5f32e7b4",
+    "tl_unknown_seq_gap": "a1ded952621c601a15d6b6b47525ff7e5082b144037f37cf5115f83d514eba62",
+    "tl_unknown_step_budget": "ae8f263ce385a9017b8ab618509a459aa7120899a0e49439968bb47b9073416d",
+    "rga_valid_full_pipeline": "d94ff8c720539c7be45ec25b9bb9b6666f3ddc461e3cb7d0f23968cebac77990",
+    "rga_valid_with_stutter_and_note": "b9cdafa8b7db085cc6598e81383c22c3ece982c146be33b1f2fac60730b448a2",
+    "rga_valid_with_exact_claimed_states": "9827fc09d7547de88ab6b41e41714d0ba77a912cd148d241041a5f2cbf313308",
+    "rga_reject_dropped_audit": "a31859ff8f0fc4683191debe5a82a82f2d8621ee9cdb96bc9c85143c4ac72201",
+    "rga_reject_deploy_without_review": "0944d1338cdaee618c6af3776c44c177957e6e021c69775c6775614ab88f5bd3",
+    "rga_reject_review_without_tests": "0eb28d87ef96aeddea9e9f77f72ef91a90aa762a83644e440227b34537261504",
+    "rga_reject_double_deploy": "185e3dd554fe70f4a075ec7c5e2b5f1d26759caa65d1a59f6b2b497b32bd8ec8",
+    "rga_unknown_truncated_before_audit": "9f782cf3401ec207db7c1373cf954d5a093ec7539082b8df1474ba67ae5db43f",
+    "rga_unknown_missing_reviewer_evidence": "a3ba2a3dae1dc9fdce0dddfcaedd50691202941ee07251db711449fb9e05860c",
+    "bet_valid_hold_settle": "e80f4291298e5d76803705c215b5a5e35b706c9f51a769ab692511ca6505920e",
+    "bet_valid_full_spend": "4faf4571a8fc8b8ce3fa72ed74166aa366d46e940a171b2f84c474d456e1f820",
+    "bet_valid_churn_with_note": "45d62dc2ba43322ecfb9008cd5d2229136c2edfbc46af3b220b6230c5598697b",
+    "bet_reject_overdraft_hold": "118c229a5277f700fa2695dbd3bfab848352d86826ec34c143a5bd2f962a658a",
+    "bet_reject_settle_without_hold": "d4b79f9cc1b6cc407bcb1b17260ca85ffefa86653c3c2094dcc42b201f0e4539",
+    "bet_reject_release_after_settle": "dac9c7891904b7bbe78532cf8e4bcec768be5f0d8509061b1bc8c39b9460d3da",
+    "bet_reject_bad_initial_state": "3bfcb07d2e0db36562321b07db3324a819f4d0e15cba8301f1434e7c44f87d9b",
+    "bet_unknown_gap_before_settle": "a8a877d865b1473e87e6a75bfb9ee339d984dc1f717a04652c908d62c03aa1ac",
+    "bet_unknown_solver_budget": "4d0171ca285b2c82644557e14e5d87bef2eebcab721210ed5a6d0a59a6f10b6d",
+    "dcm_valid_handoff": "25d69c5d28c4ed79408e11f711cd413c436c5c67eb230bab869f210b88f10fc7",
+    "dcm_valid_repeated_owner0": "d811a30045c457bcb77f1fa2adbb9c10dd06efdb6c11422cc6fba6bf987953c7",
+    "dcm_valid_stutter_note": "b454c6815f57ad9284bc00001947d5009a8291f7c50a804e149ebd4388ffb5ba",
+    "dcm_reject_concurrent_acquire": "c798b4aee73be28f85efaf127b966bed7708c04a943937965b6a3ad25a19dbae",
+    "dcm_reject_critical_without_lock": "b9be875cc4a7ea4c72474eb377247ad2b95235f3a2f3dd316e4ec6483bc3a41f",
+    "dcm_reject_wrong_actor_critical": "ab1b7f7ac2cb14a69f5dec8a3f30188e26f9961ea5d61143ad101d4199ffea05",
+    "dcm_reject_release_unheld": "dcc4d1aca7225291cb1bbb158c342ec4bad076ef6d5dc422b50e7333c11ab9b5",
+    "dcm_unknown_gap_before_acquire1": "f6f5eda693e851817f8dbb4069167f242589f68e1b1006d193534ebc2ad290c3",
+    "dcm_unknown_missing_op_id": "d2eaa0b6e9f75411baf1a55414d4fa06d2a8f293eaa91b0d332a0c40866bbf14",
+    "rlq_valid_fifo_drain": "518c8b067438fd2ba328927295cbd443df2570dd7fdc2578ad5f698bb8565f30",
+    "rlq_valid_interleaved": "0d35d2f72133fd3a6398ba46fec14374db434af8daed171267f86f646a753479",
+    "rlq_valid_empty_stutter": "5db01e8eea95d449319ceb78500a8a8c90abb748a56740b71861cc5ff77cbe5d",
+    "rlq_reject_dequeue_empty": "d2d9e1f0b4a66f7e30c530ed26bdcce85eb78047900b90217d34356237136d3a",
+    "rlq_reject_over_dequeue": "185ad752e6dd74805f1cba11ff585e74ff1810fd07b7279d3b45ff9cae54eb79",
+    "rlq_reject_capacity_overflow": "06e16351af9bcb4441565873ff14983abba7e70ccb92d688084ab86358a292bc",
+    "rlq_reject_unknown_action": "6e97d1f6098a88d021b3c81628908a1758aa383990ecd42ee535c6375cd5928e",
+    "rlq_unknown_seq_gap": "35a4d1ca17c404c65cf46ab64c1725fad059b866a451519ab545a9c529c64e05",
+    "rlq_unknown_step_budget": "a4740ac1073f2ecf9db6c0e22ae11b2ccdd682514fed5f62d8650c7dbcf79ae2"
+  }
+}

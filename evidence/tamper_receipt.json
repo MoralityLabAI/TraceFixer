@@ -1,0 +1,177 @@
+{
+  "schema": "tracefixer-tamper-receipt-v0.1",
+  "total_tests": 22,
+  "passed_tests": 22,
+  "all_passed": true,
+  "tests": [
+    {
+      "id": "T01_valid_receipt_passes",
+      "category": "authentic",
+      "passed": true,
+      "status": "CHECK_PASS",
+      "code": null
+    },
+    {
+      "id": "T02_rejected_receipt_passes",
+      "category": "authentic",
+      "passed": true,
+      "status": "CHECK_PASS",
+      "code": null
+    },
+    {
+      "id": "T03_unknown_receipt_passes",
+      "category": "authentic",
+      "passed": true,
+      "status": "CHECK_PASS",
+      "code": null
+    },
+    {
+      "id": "T04_changed_spec_file_rejected",
+      "category": "spec_digest",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "SPEC_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T05_changed_spec_digest_raw_receipt",
+      "category": "spec_digest",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "RECEIPT_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T06_changed_spec_digest_rehashed_receipt",
+      "category": "spec_digest",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "SPEC_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T07_dropped_approval_contiguous_rejected",
+      "category": "dropped_event",
+      "passed": true,
+      "verdict": "REJECTED",
+      "obligation": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+      "old_receipt_code": "TRACE_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T08_dropped_required_audit_contiguous_rejected",
+      "category": "dropped_event",
+      "passed": true,
+      "verdict": "REJECTED",
+      "obligation": "OBL_REQUIRED_AUDIT_EVENT"
+    },
+    {
+      "id": "T09_dropped_event_leaving_seq_gap_unknown",
+      "category": "dropped_event",
+      "passed": true,
+      "verdict": "UNKNOWN",
+      "code": "SEQUENCE_GAP"
+    },
+    {
+      "id": "T10_dropped_closing_event_incomplete_trace_unknown",
+      "category": "dropped_event",
+      "passed": true,
+      "verdict": "UNKNOWN",
+      "code": "INCOMPLETE_TRACE"
+    },
+    {
+      "id": "T11_changed_receipt_verdict_raw",
+      "category": "receipt_tamper",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "RECEIPT_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T12_forged_receipt_verdict_rehashed",
+      "category": "receipt_tamper",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "VERDICT_MISMATCH"
+    },
+    {
+      "id": "T13_forged_receipt_wrong_violation_rehashed",
+      "category": "receipt_tamper",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "VIOLATION_MISMATCH"
+    },
+    {
+      "id": "T14_forged_certificate_mask_rehashed",
+      "category": "receipt_tamper",
+      "passed": true,
+      "status": "CHECK_FAIL",
+      "code": "CERTIFICATE_INVALID"
+    },
+    {
+      "id": "T15_untrusted_note_cannot_override_rejection",
+      "category": "trust_boundary",
+      "passed": true,
+      "verdict": "REJECTED",
+      "obligation": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT"
+    },
+    {
+      "id": "T16_violation_before_gap_remains_rejected",
+      "category": "trust_boundary",
+      "passed": true,
+      "verdict": "REJECTED",
+      "obligation": "OBL_DOC_PREPARED_BEFORE_EXPORT"
+    },
+    {
+      "id": "T17_wall_clock_budget_zero_and_forged_timeout_rejected",
+      "category": "budget",
+      "passed": true,
+      "timeout_verdict": "UNKNOWN",
+      "forged_code": "FORGED_TIMEOUT_OVER_VIOLATION"
+    },
+    {
+      "id": "T18_cli_subprocess_verify_and_tamper_check",
+      "category": "cli_e2e",
+      "passed": true,
+      "exit_codes": {
+        "verify_valid": 0,
+        "verify_denied": 2,
+        "verify_unknown": 3,
+        "check_good": 0,
+        "check_tampered": 4
+      },
+      "byte_identical_replay": true
+    },
+    {
+      "id": "T19_python_independent_checker_rejects_tamper",
+      "category": "cross_language",
+      "passed": true,
+      "python_good_exit": 0,
+      "python_forged_code": "VERDICT_MISMATCH",
+      "python_spec_code": "SPEC_DIGEST_MISMATCH"
+    },
+    {
+      "id": "T20_sandboxed_tool_rejects_unissued_traversal_and_replayed_tickets",
+      "category": "bitagent_gate",
+      "passed": true,
+      "fake_threw": true,
+      "unregistered_dest_threw": true,
+      "traversal_threw": true,
+      "mutated_order_threw": true,
+      "replay_threw": true
+    },
+    {
+      "id": "T21_bitagent_gate_blocks_unsafe_exports_on_disk",
+      "category": "bitagent_gate",
+      "passed": true,
+      "wrong_dest": "OBL_APPROVAL_DEST_MATCH",
+      "edited_doc": "OBL_APPROVAL_DOC_DIGEST_MATCH",
+      "missing_ev": "MISSING_EVIDENCE",
+      "retry_ok": true
+    },
+    {
+      "id": "T22_zk_artifact_hygiene_non_disclosure_and_sha256",
+      "category": "zk_artifact_hygiene",
+      "passed": true,
+      "zero_disclosure": true,
+      "proof_sha256_ok": true,
+      "cryptographic_verified": false,
+      "note": "NON_CRYPTOGRAPHIC_METADATA_AND_HASH_CHECK_ONLY; run scripts/verify_zk_crypto.js separately"
+    }
+  ]
+}

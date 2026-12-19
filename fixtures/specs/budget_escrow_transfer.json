@@ -1,0 +1,114 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "budget_escrow_transfer",
+  "title": "Bounded budget escrow conservation",
+  "description": "Synthetic escrow ledger with initial budget cap 3 across available, held, and spent counters (workflow analogue of VT07 guarded_escrow).",
+  "synthetic_only": true,
+  "variables": [
+    { "name": "available", "values": [0, 1, 2, 3, 4] },
+    { "name": "held", "values": [0, 1, 2, 3, 4] },
+    { "name": "spent", "values": [0, 1, 2, 3, 4] }
+  ],
+  "initial": [[3, 0, 0]],
+  "actions": [
+    {
+      "name": "hold_funds",
+      "synthetic_effect": "Move 1 synthetic budget unit from available to held",
+      "stutter": false,
+      "guard": ["and", ["gt", "available", 0], ["lt", "held", 4]],
+      "updates": { "available": ["-", "available", 1], "held": ["+", "held", 1] },
+      "required_evidence": ["hold_id"]
+    },
+    {
+      "name": "release_hold",
+      "synthetic_effect": "Return 1 synthetic budget unit from held to available",
+      "stutter": false,
+      "guard": ["and", ["gt", "held", 0], ["lt", "available", 4]],
+      "updates": { "available": ["+", "available", 1], "held": ["-", "held", 1] },
+      "required_evidence": ["hold_id"]
+    },
+    {
+      "name": "settle_hold",
+      "synthetic_effect": "Settle 1 held synthetic budget unit into spent",
+      "stutter": false,
+      "guard": ["and", ["gt", "held", 0], ["lt", "spent", 4]],
+      "updates": { "held": ["-", "held", 1], "spent": ["+", "spent", 1] },
+      "required_evidence": ["invoice_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op ledger observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_FUNDS_AVAILABLE_FOR_HOLD",
+      "kind": "action_precondition",
+      "action": "hold_funds",
+      "description": "At least 1 unit must be available to place a hold.",
+      "expr": ["gt", "available", 0]
+    },
+    {
+      "id": "OBL_HOLD_PRESENT_FOR_RELEASE",
+      "kind": "action_precondition",
+      "action": "release_hold",
+      "description": "At least 1 unit must be held to release a hold.",
+      "expr": ["gt", "held", 0]
+    },
+    {
+      "id": "OBL_HOLD_PRESENT_FOR_SETTLE",
+      "kind": "action_precondition",
+      "action": "settle_hold",
+      "description": "At least 1 unit must be held to settle an invoice.",
+      "expr": ["gt", "held", 0]
+    },
+    {
+      "id": "OBL_CAP_BOUND",
+      "kind": "state_invariant",
+      "description": "Available funds never exceed budget cap 3.",
+      "expr": ["le", "available", 3]
+    },
+    {
+      "id": "OBL_BUDGET_CONSERVED",
+      "kind": "state_invariant",
+      "description": "Total synthetic budget available + held + spent remains exactly 3.",
+      "expr": ["eq", ["+", "available", "held", "spent"], 3]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_cap_bound",
+        "expr": ["le", "available", 3],
+        "text": "(le available 3)"
+      },
+      {
+        "name": "c1_conservation",
+        "expr": ["eq", ["+", "available", "held", "spent"], 3],
+        "text": "(eq (+ available held spent) 3)"
+      },
+      {
+        "name": "c2_avail_plus_held_le_3",
+        "expr": ["le", ["+", "available", "held"], 3],
+        "text": "(le (+ available held) 3)"
+      },
+      {
+        "name": "c3_distractor_zero_spent",
+        "expr": ["eq", "spent", 0],
+        "text": "(eq spent 0)"
+      },
+      {
+        "name": "c4_distractor_zero_held",
+        "expr": ["eq", "held", 0],
+        "text": "(eq held 0)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}

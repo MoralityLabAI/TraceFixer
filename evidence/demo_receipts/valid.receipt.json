@@ -1,0 +1,39 @@
+{
+  "schema": "tracefixer-receipt-v0.1",
+  "verdict": "VERIFIED",
+  "reason": "ALL_OBLIGATIONS_SATISFIED",
+  "spec_id": "approval_expiry_export",
+  "spec_sha256": "4f90fe66b9fbd6c76d70d828101f30810d458c749a51f5b921e62b59b30472d9",
+  "trace_id": "demo-valid-timely-export",
+  "trace_sha256": "1e754ba1b68818ae66bf2c7504b205ed8d5e0d90031a881670bc609ab73b3133",
+  "checked_steps": 4,
+  "total_host_events": 4,
+  "ignored_note_events": 0,
+  "budget": {
+    "max_steps": 1000,
+    "max_solver_checks": 100000,
+    "budget_ms": 2000
+  },
+  "final_state": {
+    "clock": 1,
+    "doc_prepared": 1,
+    "approved": 1,
+    "approval_expires_at": 2,
+    "exported": 1,
+    "export_time": 1
+  },
+  "final_state_sha256": "b43e6ed5d0f29fe3c486fd626352a6c42d5854ee4dc5b16b0a4a965d7a77f499",
+  "first_violation": null,
+  "unknown_detail": null,
+  "certificate": {
+    "solver": "houdini_cardinality",
+    "status": "CERTIFIED",
+    "mask": 1,
+    "size": 1,
+    "clauses": [
+      "c0_export_provenance"
+    ],
+    "verified": true
+  },
+  "receipt_sha256": "c83980391ae950949addf91c650f2c2faa8325404b84e5e467cfe2b720afff25"
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "dual_control_mutex",
+  "title": "Two-actor exclusive lock and critical action",
+  "description": "Synthetic mutual-exclusion workflow for two actors sharing one gate (workflow analogue of VT07 guarded_mutex).",
+  "synthetic_only": true,
+  "variables": [
+    { "name": "gate", "values": [0, 1] },
+    { "name": "owner0", "values": [0, 1] },
+    { "name": "owner1", "values": [0, 1] },
+    { "name": "critical_ops", "values": [0, 1, 2, 3] }
+  ],
+  "initial": [[0, 0, 0, 0]],
+  "actions": [
+    {
+      "name": "acquire_0",
+      "synthetic_effect": "Acquire synthetic exclusive gate for actor 0",
+      "stutter": false,
+      "guard": ["eq", "gate", 0],
+      "updates": { "owner0": 1, "gate": 1 },
+      "required_evidence": ["actor_id"]
+    },
+    {
+      "name": "release_0",
+      "synthetic_effect": "Release synthetic exclusive gate from actor 0",
+      "stutter": false,
+      "guard": ["eq", "owner0", 1],
+      "updates": { "owner0": 0, "gate": 0 },
+      "required_evidence": ["actor_id"]
+    },
+    {
+      "name": "acquire_1",
+      "synthetic_effect": "Acquire synthetic exclusive gate for actor 1",
+      "stutter": false,
+      "guard": ["eq", "gate", 0],
+      "updates": { "owner1": 1, "gate": 1 },
+      "required_evidence": ["actor_id"]
+    },
+    {
+      "name": "release_1",
+      "synthetic_effect": "Release synthetic exclusive gate from actor 1",
+      "stutter": false,
+      "guard": ["eq", "owner1", 1],
+      "updates": { "owner1": 0, "gate": 0 },
+      "required_evidence": ["actor_id"]
+    },
+    {
+      "name": "exec_critical_0",
+      "synthetic_effect": "Perform synthetic critical operation as actor 0",
+      "stutter": false,
+      "guard": ["and", ["eq", "owner0", 1], ["lt", "critical_ops", 3]],
+      "updates": { "critical_ops": ["+", "critical_ops", 1] },
+      "required_evidence": ["op_id"]
+    },
+    {
+      "name": "exec_critical_1",
+      "synthetic_effect": "Perform synthetic critical operation as actor 1",
+      "stutter": false,
+      "guard": ["and", ["eq", "owner1", 1], ["lt", "critical_ops", 3]],
+      "updates": { "critical_ops": ["+", "critical_ops", 1] },
+      "required_evidence": ["op_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_GATE_FREE_FOR_ACQUIRE_0",
+      "kind": "action_precondition",
+      "action": "acquire_0",
+      "description": "Gate must be free (gate=0) before actor 0 acquires lock.",
+      "expr": ["eq", "gate", 0]
+    },
+    {
+      "id": "OBL_GATE_FREE_FOR_ACQUIRE_1",
+      "kind": "action_precondition",
+      "action": "acquire_1",
+      "description": "Gate must be free (gate=0) before actor 1 acquires lock.",
+      "expr": ["eq", "gate", 0]
+    },
+    {
+      "id": "OBL_OWNER0_FOR_RELEASE",
+      "kind": "action_precondition",
+      "action": "release_0",
+      "description": "Actor 0 must hold lock before releasing.",
+      "expr": ["eq", "owner0", 1]
+    },
+    {
+      "id": "OBL_OWNER1_FOR_RELEASE",
+      "kind": "action_precondition",
+      "action": "release_1",
+      "description": "Actor 1 must hold lock before releasing.",
+      "expr": ["eq", "owner1", 1]
+    },
+    {
+      "id": "OBL_OWNER0_FOR_CRITICAL",
+      "kind": "action_precondition",
+      "action": "exec_critical_0",
+      "description": "Actor 0 must hold lock before executing critical operation.",
+      "expr": ["eq", "owner0", 1]
+    },
+    {
+      "id": "OBL_OWNER1_FOR_CRITICAL",
+      "kind": "action_precondition",
+      "action": "exec_critical_1",
+      "description": "Actor 1 must hold lock before executing critical operation.",
+      "expr": ["eq", "owner1", 1]
+    },
+    {
+      "id": "OBL_MUTUAL_EXCLUSION",
+      "kind": "state_invariant",
+      "description": "At most one actor holds the lock at any step (owner0 + owner1 <= 1).",
+      "expr": ["le", ["+", "owner0", "owner1"], 1]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_mutex",
+        "expr": ["le", ["+", "owner0", "owner1"], 1],
+        "text": "(le (+ owner0 owner1) 1)"
+      },
+      {
+        "name": "c1_gate_eq_sum",
+        "expr": ["eq", "gate", ["+", "owner0", "owner1"]],
+        "text": "(eq gate (+ owner0 owner1))"
+      },
+      {
+        "name": "c2_sum_le_gate",
+        "expr": ["le", ["+", "owner0", "owner1"], "gate"],
+        "text": "(le (+ owner0 owner1) gate)"
+      },
+      {
+        "name": "c3_distractor_gate_zero",
+        "expr": ["eq", "gate", 0],
+        "text": "(eq gate 0)"
+      },
+      {
+        "name": "c4_distractor_ops_zero",
+        "expr": ["eq", "critical_ops", 0],
+        "text": "(eq critical_ops 0)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}
