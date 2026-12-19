@@ -183,43 +183,74 @@ function proveWorkflowZkReceipt({
   }
 }
 
+function checkZkReceiptArtifacts({
+  proofPath,
+  receiptPath,
+  expectedPolicySha256 = null,
+  expectedProofSha256 = null,
+}) {
+  const absProof = path.resolve(proofPath);
+  const absReceipt = path.resolve(receiptPath);
+  if (!fs.existsSync(absProof) || !fs.existsSync(absReceipt)) {
+    return {
+      artifact_hygiene_ok: false,
+      cryptographic_verified: false,
+      note: "NON_CRYPTOGRAPHIC_METADATA_AND_HASH_CHECK_ONLY",
+      reasons: ["MISSING_ZK_ARTIFACT"],
+    };
+  }
+  const proofBytes = fs.readFileSync(absProof);
+  const receipt = JSON.parse(fs.readFileSync(absReceipt, "utf8"));
+  const meta = validateReceiptMetadata(receipt, expectedPolicySha256);
+  const reasons = [...meta.reasons];
+  const actualProofSha = sha256Hex(proofBytes);
+  if (expectedProofSha256 && actualProofSha !== expectedProofSha256) {
+    reasons.push("PROOF_SHA256_MISMATCH");
+  }
+  return {
+    artifact_hygiene_ok: reasons.length === 0,
+    cryptographic_verified: false,
+    note: "NON_CRYPTOGRAPHIC_METADATA_AND_HASH_CHECK_ONLY",
+    proof_bytes: proofBytes.length,
+    proof_sha256: actualProofSha,
+    receipt_bytes: fs.statSync(absReceipt).size,
+    reasons,
+    receipt,
+  };
+}
+
 function verifyWorkflowZkReceipt({
   proofPath,
   receiptPath,
   expectedPolicySha256 = null,
   pkntCli = null,
-  requireCryptographic = true,
 }) {
-  const absProof = path.resolve(proofPath);
-  const absReceipt = path.resolve(receiptPath);
-  if (!fs.existsSync(absProof) || !fs.existsSync(absReceipt)) {
-    return { ok: false, cryptographic_verified: false, reasons: ["MISSING_ZK_ARTIFACT"] };
-  }
-  const receipt = JSON.parse(fs.readFileSync(absReceipt, "utf8"));
-  const meta = validateReceiptMetadata(receipt, expectedPolicySha256);
-  if (!meta.ok) {
-    return { ok: false, cryptographic_verified: false, reasons: meta.reasons, receipt };
+  // Always requires standalone cryptographic verification via PianoKeyNeckTie `pknt-cli`.
+  // Metadata/hash checks alone NEVER constitute cryptographic verification.
+  const hygiene = checkZkReceiptArtifacts({ proofPath, receiptPath, expectedPolicySha256 });
+  if (!hygiene.artifact_hygiene_ok) {
+    return {
+      ok: false,
+      cryptographic_verified: false,
+      pknt_cli_available: Boolean(findPkntCli(pkntCli)),
+      reasons: hygiene.reasons,
+      receipt: hygiene.receipt,
+    };
   }
 
   const bin = findPkntCli(pkntCli);
   if (!bin) {
-    if (requireCryptographic) {
-      return {
-        ok: false,
-        cryptographic_verified: false,
-        reasons: ["PKNT_CLI_NOT_FOUND"],
-        receipt,
-      };
-    }
     return {
-      ok: true,
+      ok: false,
       cryptographic_verified: false,
       pknt_cli_available: false,
-      reasons: ["METADATA_OK_PKNT_CLI_UNAVAILABLE"],
-      receipt,
+      reasons: ["PKNT_CLI_REQUIRED_FOR_CRYPTOGRAPHIC_VERIFICATION"],
+      receipt: hygiene.receipt,
     };
   }
 
+  const absProof = path.resolve(proofPath);
+  const absReceipt = path.resolve(receiptPath);
   const run = spawnSync(
     bin,
     ["verify-workflow-receipt", "--proof", absProof, "--card", absReceipt],
@@ -231,7 +262,7 @@ function verifyWorkflowZkReceipt({
       cryptographic_verified: false,
       pknt_cli_available: true,
       reasons: [`CRYPTOGRAPHIC_VERIFY_FAILED:${(run.stderr || run.stdout || "").trim()}`],
-      receipt,
+      receipt: hygiene.receipt,
     };
   }
   const cliOut = JSON.parse(run.stdout.trim());
@@ -241,10 +272,10 @@ function verifyWorkflowZkReceipt({
     cryptographic_verified: ok,
     pknt_cli_available: true,
     verify_ms: cliOut.verify_ms,
-    proof_bytes: fs.statSync(absProof).size,
-    receipt_bytes: fs.statSync(absReceipt).size,
+    proof_bytes: hygiene.proof_bytes,
+    receipt_bytes: hygiene.receipt_bytes,
     reasons: ok ? [] : ["UNEXPECTED_CLI_STATUS"],
-    receipt,
+    receipt: hygiene.receipt,
   };
 }
 
@@ -254,6 +285,7 @@ module.exports = {
   buildWorkflowZkWitness,
   assertZeroDisclosure,
   validateReceiptMetadata,
+  checkZkReceiptArtifacts,
   proveWorkflowZkReceipt,
   verifyWorkflowZkReceipt,
 };

@@ -146,10 +146,12 @@
       "python_spec_code": "SPEC_DIGEST_MISMATCH"
     },
     {
-      "id": "T20_sandboxed_tool_rejects_unissued_and_replayed_tickets",
+      "id": "T20_sandboxed_tool_rejects_unissued_traversal_and_replayed_tickets",
       "category": "bitagent_gate",
       "passed": true,
       "fake_threw": true,
+      "unregistered_dest_threw": true,
+      "traversal_threw": true,
       "mutated_order_threw": true,
       "replay_threw": true
     },
@@ -163,13 +165,13 @@
       "retry_ok": true
     },
     {
-      "id": "T22_narrow_zk_receipt_non_disclosure_and_verification",
-      "category": "zk_receipt",
+      "id": "T22_zk_artifact_hygiene_non_disclosure_and_sha256",
+      "category": "zk_artifact_hygiene",
       "passed": true,
       "zero_disclosure": true,
       "proof_sha256_ok": true,
-      "pknt_cli_available": true,
-      "cryptographic_verified": true
+      "cryptographic_verified": false,
+      "note": "NON_CRYPTOGRAPHIC_METADATA_AND_HASH_CHECK_ONLY; run scripts/verify_zk_crypto.js separately"
     }
   ]
 }

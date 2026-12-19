@@ -37,8 +37,8 @@
       },
       "latency_ms": {
         "median": 0.0017,
-        "p95": 0.0029,
-        "max": 0.0032
+        "p95": 0.0026,
+        "max": 0.003
       },
       "receipt_bytes": null,
       "sample_failures": [
@@ -133,9 +133,9 @@
         "rate": 0
       },
       "latency_ms": {
-        "median": 0.002,
-        "p95": 0.0028,
-        "max": 0.008
+        "median": 0.0021,
+        "p95": 0.0029,
+        "max": 0.0032
       },
       "receipt_bytes": null,
       "sample_failures": [
@@ -230,9 +230,9 @@
         "rate": 0
       },
       "latency_ms": {
-        "median": 0.4657,
-        "p95": 1.1255,
-        "max": 7.1914
+        "median": 0.3706,
+        "p95": 0.9606,
+        "max": 1.7106
       },
       "receipt_bytes": null,
       "sample_failures": [
@@ -327,9 +327,9 @@
         "rate": 0.2222
       },
       "latency_ms": {
-        "median": 0.4184,
-        "p95": 6.1524,
-        "max": 14.776
+        "median": 0.3964,
+        "p95": 2.6135,
+        "max": 7.8978
       },
       "receipt_bytes": {
         "pretty_min": 851,
@@ -346,21 +346,21 @@
   "stage_latency_ms": {
     "trace_only_verify": {
       "cases": 54,
-      "median": 0.2123,
-      "p95": 0.813,
-      "max": 1.6151
+      "median": 0.2432,
+      "p95": 0.9207,
+      "max": 1.1473
     },
     "trace_plus_certify_verify": {
       "cases": 15,
-      "median": 1.0941,
-      "p95": 13.0704,
-      "max": 25.7944
+      "median": 0.7901,
+      "p95": 5.2519,
+      "max": 12.1981
     },
     "independent_node_check": {
       "cases": 54,
-      "median": 0.459,
-      "p95": 1.9878,
-      "max": 5.0195
+      "median": 0.5307,
+      "p95": 1.2562,
+      "max": 1.4722
     }
   },
   "spec_certificates": [
@@ -377,7 +377,7 @@
         "c0_export_provenance"
       ],
       "verified": true,
-      "median_certify_ms": 9.6132
+      "median_certify_ms": 7.7601
     },
     {
       "spec_id": "budget_escrow_transfer",
@@ -393,7 +393,7 @@
         "c1_conservation"
       ],
       "verified": true,
-      "median_certify_ms": 2.0391
+      "median_certify_ms": 3.4112
     },
     {
       "spec_id": "dual_control_mutex",
@@ -409,7 +409,7 @@
         "c1_gate_eq_sum"
       ],
       "verified": true,
-      "median_certify_ms": 0.375
+      "median_certify_ms": 0.523
     },
     {
       "spec_id": "rate_limited_queue",
@@ -425,7 +425,7 @@
         "c1_exact_occupancy"
       ],
       "verified": true,
-      "median_certify_ms": 0.4044
+      "median_certify_ms": 0.655
     },
     {
       "spec_id": "release_gate_audit",
@@ -441,7 +441,7 @@
         "c1_review_implies_tests"
       ],
       "verified": true,
-      "median_certify_ms": 0.2622
+      "median_certify_ms": 0.1624
     },
     {
       "spec_id": "ticket_lifecycle",
@@ -457,7 +457,7 @@
         "c1_noncompleted_zero"
       ],
       "verified": true,
-      "median_certify_ms": 0.4867
+      "median_certify_ms": 0.2243
     }
   ]
 }

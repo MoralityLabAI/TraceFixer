@@ -19,9 +19,12 @@ const { checkReceipt } = require("./checker.js");
 
 const BITAGENT_REFERENCE_COMMIT = "91ebc93b37732a14447571c9fa1f2cd178539639";
 const TICKET_BRAND = Symbol("tracefixer_gate_ticket");
+const SAFE_ID_RE = /^[A-Za-z0-9._-]+$/;
 
-function sanitizeFilename(s) {
-  return String(s).replace(/[^A-Za-z0-9._-]/g, "_");
+function assertSafeIdentifier(label, value) {
+  if (typeof value !== "string" || !value.length || value.includes("..") || !SAFE_ID_RE.test(value)) {
+    throw new Error(`SandboxedExportTool rejected unsafe ${label}: ${JSON.stringify(value)}`);
+  }
 }
 
 class TrustedDestinationRegistry {
@@ -37,15 +40,35 @@ class TrustedDestinationRegistry {
 }
 
 class SandboxedExportTool {
-  constructor(sandboxDir) {
+  constructor(sandboxDir, registry = null) {
     this.sandboxDir = path.resolve(sandboxDir);
     this.outboxDir = path.join(this.sandboxDir, "outbox");
     this.ledgerPath = path.join(this.sandboxDir, "outbox_ledger.jsonl");
+    this.registry = registry;
     this.consumedTickets = new Set();
     fs.mkdirSync(this.outboxDir, { recursive: true });
   }
 
+  _validateOrderBounds(order) {
+    if (!order || typeof order !== "object") {
+      throw new Error("SandboxedExportTool rejected missing export order");
+    }
+    assertSafeIdentifier("destination_id", order.destination_id);
+    assertSafeIdentifier("doc_id", order.doc_id);
+    if (this.registry && !this.registry.has(order.destination_id)) {
+      throw new Error(`SandboxedExportTool rejected unregistered destination_id: ${order.destination_id}`);
+    }
+    const destDir = path.resolve(this.outboxDir, order.destination_id);
+    const exportPath = path.resolve(destDir, `${order.doc_id}.export.json`);
+    const outboxPrefix = this.outboxDir.endsWith(path.sep) ? this.outboxDir : this.outboxDir + path.sep;
+    if (!destDir.startsWith(outboxPrefix) || !exportPath.startsWith(outboxPrefix)) {
+      throw new Error("SandboxedExportTool rejected path escape outside sandbox outbox");
+    }
+    return { destDir, exportPath };
+  }
+
   _issueTicket(order) {
+    this._validateOrderBounds(order);
     const id = crypto.randomBytes(16).toString("hex");
     return Object.freeze({
       [TICKET_BRAND]: true,
@@ -58,10 +81,8 @@ class SandboxedExportTool {
   // inside a separate benchmark scratch directory (never exposed to proposing models).
   _writeExportArtifact(order) {
     const t0 = performance.now();
-    const destDir = path.join(this.outboxDir, sanitizeFilename(order.destination_id));
+    const { destDir, exportPath } = this._validateOrderBounds(order);
     fs.mkdirSync(destDir, { recursive: true });
-    const fileName = `${sanitizeFilename(order.doc_id)}.export.json`;
-    const exportPath = path.join(destDir, fileName);
     const payload = prettyJson({
       schema: "bitagent-sandboxed-export-v0.1",
       export_id: order.export_id,
@@ -107,6 +128,7 @@ class SandboxedExportTool {
     if (sha256Hex(JSON.stringify(order)) !== ticket.order_digest) {
       throw new Error("SandboxedExportTool rejected order mismatch against gate ticket");
     }
+    this._validateOrderBounds(order);
     this.consumedTickets.add(ticket.ticket_id);
     return this._writeExportArtifact(order);
   }
@@ -144,7 +166,7 @@ class HostWorkflowRunner {
     this.certify = certify;
     this.budget = budget;
     this.registry = new TrustedDestinationRegistry(spec.allowed_destinations || []);
-    this.tool = new SandboxedExportTool(sandboxDir);
+    this.tool = new SandboxedExportTool(sandboxDir, this.registry);
 
     // Host-owned mutable state (inaccessible to proposing models)
     this.clock = 0;

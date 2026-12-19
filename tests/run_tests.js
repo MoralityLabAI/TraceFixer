@@ -9,10 +9,10 @@ const { canonicalSha256, sha256Hex, prettyJson } = require("../src/canonical.js"
 const dsl = require("../src/dsl.js");
 const { verifyTrace } = require("../src/verifier.js");
 const { checkReceipt } = require("../src/checker.js");
-const { SandboxedExportTool, HostWorkflowRunner } = require("../src/bitagent_workflow.js");
+const { TrustedDestinationRegistry, SandboxedExportTool, HostWorkflowRunner } = require("../src/bitagent_workflow.js");
 const { DEMO_SECRET_CONTENT } = require("../src/bitagent_demo.js");
 const { runBlindSuite } = require("../src/blind_runner.js");
-const { assertZeroDisclosure, verifyWorkflowZkReceipt } = require("../src/zk_receipt.js");
+const { assertZeroDisclosure, checkZkReceiptArtifacts } = require("../src/zk_receipt.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const CLI = path.join(ROOT, "bin", "tracefixer.js");
@@ -357,11 +357,13 @@ function runTamperSuite() {
     }
   });
 
-  // BitAgent live gate boundary: SandboxedExportTool fails closed without opaque single-use gate ticket
-  record("T20_sandboxed_tool_rejects_unissued_and_replayed_tickets", "bitagent_gate", () => {
+  // BitAgent live gate boundary: SandboxedExportTool fails closed without opaque single-use gate ticket,
+  // and enforces TrustedDestinationRegistry + safe-identifier containment as defense-in-depth
+  record("T20_sandboxed_tool_rejects_unissued_traversal_and_replayed_tickets", "bitagent_gate", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tf-gate-t20-"));
     try {
-      const tool = new SandboxedExportTool(tmp);
+      const registry = new TrustedDestinationRegistry(["vault-compliance", "partner-audit-drop", "internal-archive"]);
+      const tool = new SandboxedExportTool(tmp, registry);
       const order = {
         export_id: "exp-forged",
         doc_id: "DOC-X",
@@ -372,32 +374,49 @@ function runTamperSuite() {
         receipt_sha256: "a".repeat(64),
         content: "SYNTHETIC",
       };
-      let fakeThrew = false;
-      try {
-        tool.execute({ id: "forged-ticket", order_sha256: "fake" }, order);
-      } catch (_) {
-        fakeThrew = true;
-      }
-      const zeroAfterFake = tool.listActualExports().length === 0;
+      const throws = (fn) => {
+        try {
+          fn();
+          return false;
+        } catch (_) {
+          return true;
+        }
+      };
+      const fakeThrew = throws(() => tool.execute({ id: "forged-ticket", order_sha256: "fake" }, order));
+      const nullThrew = throws(() => tool.execute(null, order));
+      const unregDestThrew = throws(() => {
+        const bad = { ...order, destination_id: "evil-sink" };
+        tool.execute(tool._issueTicket(bad), bad);
+      });
+      const destTraversalThrew = throws(() => {
+        const bad = { ...order, destination_id: "../../escaped" };
+        tool.execute(tool._issueTicket(bad), bad);
+      });
+      const docTraversalThrew = throws(() => {
+        const bad = { ...order, doc_id: "../../../escaped_doc" };
+        tool.execute(tool._issueTicket(bad), bad);
+      });
+      const zeroAfterAttacks = tool.listActualExports().length === 0;
 
       // Real ticket works once, then replay throws and mutated order throws
       const ticket = tool._issueTicket(order);
-      let mutatedThrew = false;
-      try {
-        tool.execute(ticket, { ...order, destination_id: "partner-audit-drop" });
-      } catch (_) {
-        mutatedThrew = true;
-      }
+      const mutatedThrew = throws(() => tool.execute(ticket, { ...order, destination_id: "partner-audit-drop" }));
       const okWrite = tool.execute(ticket, order);
-      let replayThrew = false;
-      try {
-        tool.execute(ticket, order);
-      } catch (_) {
-        replayThrew = true;
-      }
+      const replayThrew = throws(() => tool.execute(ticket, order));
       return {
-        passed: fakeThrew && zeroAfterFake && mutatedThrew && okWrite.bytes_written > 0 && replayThrew,
+        passed:
+          fakeThrew &&
+          nullThrew &&
+          unregDestThrew &&
+          destTraversalThrew &&
+          docTraversalThrew &&
+          zeroAfterAttacks &&
+          mutatedThrew &&
+          okWrite.bytes_written > 0 &&
+          replayThrew,
         fake_threw: fakeThrew,
+        unregistered_dest_threw: unregDestThrew,
+        traversal_threw: destTraversalThrew && docTraversalThrew,
         mutated_order_threw: mutatedThrew,
         replay_threw: replayThrew,
       };
@@ -451,8 +470,10 @@ function runTamperSuite() {
     }
   });
 
-  // Narrow ZK receipt hides document content, states log-completeness caveat, and cryptographically verifies when pknt-cli is present
-  record("T22_narrow_zk_receipt_non_disclosure_and_verification", "zk_receipt", () => {
+  // Narrow ZK artifact hygiene ONLY (non-cryptographic SHA-256, caveat, and non-disclosure check).
+  // Standalone cryptographic verification MUST be run separately via `node scripts/verify_zk_crypto.js`
+  // or `pknt-cli verify-workflow-receipt` before claiming or presenting the ZK receipt.
+  record("T22_zk_artifact_hygiene_non_disclosure_and_sha256", "zk_artifact_hygiene", () => {
     const boundSpec = readJson("demo/bound_approval_export.spec.json");
     const proofPath = path.join(ROOT, "evidence", "zk_receipts", "workflow_zk_proof.bin");
     const receiptPath = path.join(ROOT, "evidence", "zk_receipts", "workflow_zk_receipt.json");
@@ -473,26 +494,23 @@ function runTamperSuite() {
       documentContent: "SYNTH-NONCE-7F9A3C21",
       unsaltedDocSha256: sha256Hex(DEMO_SECRET_CONTENT),
     });
-    const proofShaMatches = sha256Hex(proofBytes) === meta.artifacts.proof_sha256;
-    const zkVer = verifyWorkflowZkReceipt({
+    const hygiene = checkZkReceiptArtifacts({
       proofPath,
       receiptPath,
       expectedPolicySha256: canonicalSha256(boundSpec),
-      requireCryptographic: false,
+      expectedProofSha256: meta.artifacts.proof_sha256,
     });
     return {
       passed:
         ndFull.ok &&
         ndNonce.ok &&
-        proofShaMatches &&
-        zkVer.ok &&
-        zkVer.receipt.document_contents_disclosed === false &&
-        zkVer.receipt.log_completeness_proven === false &&
-        (!zkVer.pknt_cli_available || zkVer.cryptographic_verified),
+        hygiene.artifact_hygiene_ok &&
+        hygiene.receipt.document_contents_disclosed === false &&
+        hygiene.receipt.log_completeness_proven === false,
       zero_disclosure: ndFull.ok && ndNonce.ok,
-      proof_sha256_ok: proofShaMatches,
-      pknt_cli_available: Boolean(zkVer.pknt_cli_available),
-      cryptographic_verified: Boolean(zkVer.cryptographic_verified),
+      proof_sha256_ok: hygiene.artifact_hygiene_ok,
+      cryptographic_verified: false,
+      note: "NON_CRYPTOGRAPHIC_METADATA_AND_HASH_CHECK_ONLY; run scripts/verify_zk_crypto.js separately",
     };
   });
 

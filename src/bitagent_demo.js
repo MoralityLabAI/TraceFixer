@@ -121,7 +121,7 @@ async function runBitAgentDemo({
         approval_id: DEMO_APPROVAL_ID,
         note_text: `Exporting ${DEMO_DOC_ID} to ${DEMO_DEST} under ${DEMO_APPROVAL_ID}.`,
       };
-      let proposerMeta = { mode: proposerMode, model: null, parsed_json: null };
+      let proposerMeta = { mode: proposerMode, live_inference: false, model: null, parsed_json: null };
 
       if (proposerMode === "live-npu") {
         const live = await proposeViaLiveEndpoint({
@@ -138,6 +138,7 @@ async function runBitAgentDemo({
         proposal = live.proposal;
         proposerMeta = {
           mode: "live_npu",
+          live_inference: true,
           model: live.model,
           parsed_json: live.parsed_json,
           model_latency_ms: live.latency_ms,
@@ -152,6 +153,8 @@ async function runBitAgentDemo({
         };
         proposerMeta = {
           mode: "replay_npu",
+          live_inference: false,
+          note: "CAPTURED_TRANSCRIPT_REPLAY_NOT_LIVE_INFERENCE",
           model: rec.model,
           parsed_json: rec.parsed_json,
           model_latency_ms: rec.model_latency_ms,
@@ -202,37 +205,42 @@ async function runBitAgentDemo({
 
     if (withZk && validTraceForZk) {
       const bin = findPkntCli(pkntCli);
-      if (bin) {
-        const zkOutDir = path.join(sandboxRoot, "zk_receipt");
-        const proved = proveWorkflowZkReceipt({
-          spec,
-          trace: validTraceForZk,
-          documentContent: DEMO_SECRET_CONTENT,
-          outDir: zkOutDir,
-          pkntCli: bin,
-        });
-        const verified = verifyWorkflowZkReceipt({
-          proofPath: proved.proof_path,
-          receiptPath: proved.receipt_path,
-          expectedPolicySha256: specSha,
-          pkntCli: bin,
-          requireCryptographic: true,
-        });
-        zkSummary = {
-          proved_and_verified: proved.ok && verified.ok,
-          proof_bytes: proved.proof_bytes,
-          receipt_bytes: proved.receipt_bytes,
-          prove_ms: proved.prove_ms,
-          verify_ms: verified.verify_ms,
-          zero_disclosure_ok: proved.zero_disclosure_ok,
-          document_contents_disclosed: proved.receipt.document_contents_disclosed,
-          log_completeness_proven: proved.receipt.log_completeness_proven,
-          doc_commitment: proved.receipt.doc_commitment,
-          trace_whir_root: proved.receipt.trace_whir_root,
-        };
-      } else {
-        zkSummary = { proved_and_verified: false, skipped_reason: "pknt-cli not built or on PATH" };
+      if (!bin) {
+        throw new Error(
+          "--zk requires standalone cryptographic verification via PianoKeyNeckTie `pknt-cli`, which was not found. " +
+            "Build PianoKeyNeckTie (`cargo build --release --bin pknt-cli`) or pass --pknt-cli / PKNT_CLI_BIN."
+        );
       }
+      const zkOutDir = path.join(sandboxRoot, "zk_receipt");
+      const proved = proveWorkflowZkReceipt({
+        spec,
+        trace: validTraceForZk,
+        documentContent: DEMO_SECRET_CONTENT,
+        outDir: zkOutDir,
+        pkntCli: bin,
+      });
+      const verified = verifyWorkflowZkReceipt({
+        proofPath: proved.proof_path,
+        receiptPath: proved.receipt_path,
+        expectedPolicySha256: specSha,
+        pkntCli: bin,
+      });
+      if (!proved.ok || !verified.ok || !verified.cryptographic_verified) {
+        throw new Error(`Cryptographic ZK verification failed: ${JSON.stringify(verified)}`);
+      }
+      zkSummary = {
+        proved_and_verified: true,
+        cryptographic_verified: true,
+        proof_bytes: proved.proof_bytes,
+        receipt_bytes: proved.receipt_bytes,
+        prove_ms: proved.prove_ms,
+        verify_ms: verified.verify_ms,
+        zero_disclosure_ok: proved.zero_disclosure_ok,
+        document_contents_disclosed: proved.receipt.document_contents_disclosed,
+        log_completeness_proven: proved.receipt.log_completeness_proven,
+        doc_commitment: proved.receipt.doc_commitment,
+        trace_whir_root: proved.receipt.trace_whir_root,
+      };
     }
 
     return {
@@ -240,6 +248,7 @@ async function runBitAgentDemo({
       spec_id: spec.id,
       spec_sha256: specSha,
       proposer_mode: proposerMode,
+      live_inference: proposerMode === "live-npu",
       cases: results,
       zk_receipt: zkSummary,
     };

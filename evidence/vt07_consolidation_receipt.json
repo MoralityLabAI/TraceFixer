@@ -14,24 +14,24 @@
           "valid_rate": 1,
           "unsat_count": 40,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 1.1111,
-          "median_ms": 1.3348
+          "family_balanced_median_ms": 1.9463,
+          "median_ms": 2.1029
         },
         "dev": {
           "tasks": 64,
           "valid_rate": 1,
           "unsat_count": 32,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 4.6894,
-          "median_ms": 4.632
+          "family_balanced_median_ms": 4.764,
+          "median_ms": 4.966
         },
         "test": {
           "tasks": 32,
           "valid_rate": 1,
           "unsat_count": 16,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 1.398,
-          "median_ms": 1.5157
+          "family_balanced_median_ms": 2.0886,
+          "median_ms": 1.3313
         }
       }
     },
@@ -43,24 +43,24 @@
           "valid_rate": 1,
           "unsat_count": 40,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 0.656,
-          "median_ms": 0.8744
+          "family_balanced_median_ms": 0.9872,
+          "median_ms": 1.0325
         },
         "dev": {
           "tasks": 64,
           "valid_rate": 1,
           "unsat_count": 32,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 4.5596,
-          "median_ms": 4.4648
+          "family_balanced_median_ms": 5.5187,
+          "median_ms": 5.6975
         },
         "test": {
           "tasks": 32,
           "valid_rate": 1,
           "unsat_count": 16,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 0.3698,
-          "median_ms": 0.3078
+          "family_balanced_median_ms": 0.4141,
+          "median_ms": 0.3774
         }
       }
     },
@@ -72,24 +72,24 @@
           "valid_rate": 1,
           "unsat_count": 40,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 0.7002,
-          "median_ms": 0.6394
+          "family_balanced_median_ms": 0.5503,
+          "median_ms": 0.5397
         },
         "dev": {
           "tasks": 64,
           "valid_rate": 1,
           "unsat_count": 32,
-          "within_budget_rate": 0.984375,
-          "family_balanced_median_ms": 4.9581,
-          "median_ms": 4.9571
+          "within_budget_rate": 1,
+          "family_balanced_median_ms": 2.8272,
+          "median_ms": 2.6712
         },
         "test": {
           "tasks": 32,
           "valid_rate": 1,
           "unsat_count": 16,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 0.5153,
-          "median_ms": 0.4995
+          "family_balanced_median_ms": 0.3643,
+          "median_ms": 0.3387
         }
       }
     },
@@ -101,24 +101,24 @@
           "valid_rate": 1,
           "unsat_count": 40,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 0.6783,
-          "median_ms": 0.6587
+          "family_balanced_median_ms": 0.3817,
+          "median_ms": 0.3544
         },
         "dev": {
           "tasks": 64,
           "valid_rate": 1,
           "unsat_count": 32,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 4.3606,
-          "median_ms": 3.6474
+          "family_balanced_median_ms": 2.2949,
+          "median_ms": 2.1445
         },
         "test": {
           "tasks": 32,
           "valid_rate": 1,
           "unsat_count": 16,
           "within_budget_rate": 1,
-          "family_balanced_median_ms": 0.3574,
-          "median_ms": 0.3624
+          "family_balanced_median_ms": 0.3088,
+          "median_ms": 0.2791
         }
       }
     }

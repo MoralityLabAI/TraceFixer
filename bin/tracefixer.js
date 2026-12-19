@@ -23,7 +23,7 @@ Usage:
   node bin/tracefixer.js zk-prove      --spec <spec.json> --trace <trace.json> --doc <file> --out-dir <dir> [--pknt-cli <path>]
   node bin/tracefixer.js zk-verify     --proof <proof.bin> --receipt <receipt.json> [--spec <spec.json>] [--pknt-cli <path>]
   node bin/tracefixer.js eval          [--out <eval.json>] [--reps <N>]
-  node bin/tracefixer.js repro
+  node bin/tracefixer.js repro         [--require-zk-crypto] [--pknt-cli <path>]
 
 Verify options:
   --out <path>                Write receipt JSON to file (default: stdout)
@@ -183,12 +183,21 @@ async function runBitAgentDemoCmd(args) {
   }
 
   console.log("TraceFixer x BitAgent Live Enforcement Demo — Sandboxed Document Export Gate");
-  console.log(`Spec: demo/bound_approval_export.spec.json | Proposer: ${proposerMode}`);
+  const modeLabel =
+    proposerMode === "live-npu"
+      ? "live-npu [LIVE MODEL INFERENCE]"
+      : proposerMode === "replay-npu"
+        ? "replay-npu [CAPTURED TRANSCRIPT REPLAY — NOT LIVE INFERENCE]"
+        : "direct [HOST FIXTURE PROPOSALS — NOT LIVE INFERENCE]";
+  console.log(`Spec: demo/bound_approval_export.spec.json | Proposer: ${modeLabel}`);
   console.log("Policy: approval binds exact doc_id + doc_sha256 + registered destination + expiry; REJECTED & UNKNOWN block export.\n");
 
   for (const c of summary.cases) {
     const effect = c.executed ? `WRITTEN (${c.exported_paths[0]})` : "BLOCKED (0 files written)";
-    const modelTag = c.proposer && c.proposer.model ? ` model=${c.proposer.model}` : "";
+    const modelTag =
+      c.proposer && c.proposer.model
+        ? ` ${c.proposer.live_inference ? "live_model" : "captured_transcript"}=${c.proposer.model}`
+        : "";
     console.log(
       `[${c.label.padEnd(10)}] verdict=${c.verdict.padEnd(8)} check=${c.check_status} gate=${c.gate_ms}ms${modelTag} | ${effect}`
     );
@@ -196,15 +205,11 @@ async function runBitAgentDemoCmd(args) {
   }
   if (summary.zk_receipt) {
     const z = summary.zk_receipt;
-    if (z.proved_and_verified) {
-      console.log(
-        `\n[zk-receipt] PROVED & VERIFIED (JohnsonBound >=100-bit p3-whir + LogUp): ` +
+    console.log(
+      `\n[zk-receipt] CRYPTOGRAPHICALLY PROVED & VERIFIED via pknt-cli (JohnsonBound >=100-bit p3-whir + LogUp): ` +
         `proof=${z.proof_bytes}B prove=${z.prove_ms}ms verify=${z.verify_ms}ms ` +
         `doc_disclosed=${z.document_contents_disclosed} log_completeness_proven=${z.log_completeness_proven}`
-      );
-    } else {
-      console.log(`\n[zk-receipt] skipped: ${z.skipped_reason || "unavailable"}`);
-    }
+    );
   }
   return 0;
 }
@@ -259,10 +264,9 @@ function runZkVerifyCmd(args) {
     receiptPath: args.receipt,
     expectedPolicySha256: expectedPolicySha,
     pkntCli: args["pknt-cli"] || null,
-    requireCryptographic: true,
   });
   process.stdout.write(prettyJson(out));
-  return out.ok ? 0 : 4;
+  return out.ok && out.cryptographic_verified ? 0 : 4;
 }
 
 function runEval(args) {
@@ -327,7 +331,10 @@ async function main() {
     else if (cmd === "eval") code = runEval(args);
     else if (cmd === "repro") {
       const { runRepro } = require(path.join(ROOT, "scripts", "run_repro.js"));
-      code = await runRepro();
+      code = await runRepro({
+        requireZkCrypto: Boolean(args["require-zk-crypto"]),
+        pkntCli: args["pknt-cli"] || null,
+      });
     } else {
       console.error(`Unknown command: ${cmd}\n`);
       process.stdout.write(HELP);

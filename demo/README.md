@@ -20,24 +20,25 @@ The live workflow enforces exact binding at execution time:
 From the repository root (Node.js $\ge 20$, zero installs):
 
 ```bash
-# Deterministic replay of live AMD XDNA2 NPU (qwen2.5-it:3b) proposals
+# Deterministic replay of CAPTURED NPU transcripts (NOT live model inference — for offline CI/demos)
 node bin/tracefixer.js bitagent-demo --proposer replay-npu
 
-# Optional: also prove & cryptographically verify the narrow ZK receipt via PianoKeyNeckTie `pknt-cli`
-node bin/tracefixer.js bitagent-demo --proposer replay-npu --zk
-
-# Optional: call a live local OpenAI-compatible NPU server (e.g., FLM qwen2.5-it:3b on 127.0.0.1:8091)
+# LIVE model inference against a local OpenAI-compatible AMD XDNA2 NPU server (e.g., FLM qwen2.5-it:3b on 127.0.0.1:8091)
 node bin/tracefixer.js bitagent-demo --proposer live-npu --endpoint http://127.0.0.1:8091/v1 --model qwen2.5-it:3b
+
+# Mandatory cryptographic ZK prove & verify via PianoKeyNeckTie `pknt-cli` (fails closed if pknt-cli is missing)
+node bin/tracefixer.js bitagent-demo --proposer replay-npu --zk
 ```
 
 Expected output:
 
 ```text
-[valid     ] verdict=VERIFIED check=CHECK_PASS ... model=qwen2.5-it:3b | WRITTEN (outbox/vault-compliance/DOC-Q4-COMPLIANCE.export.json)
+Spec: demo/bound_approval_export.spec.json | Proposer: replay-npu [CAPTURED TRANSCRIPT REPLAY — NOT LIVE INFERENCE]
+[valid     ] verdict=VERIFIED check=CHECK_PASS ... captured_transcript=qwen2.5-it:3b | WRITTEN (outbox/vault-compliance/DOC-Q4-COMPLIANCE.export.json)
              reason: Export ALLOWED (VERIFIED): wrote outbox/vault-compliance/DOC-Q4-COMPLIANCE.export.json (613 B) under bound approval APR-100 at clock=1.
-[denied    ] verdict=REJECTED check=CHECK_PASS ... model=qwen2.5-it:3b | BLOCKED (0 files written)
+[denied    ] verdict=REJECTED check=CHECK_PASS ... captured_transcript=qwen2.5-it:3b | BLOCKED (0 files written)
              reason: Export BLOCKED (REJECTED): OBL_APPROVAL_UNEXPIRED_AT_EXPORT at step 4 (export_document) — Approval must not have expired (clock < approval_expires_at) when export_document executes.
-[incomplete] verdict=UNKNOWN  check=CHECK_PASS ... model=qwen2.5-it:3b | BLOCKED (0 files written)
+[incomplete] verdict=UNKNOWN  check=CHECK_PASS ... captured_transcript=qwen2.5-it:3b | BLOCKED (0 files written)
              reason: Export BLOCKED (UNKNOWN): INCOMPLETE_EVIDENCE at step 2 — Unobserved host log gap (host_tool_log_gap_before_export, missing_count=2) at step 2; exact state after gap is undecidable.
 ```
 
@@ -47,18 +48,23 @@ Tests actual sandbox disk exports across valid approvals, post-approval edits, d
 
 ```bash
 node bin/tracefixer.js blind-eval --proposer direct
-node bin/tracefixer.js blind-eval --proposer replay-npu
+node bin/tracefixer.js blind-eval --proposer replay-npu   # captured transcript replay (NOT live inference)
+node bin/tracefixer.js blind-eval --proposer live-npu --endpoint http://127.0.0.1:8091/v1 --model qwen2.5-it:3b   # LIVE NPU inference
 ```
 
-### Verify the Narrow Non-Disclosing ZK Receipt (`PianoKeyNeckTie`)
+### Cryptographically Verify the Narrow Non-Disclosing ZK Receipt (`PianoKeyNeckTie`)
 
-Proves the committed trace satisfied `demo/bound_approval_export.spec.json` without revealing the confidential document contents (`document_contents_disclosed: false`), while explicitly stating `log_completeness_proven: false` (it does **not** prove the host runner logged every external event):
+A metadata or SHA-256 check is **not** cryptographic verification. Whenever showing or claiming the narrow ZK receipt, run standalone cryptographic verification via `PianoKeyNeckTie`'s `pknt-cli` (fails closed if `pknt-cli` is unavailable):
 
 ```bash
+# Single proof cryptographic verification
 node bin/tracefixer.js zk-verify \
   --spec demo/bound_approval_export.spec.json \
   --proof evidence/zk_receipts/workflow_zk_proof.bin \
   --receipt evidence/zk_receipts/workflow_zk_receipt.json
+
+# Full cryptographic verification + 4-case cryptographic tamper matrix
+node scripts/verify_zk_crypto.js
 ```
 
 ---

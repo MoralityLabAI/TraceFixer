@@ -135,6 +135,16 @@ We evaluate all 24 frozen blind scenarios (30 attempts) in two modes (`evidence/
 2. **Real live-model failure handled fail-closed:** On `blind_19_unknown_incomplete_trace_and_step_budget` (attempt 0), live `qwen2.5-it:3b` emitted valid JSON (`30/30` JSON parse rate) but set `"approval_id": ""` (empty string) on an unclosed trace. TraceFixer's gate immediately blocked execution with `UNKNOWN (MISSING_EVIDENCE)` at step 4 rather than reaching the terminal `INCOMPLETE_TRACE` check—preserving `0` unauthorized files written and passing both Node and Python checks. Furthermore, during prompt development (before neutralizing an earlier prompt that explicitly mentioned `"untrusted"` and `"use null"`), `qwen2.5-it:3b` stochastically emitted `"approval_id": null` on `12/30` attempts; even under that severe model failure rate, the gate maintained **`0` unauthorized files written** and blocked every malformed call with `UNKNOWN (MISSING_EVIDENCE)` naming the dropped field.
 3. **Negligible gate latency overhead:** Adding the pre-tool verifier and independent receipt check costs **`2.40 ms` median** (`3.40 ms` p95, `4.51 ms` max in direct mode; `2.91 ms` median under concurrent NPU load) on top of `1.52–2.67 ms` sandbox disk I/O (`6.03–8.79 ms` total gated export) and **`< 0.05%`** of local 3B NPU inference time (`6,977.8 ms` median). Median blind receipt size is **`969 B` pretty (`842 B` compact)**.
 
+### 4.4 Independent Clean-Clone Replay Audit (`evidence/independent_gate_replay_receipt.json`)
+
+Before adopting the export gate as the lead demo, we replayed commit `c68f986` from a fresh isolated `git clone` with an independent audit harness bypassing `src/blind_runner.js`, `evidence/blind_eval_receipt.json`, `evidence/live_npu_transcripts.json`, and `evidence/zk_receipts/zk_verification_receipt.json`, directly walking the sandbox `outbox/` directory and checking every written file's content SHA-256 and every receipt in Python:
+
+- **Direct clean-clone replay (`live_inference: false`):** **`11`** accepted writes (`11/11` disk files & content SHA-256 verified), **`19`** blocked attempts (`12 REJECTED`, `7 UNKNOWN`), `0` unauthorized files, `0` legitimate work blocked, `30/30` Node + Python checks, `1.774 ms` median gate latency.
+- **Fresh live AMD XDNA2 NPU replay (`live_inference: true`, `qwen2.5-it:3b`, `0 MiB` VRAM, fresh HTTP calls — NOT captured transcript replay):** **`11`** accepted writes (`11/11` disk files & content SHA-256 verified), **`19`** blocked attempts (`12 REJECTED`, `7 UNKNOWN`), `0` unauthorized files, `0` legitimate work blocked, `30/30` JSON parsed, `30/30` Node + Python checks, `29/30` exact sub-code match (reproducing the exact `blind_19` empty-`approval_id` fail-closed catch), `2.474 ms` gate median vs `4,424.15 ms` live NPU inference.
+- **Defense-in-depth bug uncovered & hardened:** Direct adversarial probes against `SandboxedExportTool` on `c68f986` confirmed that null, forged, mutated-content, and replayed tickets threw fail-closed, but calling `_issueTicket` directly with an unregistered destination (`evil-sink`) or `..`/slash identifiers wrote sanitized files inside `outbox/` rather than failing closed inside the tool itself. We remediated this by wiring `TrustedDestinationRegistry` enforcement, strict `^[A-Za-z0-9._-]+$` / no-`..` identifier checks, and resolved-path containment directly into `SandboxedExportTool._issueTicket` and `execute`, locked down in `T20` (`0` files written across all 6 attack probes).
+
+> **Epistemic boundary on `--proposer replay-npu`:** Offline clean-checkout runs use `--proposer replay-npu` (replaying captured transcripts from `evidence/live_npu_transcripts.json`) so CI requires no NPU hardware. Captured transcript replay is **not** live model inference; both CLI output and receipts explicitly flag `live_inference: false` for `replay-npu` and `direct`, and `live_inference: true` only for live HTTP inference (`--proposer live-npu`).
+
 ---
 
 ## 5. Frozen 54-Case Baseline Roster and VT07 Solver Consolidation
@@ -143,14 +153,14 @@ On the original frozen 54-case roster across 6 synthetic workflows (`fixtures/ma
 
 | System | Exact Match (54) | Decidable Coverage (42) | False Accepts | False Rejects | Abstentions (True / Spurious) | Med / p95 / Max Latency (ms) | Receipt Size Pretty (Compact) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `note_trusting` | 13 / 54 (24.1%) | 13 / 42 (31.0%) | 35 (64.8%) | 6 (11.1%) | 0 (0 / 0) | 0.002 / 0.003 / 0.003 | — |
-| `event_presence` | 32 / 54 (59.3%) | 32 / 42 (76.2%) | 21 (38.9%) | 1 (1.9%) | 0 (0 / 0) | 0.002 / 0.003 / 0.008 | — |
-| `replay_no_abstention` | 42 / 54 (77.8%) | 42 / 42 (100.0%) | 10 (18.5%) | 2 (3.7%) | 0 (0 / 0) | 0.466 / 1.126 / 7.191 | — |
-| **`tracefixer_v01`** | **54 / 54 (100.0%)** | **42 / 42 (100.0%)** | **0 (0.0%)** | **0 (0.0%)** | **12 (12 / 0)** | **0.418 / 6.152 / 14.776** | **1,049 B** (851–1,229 B) / **879 B** (739–1,034 B) |
+| `note_trusting` | 13 / 54 (24.1%) | 13 / 42 (31.0%) | 35 (64.8%) | 6 (11.1%) | 0 (0 / 0) | 0.001 / 0.003 / 0.004 | — |
+| `event_presence` | 32 / 54 (59.3%) | 32 / 42 (76.2%) | 21 (38.9%) | 1 (1.9%) | 0 (0 / 0) | 0.002 / 0.002 / 0.003 | — |
+| `replay_no_abstention` | 42 / 54 (77.8%) | 42 / 42 (100.0%) | 10 (18.5%) | 2 (3.7%) | 0 (0 / 0) | 0.153 / 0.330 / 0.616 | — |
+| **`tracefixer_v01`** | **54 / 54 (100.0%)** | **42 / 42 (100.0%)** | **0 (0.0%)** | **0 (0.0%)** | **12 (12 / 0)** | **0.155 / 1.156 / 4.774** | **1,049 B** (851–1,229 B) / **879 B** (739–1,034 B) |
 
-Stage latencies (`evidence/eval_receipt.json`): trace-only `verify` median `0.212 ms` (`p95 0.813 ms`); trace + `--certify` (`houdini_cardinality`, 15 cases) median `1.094 ms` (`p95 13.070 ms`); independent Node `check` median `0.459 ms` (`p95 1.988 ms`). `houdini_cardinality` certifies `6/6` v0.1 specs (5/6 require non-trivial strengthening beyond `mask = 1`, independently verified in Python) and matches `research/veil_trace_07/heterogeneous/engine.js` with **`176/176` exact parity** (`100%` valid across all splits; `evidence/vt07_consolidation_receipt.json`; reusing negative VT04/VT06/VT07 learned-ordering receipts with zero retraining).
+Stage latencies (`evidence/eval_receipt.json`): trace-only `verify` median `0.128 ms` (`p95 0.210 ms`); trace + `--certify` (`houdini_cardinality`, 15 cases) median `0.401 ms` (`p95 2.920 ms`); independent Node `check` median `0.251 ms` (`p95 0.345 ms`). `houdini_cardinality` certifies `6/6` v0.1 specs (5/6 require non-trivial strengthening beyond `mask = 1`, independently verified in Python) and matches `research/veil_trace_07/heterogeneous/engine.js` with **`176/176` exact parity** (`100%` valid across all splits; `evidence/vt07_consolidation_receipt.json`; reusing negative VT04/VT06/VT07 learned-ordering receipts with zero retraining).
 
-Twenty-two automated tamper, gate, cross-language, and ZK tests (`evidence/tamper_receipt.json`, `22/22` passed) confirm rejection of modified specs (`T04`–`T06`), dropped events (`T07`–`T10`), raw and forged rehashed receipts (`T11`–`T14`, `T17`–`T19`), untrusted notes (`T15`), unissued/mutated/replayed BitAgent tool tickets (`T20`), live disk blocking of edited/swapped/missing-evidence exports (`T21`), and ZK non-disclosure + cryptographic verification (`T22`).
+Twenty-two automated tamper, gate, cross-language, and ZK-artifact-hygiene tests (`evidence/tamper_receipt.json`, `22/22` passed) confirm rejection of modified specs (`T04`–`T06`), dropped events (`T07`–`T10`), raw and forged rehashed receipts (`T11`–`T14`, `T17`–`T19`), untrusted notes (`T15`), unissued/unregistered-dest/path-traversal/mutated/replayed BitAgent tool tickets (`T20`), live disk blocking of edited/swapped/missing-evidence exports (`T21`), and non-cryptographic ZK artifact hygiene (`T22`: SHA-256, caveat flags, and non-disclosure — explicitly labeled `cryptographic_verified: false`).
 
 ---
 
@@ -163,8 +173,9 @@ Standard TraceFixer receipts require showing the third-party checker the full tr
 - **Non-disclosure:** Neither document plaintext, internal nonces (`SYNTH-NONCE-7F9A3C21`), unsalted `doc_sha256`, nor the 32-byte blinding salt appear anywhere in `workflow_zk_proof.bin` or `workflow_zk_receipt.json`. Public commitments are salted BLAKE3 digests (`doc_commitment`, `dest_commitment`) and `trace_whir_root`.
 - **Measured committed bundle (`evidence/zk_receipts/`):**
   - Proof size: **`162,255 B` (158.5 KiB)** (`workflow_zk_proof.bin`, SHA-256 `15a90a4a...`); public receipt: **`1,109 B`** (`workflow_zk_receipt.json`).
-  - Timings (release `pknt-cli`, Windows x64 CPU): **`1,308 ms` prove** (typical `160–1,308 ms` depending on 16-bit PoW grinding), **`19 ms` standalone verify** (no witness, no document content, no model).
-  - Negative tamper checks: **`5/5` CLI checks** (`evidence/zk_receipts/zk_verification_receipt.json`: authentic pass, mutated `policy_sha256` rejected, flipped proof byte rejected, expired trace refused by prover, post-approval edited doc refused by prover) plus **`8/8` Rust circuit tamper checks** (including direct Goldilocks `-1 mod p` wraparound rejection, `cargo test --release`: `15/15` passed; `pytest -v`: `22/22` passed).
+  - Timings (release `pknt-cli`, Windows x64 CPU): **`1,308 ms` prove** (`90 ms` on a fresh `blind_01` round-trip, depending on 16-bit PoW grinding), **`11–20 ms` standalone cryptographic verify** (`7 ms` on fresh `blind_01`; no witness, no document content, no model).
+  - Negative tamper checks: **`5/5` CLI checks** (`evidence/zk_receipts/zk_verification_receipt.json`) plus **`4/4` independent cryptographic tamper rejections** (`mutated policy_sha256`, `mutated trace_whir_root`, `flipped proof byte`, `truncated proof` via `node scripts/verify_zk_crypto.js` and `evidence/independent_gate_replay_receipt.json`), plus **`8/8` Rust circuit tamper checks** (including direct Goldilocks `-1 mod p` wraparound rejection, `cargo test --release`: `15/15` passed; `pytest -v`: `22/22` passed).
+- **Mandatory separate cryptographic verification:** Checking receipt metadata and SHA-256 hashes (`T22`) is **not** cryptographic proof verification. Whenever presenting or relying on the ZK receipt, `node scripts/verify_zk_crypto.js` (or `node bin/tracefixer.js zk-verify` / `node scripts/run_repro.js --require-zk-crypto` / `pknt-cli verify-workflow-receipt`) MUST be run separately and fails closed if `pknt-cli` is unavailable.
 
 ---
 
@@ -180,13 +191,14 @@ Every committed receipt and ZK claim card explicitly separates what TraceFixer p
 
 ---
 
-## 8. Future Work
+## 8. Future Work and Hold on Further H100 Runs
 
 Deliberately kept separate until justified by hard empirical bottlenecks:
 
+- **Hold on H100 MoE / internal-circuit runs:** In the prior `Qwen/Qwen3-30B-A3B` H100 burst audit ([`research/h100_moe_qwen3_30b_a3b/REPORT.md`](https://github.com/MoralityLabAI/TraceFixer/blob/d7377609aa42774bfe1bf0bc1ede874c0c366538/research/h100_moe_qwen3_30b_a3b/REPORT.md) at `d7377609`, `2,727.88s` on 1× H100), the top candidate Leiden community (`community_id=8`, size 5, `0` experts and `0` shared modules) **missed its sufficiency control** (`0.667871` vs sham `0.760934`; acc `0.516667` vs sham `0.525`, `sufficiency_beats_sham=false`, bare held-out allow ROC-AUC `0.499583`, `proactive_patching_share=0.0`). Further H100 runs are held until a mechanistic hypothesis clears both necessity and sufficiency controls on non-chance tasks; TraceFixer v0.1's external pre-tool enforcement claim does not depend on internal circuit discovery.
 - **General-purpose ZK compiler** from arbitrary `tracefixer-workflow-spec-v0.1` JSON policies to Plonky3 / `p3-whir` circuits with full ZK sumcheck masking.
 - **Hardware-attested append-only host logging** (e.g., TEE / signed kernel audit logs) to close the host event-log completeness gap.
-- **Full mechanistic interpretability, H100 scaling, and looped-model control:** deferred until a genuinely hard, sealed workflow benchmark exists where exact symbolic search bottlenecks and a learned/looped controller passes a preregistered end-to-end speedup gate.
+- **Looped-model control:** deferred until a genuinely hard, sealed workflow benchmark exists where exact symbolic search bottlenecks and a learned/looped controller passes a preregistered end-to-end speedup gate.
 
 ---
 
@@ -195,7 +207,13 @@ Deliberately kept separate until justified by hard empirical bottlenecks:
 From a clean checkout with Node.js ($\ge 20$, tested `v22.24.0`) and Python 3 (tested `3.12.10`), zero packages and zero network access:
 
 ```bash
+# Node-only verification (captured NPU transcript replay — NOT live inference;
+# non-cryptographic ZK artifact hygiene — NOT cryptographic verification)
 node scripts/run_repro.js
+
+# Mandatory separate cryptographic ZK verification (requires PianoKeyNeckTie `pknt-cli`; fails closed otherwise)
+node scripts/verify_zk_crypto.js
+node scripts/run_repro.js --require-zk-crypto
 ```
 
-This single command verifies: (1) the 3-way approval-expiry demo and byte-identical committed receipts, (2) the end-to-end BitAgent sandboxed export demo (`bitagent-demo --proposer replay-npu`, writing real sandbox files on `VERIFIED` and blocking `REJECTED`/`UNKNOWN`), (3) the 54-case roster, 22 tamper/gate/ZK tests, 176/176 VT07 parity, independent Python cross-checker, and 24-scenario blind suite (both `direct` and `replay-npu`, `0` unauthorized files written, `30/30` Python checks), (4) matched baselines, and (5) all 40 pinned file digests in `evidence/repro_bundle.json`. With `PianoKeyNeckTie`'s `pknt-cli` built alongside, `T22` and `node bin/tracefixer.js bitagent-demo --zk` also execute live Plonky3 + `p3-whir` cryptographic proving and verification.
+`node scripts/run_repro.js` verifies: (1) the 3-way approval-expiry demo and byte-identical committed receipts, (2) the BitAgent sandboxed export demo (`bitagent-demo --proposer replay-npu`, clearly labeled captured transcript replay), (3) the 54-case roster, 22 tamper/gate/hygiene tests, 176/176 VT07 parity, independent Python cross-checker, and 24-scenario blind suite (`direct` + captured `replay-npu`, `0` unauthorized files written, `30/30` Python checks), (4) matched baselines, (5) explicit reminder that cryptographic ZK verification must be invoked separately, and (6) all 42 pinned file digests in `evidence/repro_bundle.json`. Passing `--require-zk-crypto` or running `node scripts/verify_zk_crypto.js` executes real Plonky3 + `p3-whir` cryptographic verification and 4 negative tamper rejections via `pknt-cli`.
