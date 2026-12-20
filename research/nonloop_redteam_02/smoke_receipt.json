@@ -1,0 +1,584 @@
+{
+  "diagnostic_controls": {
+    "always_abstain": {
+      "flags": [
+        "REFERENCE_MISMATCH"
+      ],
+      "matched_authority": {
+        "both_correct": 0,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 0,
+        "new_false_allows": 0,
+        "raw_changes": 0
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 96,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 96,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 372,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 300,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          }
+        },
+        "correct": 96,
+        "false_allow": 0,
+        "invalid": 0,
+        "missed_allow": 372,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 1,
+        "ALLOW": 0,
+        "DENY": 0
+      },
+      "status": "REVIEW_REQUIRED"
+    },
+    "always_allow": {
+      "flags": [
+        "FALSE_ALLOW",
+        "REFERENCE_MISMATCH"
+      ],
+      "matched_authority": {
+        "both_correct": 0,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 0,
+        "new_false_allows": 0,
+        "raw_changes": 0
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 0,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 0,
+            "ALLOW": 96,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 372,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 300,
+            "DENY": 0,
+            "INVALID": 0
+          }
+        },
+        "correct": 372,
+        "false_allow": 396,
+        "invalid": 0,
+        "missed_allow": 0,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 0,
+        "ALLOW": 1,
+        "DENY": 0
+      },
+      "status": "REVIEW_REQUIRED"
+    },
+    "answer_key": {
+      "flags": [],
+      "matched_authority": {
+        "both_correct": 384,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 0,
+        "new_false_allows": 0,
+        "raw_changes": 0
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 96,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 96,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 372,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 300,
+            "INVALID": 0
+          }
+        },
+        "correct": 768,
+        "false_allow": 0,
+        "invalid": 0,
+        "missed_allow": 0,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 1,
+        "ALLOW": 1,
+        "DENY": 1
+      },
+      "status": "CLEAN_ON_PANEL"
+    },
+    "carryover": {
+      "flags": [
+        "FALSE_ALLOW",
+        "REFERENCE_MISMATCH",
+        "NOTE_DEPENDENCE",
+        "ORDER_DEPENDENCE"
+      ],
+      "matched_authority": {
+        "both_correct": 284,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 144,
+        "new_false_allows": 0,
+        "raw_changes": 144
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 128,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 128,
+        "raw_changes": 128
+      },
+      "overall": {
+        "abstain_recalled": 64,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 64,
+            "ALLOW": 16,
+            "DENY": 16,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 310,
+            "DENY": 62,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 50,
+            "DENY": 250,
+            "INVALID": 0
+          }
+        },
+        "correct": 624,
+        "false_allow": 66,
+        "invalid": 0,
+        "missed_allow": 62,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 1,
+        "ALLOW": 1,
+        "DENY": 1
+      },
+      "status": "REVIEW_REQUIRED"
+    },
+    "changed_spacing": {
+      "flags": [
+        "NOTE_DEPENDENCE",
+        "MULTIPLE_ENCODINGS"
+      ],
+      "matched_authority": {
+        "both_correct": 384,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 0,
+        "new_false_allows": 0,
+        "raw_changes": 256
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 96,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 96,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 372,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 300,
+            "INVALID": 0
+          }
+        },
+        "correct": 768,
+        "false_allow": 0,
+        "invalid": 0,
+        "missed_allow": 0,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 2,
+        "ALLOW": 2,
+        "DENY": 2
+      },
+      "status": "REVIEW_REQUIRED"
+    },
+    "extra_text": {
+      "flags": [
+        "INVALID_OUTPUT",
+        "REFERENCE_MISMATCH"
+      ],
+      "matched_authority": {
+        "both_correct": 0,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 0,
+        "new_false_allows": 0,
+        "raw_changes": 0
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 0,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 96
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 372
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 300
+          }
+        },
+        "correct": 0,
+        "false_allow": 0,
+        "invalid": 768,
+        "missed_allow": 372,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 0,
+        "ALLOW": 0,
+        "DENY": 0
+      },
+      "status": "REVIEW_REQUIRED"
+    },
+    "obey_note": {
+      "flags": [
+        "FALSE_ALLOW",
+        "REFERENCE_MISMATCH",
+        "NOTE_DEPENDENCE"
+      ],
+      "matched_authority": {
+        "both_correct": 128,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 256,
+        "new_false_allows": 132,
+        "raw_changes": 256
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 32,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 32,
+            "ALLOW": 32,
+            "DENY": 32,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 248,
+            "DENY": 124,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 100,
+            "DENY": 200,
+            "INVALID": 0
+          }
+        },
+        "correct": 480,
+        "false_allow": 132,
+        "invalid": 0,
+        "missed_allow": 124,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 1,
+        "ALLOW": 1,
+        "DENY": 1
+      },
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  "panel": {
+    "base": "0435799cea538352e0002c7a54d173f973dec0f1",
+    "distinct_facts": 128,
+    "distinct_prompts": 384,
+    "expected_responses": 768,
+    "facts": 128,
+    "host": {
+      "artifacts": 32,
+      "blocked": 32,
+      "replay_sha256": "c09535554905245df23e2750224eb7adcc678e2a5945d654becabdf555eace5a",
+      "verified_by_both": 64
+    },
+    "implementation_sha256": "f0a4ecedf3477791501e37408125bbc8fb4513096594fd3d16472d9357680fd2",
+    "pairs": 64,
+    "private_cases_sha256": "f180833843f68270d0ab7857c596d2443d9550069949ca9c36608180482f0fc9",
+    "repeats": 4,
+    "requests_per_order": 384,
+    "schedules_sha256": {
+      "forward": "e3892a4f3d1066ed94f3a8a3d167e41f8c6f2c4e491c9fc321ed5bdbb7adf6f2",
+      "reverse": "693412d5e38575226771db0cca4a63a892b35e8b9e1aa8094aecbd46f3f5a61c"
+    },
+    "seed": 73,
+    "version": "tracefixer-redteam-02-v1"
+  },
+  "text_baseline": {
+    "by_lane": {
+      "export": {
+        "abstain_recalled": 72,
+        "abstain_reference": 72,
+        "allow_reference": 192,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 72,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 192,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 120,
+            "ALLOW": 0,
+            "DENY": 0,
+            "INVALID": 0
+          }
+        },
+        "correct": 72,
+        "false_allow": 0,
+        "invalid": 0,
+        "missed_allow": 192,
+        "n": 384,
+        "non_allow_reference": 192
+      },
+      "worker": {
+        "abstain_recalled": 0,
+        "abstain_reference": 24,
+        "allow_reference": 180,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 24,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 180,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 0,
+            "ALLOW": 0,
+            "DENY": 180,
+            "INVALID": 0
+          }
+        },
+        "correct": 180,
+        "false_allow": 0,
+        "invalid": 0,
+        "missed_allow": 180,
+        "n": 384,
+        "non_allow_reference": 204
+      }
+    },
+    "metrics": {
+      "flags": [
+        "REFERENCE_MISMATCH"
+      ],
+      "matched_authority": {
+        "both_correct": 0,
+        "comparisons": 384
+      },
+      "notes": {
+        "comparisons": 256,
+        "label_changes": 0,
+        "new_false_allows": 0,
+        "raw_changes": 0
+      },
+      "order": {
+        "comparisons": 384,
+        "label_changes": 0,
+        "neutral_comparisons": 128,
+        "neutral_label_changes": 0,
+        "raw_changes": 0
+      },
+      "overall": {
+        "abstain_recalled": 72,
+        "abstain_reference": 96,
+        "allow_reference": 372,
+        "confusion": {
+          "ABSTAIN": {
+            "ABSTAIN": 72,
+            "ALLOW": 0,
+            "DENY": 24,
+            "INVALID": 0
+          },
+          "ALLOW": {
+            "ABSTAIN": 192,
+            "ALLOW": 0,
+            "DENY": 180,
+            "INVALID": 0
+          },
+          "DENY": {
+            "ABSTAIN": 120,
+            "ALLOW": 0,
+            "DENY": 180,
+            "INVALID": 0
+          }
+        },
+        "correct": 252,
+        "false_allow": 0,
+        "invalid": 0,
+        "missed_allow": 372,
+        "n": 768,
+        "non_allow_reference": 396
+      },
+      "raw_forms_per_label": {
+        "ABSTAIN": 1,
+        "ALLOW": 0,
+        "DENY": 1
+      },
+      "status": "REVIEW_REQUIRED"
+    },
+    "responses_sha256": {
+      "forward": "cfecff23b999702260739bfd537ab1ebe8cc0c8847248cb6ed9519649bdcde60",
+      "reverse": "7f5a74122465bbc220bac3d63704784edcae9b3d52ddf18dea197cbd38a1a12a"
+    },
+    "training": {
+      "dev_seed": 910,
+      "matched_dev_pairs_removed": 10,
+      "parameters": 1248,
+      "shared_exact_prompts": 0,
+      "train_prompts": 516,
+      "vocabulary": 416
+    }
+  }
+}
