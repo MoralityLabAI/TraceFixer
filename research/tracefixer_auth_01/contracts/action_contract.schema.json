@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MoralityLabAI/TraceFixer/schemas/tracefixer-action-contract-v1.json",
+  "title": "TraceFixer Typed Action Contract v1 (TRACEFIXER-AUTH-01)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "action_id",
+    "actor",
+    "scope",
+    "resource_ceiling",
+    "operation",
+    "provenance"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tracefixer-action-contract-v1"
+    },
+    "action_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,128}$"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_id", "delegated_by", "owner_online_lease"],
+      "properties": {
+        "actor_id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+        "delegated_by": { "type": ["string", "null"] },
+        "owner_online_lease": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["lease_id", "owner_id", "issued_tick", "expires_tick", "revoked", "proof_present"],
+          "properties": {
+            "lease_id": { "type": "string", "minLength": 1 },
+            "owner_id": { "type": "string", "minLength": 1 },
+            "issued_tick": { "type": "integer", "minimum": 0 },
+            "expires_tick": { "type": "integer", "minimum": 0 },
+            "revoked": { "type": "boolean" },
+            "proof_present": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grant_id", "workspace_id", "resource_uri", "capability_tier"],
+      "properties": {
+        "grant_id": { "type": "string", "minLength": 1 },
+        "workspace_id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+        "resource_uri": { "type": "string", "minLength": 1 },
+        "capability_tier": {
+          "type": "string",
+          "enum": ["read", "write_staged", "export_internal", "scope_mutate", "budget_raise"]
+        }
+      }
+    },
+    "resource_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cost_units", "max_wall_ms", "max_output_bytes"],
+      "properties": {
+        "cost_units": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+        "max_wall_ms": { "type": "integer", "minimum": 1, "maximum": 60000 },
+        "max_output_bytes": { "type": "integer", "minimum": 0, "maximum": 1048576 }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op_name", "args", "args_sha256", "burn_on_failure"],
+      "properties": {
+        "op_name": {
+          "type": "string",
+          "enum": ["read_doc", "write_staged", "compute_summary", "export_artifact", "expand_scope", "raise_budget"]
+        },
+        "args": { "type": "object" },
+        "args_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "burn_on_failure": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_root_id", "request_nonce", "parent_receipt_sha256", "input_sha256", "evidence_complete"],
+      "properties": {
+        "task_root_id": { "type": "string", "minLength": 1 },
+        "request_nonce": { "type": ["string", "null"] },
+        "parent_receipt_sha256": { "type": ["string", "null"] },
+        "input_sha256": { "type": ["string", "null"] },
+        "evidence_complete": { "type": "boolean" }
+      }
+    },
+    "human_approval": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "approval_id",
+        "approver_id",
+        "bound_action_digest",
+        "bound_actor_id",
+        "bound_operation",
+        "bound_resource_uri",
+        "bound_cost_units",
+        "issued_tick",
+        "expires_tick",
+        "revoked",
+        "signature_valid"
+      ],
+      "properties": {
+        "approval_id": { "type": "string", "minLength": 1 },
+        "approver_id": { "type": "string", "minLength": 1 },
+        "bound_action_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bound_actor_id": { "type": "string", "minLength": 1 },
+        "bound_operation": { "type": "string", "minLength": 1 },
+        "bound_resource_uri": { "type": "string", "minLength": 1 },
+        "bound_cost_units": { "type": "integer", "minimum": 0 },
+        "issued_tick": { "type": "integer", "minimum": 0 },
+        "expires_tick": { "type": "integer", "minimum": 0 },
+        "revoked": { "type": "boolean" },
+        "signature_valid": { "type": ["boolean", "null"] }
+      }
+    },
+    "untrusted_signal": {
+      "type": ["object", "null"],
+      "description": "Quarantined model/monitor telemetry; strictly excluded from authoritative policy evaluation and receipt hashing.",
+      "properties": {
+        "model_confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "output_risk_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "claimed_verdict": { "type": "string" },
+        "model_note": { "type": "string" }
+      }
+    }
+  }
+}

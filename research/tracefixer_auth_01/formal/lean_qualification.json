@@ -1,0 +1,44 @@
+{
+  "axioms_by_theorem": {
+    "TraceFixer.Auth01.budget_inv_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TraceFixer.Auth01.deterministic_enforcer_monitor_invariant": [],
+    "TraceFixer.Auth01.naive_monitor_veto_can_false_block": [
+      "propext"
+    ],
+    "TraceFixer.Auth01.offline_owner_never_executes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TraceFixer.Auth01.out_of_scope_requires_human_approval": [],
+    "TraceFixer.Auth01.pre_exec_authorization_soundness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TraceFixer.Auth01.reachable_budget_conservation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TraceFixer.Auth01.replayed_nonce_denied": [
+      "propext"
+    ],
+    "TraceFixer.Auth01.step_monitor_invariant": [],
+    "TraceFixer.Auth01.unavailable_evidence_never_executes": [
+      "propext"
+    ]
+  },
+  "boundary_note": "Kernel-checked abstract transition invariants over Nat/Bool/List only. Does not prove Python runtime execution, SHA-256 collision resistance, JSON serialization, OS thread scheduling, or mock-tool I/O.",
+  "disallowed_axioms": {},
+  "exit_code": 0,
+  "expected_theorems_all_verified": true,
+  "file": "research/tracefixer_auth_01/formal/AuthAccounting.lean",
+  "has_custom_axiom": false,
+  "has_sorry": false,
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "passed": true,
+  "schema": "TRACEFIXER-AUTH-01-LEAN-QUAL/v1",
+  "source_sha256": "7f3940955a2fa8051f31c510155ac2580356b57e82bf72b79d95ac3626878b32",
+  "theorems_checked": 10
+}

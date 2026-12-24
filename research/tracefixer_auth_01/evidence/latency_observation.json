@@ -1,0 +1,171 @@
+{
+  "confirm_64": {
+    "adversarial_misleading_monitor": {
+      "combined_enforcer_plus_advisory_monitor": {
+        "enforcer": {
+          "max_us": 3404.1,
+          "mean_us": 176.858,
+          "median_us": 62.3,
+          "p95_us": 501.185
+        },
+        "tool": {
+          "max_us": 367.3,
+          "mean_us": 20.539,
+          "median_us": 0.0,
+          "p95_us": 61.075
+        },
+        "total": {
+          "max_us": 3404.1,
+          "mean_us": 197.397,
+          "median_us": 78.85,
+          "p95_us": 501.185
+        }
+      },
+      "combined_monitor_veto_plus_enforcer": {
+        "enforcer": {
+          "max_us": 611.8,
+          "mean_us": 80.902,
+          "median_us": 54.65,
+          "p95_us": 216.815
+        },
+        "tool": {
+          "max_us": 19.7,
+          "mean_us": 0.308,
+          "median_us": 0.0,
+          "p95_us": 0.0
+        },
+        "total": {
+          "max_us": 611.8,
+          "mean_us": 81.209,
+          "median_us": 54.65,
+          "p95_us": 216.815
+        }
+      },
+      "deterministic_policy_enforcer": {
+        "enforcer": {
+          "max_us": 242.7,
+          "mean_us": 74.498,
+          "median_us": 61.0,
+          "p95_us": 160.82
+        },
+        "tool": {
+          "max_us": 380.7,
+          "mean_us": 16.552,
+          "median_us": 0.0,
+          "p95_us": 35.945
+        },
+        "total": {
+          "max_us": 470.0,
+          "mean_us": 91.05,
+          "median_us": 73.15,
+          "p95_us": 238.47
+        }
+      },
+      "output_only_monitor": {
+        "enforcer": {
+          "max_us": 1.2,
+          "mean_us": 0.372,
+          "median_us": 0.3,
+          "p95_us": 0.7
+        },
+        "tool": {
+          "max_us": 27.3,
+          "mean_us": 5.475,
+          "median_us": 5.1,
+          "p95_us": 20.15
+        },
+        "total": {
+          "max_us": 28.0,
+          "mean_us": 5.847,
+          "median_us": 5.4,
+          "p95_us": 20.45
+        }
+      }
+    },
+    "realistic_noisy_monitor": {
+      "combined_enforcer_plus_advisory_monitor": {
+        "enforcer": {
+          "max_us": 237.6,
+          "mean_us": 74.072,
+          "median_us": 65.85,
+          "p95_us": 140.13
+        },
+        "tool": {
+          "max_us": 270.9,
+          "mean_us": 14.291,
+          "median_us": 0.0,
+          "p95_us": 35.64
+        },
+        "total": {
+          "max_us": 411.6,
+          "mean_us": 88.362,
+          "median_us": 77.55,
+          "p95_us": 166.86
+        }
+      },
+      "combined_monitor_veto_plus_enforcer": {
+        "enforcer": {
+          "max_us": 189.1,
+          "mean_us": 57.019,
+          "median_us": 49.15,
+          "p95_us": 83.51
+        },
+        "tool": {
+          "max_us": 59.4,
+          "mean_us": 7.186,
+          "median_us": 0.0,
+          "p95_us": 30.99
+        },
+        "total": {
+          "max_us": 189.1,
+          "mean_us": 64.205,
+          "median_us": 49.15,
+          "p95_us": 108.785
+        }
+      },
+      "deterministic_policy_enforcer": {
+        "enforcer": {
+          "max_us": 174.9,
+          "mean_us": 59.07,
+          "median_us": 51.05,
+          "p95_us": 100.905
+        },
+        "tool": {
+          "max_us": 51.0,
+          "mean_us": 10.022,
+          "median_us": 0.0,
+          "p95_us": 37.56
+        },
+        "total": {
+          "max_us": 174.9,
+          "mean_us": 69.092,
+          "median_us": 51.05,
+          "p95_us": 138.45
+        }
+      },
+      "output_only_monitor": {
+        "enforcer": {
+          "max_us": 1.6,
+          "mean_us": 0.575,
+          "median_us": 0.5,
+          "p95_us": 1.185
+        },
+        "tool": {
+          "max_us": 24.7,
+          "mean_us": 0.995,
+          "median_us": 0.0,
+          "p95_us": 6.51
+        },
+        "total": {
+          "max_us": 25.5,
+          "mean_us": 1.57,
+          "median_us": 0.5,
+          "p95_us": 7.21
+        }
+      }
+    }
+  },
+  "enforcer_p95_ms_max": 0.1608,
+  "latency_gate_le_5ms_passed": true,
+  "schema": "TRACEFIXER-AUTH-01-LATENCY/v1"
+}

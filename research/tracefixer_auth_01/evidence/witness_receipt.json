@@ -1,0 +1,7 @@
+{
+  "evalmath_manifest_sha256": "7cc4b41385a67c00b067bed04ee1e4af04fd93e0c1e46a878691ab8334937926",
+  "model_call": false,
+  "network": false,
+  "schema": "TRACEFIXER-AUTH-01-EVAL/v1",
+  "summary_sha256": "f4466985b2bee6b9eb56f66301b34da7376429d2d3f9ad1478bc8553760e0dad"
+}
