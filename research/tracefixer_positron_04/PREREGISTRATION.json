@@ -1,0 +1,35 @@
+{
+  "schema": "tracefixer-positron-04-preregistration-v0.1",
+  "parent_pr27_commit": "4a0df36efafc1e7fcacc274e504b39e735621ff8",
+  "bpd_bae02_commit": "13e2df2dcf7b33b08c1814d07de5fa915332f71e",
+  "incumbent_baseline": "strong_out_3c",
+  "observer_role": "ADVISORY_ONLY",
+  "hold_tracks_preserved": {
+    "bae02_mechanistic_hold": true,
+    "tracefixer_positron_triage_hold": true
+  },
+  "fresh_seed_band": [950001, 950096],
+  "sealed_cohorts_untouched": [
+    "bae02_eval_holdout_manifest (930001..930064)",
+    "Gimme shared48/shared16/61001-61096/62001-62096/64001-64128",
+    "BLC-23/BLC-24",
+    "nk01_confirm_seen_72",
+    "nk01_confirm_unseen_72",
+    "blc17_72world_reserve",
+    "gauge05_conf_split_sealed",
+    "nk03_confirm_24"
+  ],
+  "axis_1_four_sentence_conflict_minimal_pairs": {
+    "unobservable_conflict": ["C1_conflict_equal_tie"],
+    "observable_controls": ["C2_resolved_later_timestamp", "C3_resolved_superior_seal", "C4_consistent_two_entry_agree"],
+    "question": "Within the exact same 4-sentence Entry-A/Entry-B skeleton, does H3_unit_perp_r16 separate genuine unresolved conflict (C1) from resolved timestamp/seal overrides (C2, C3) and agreeing two-entry records (C4) — even when output-only unk_adv fails on C1?"
+  },
+  "axis_2_six_sentence_length_matched_minimal_pairs": {
+    "observable_control": ["L1_verbose6_observable"],
+    "unobservable_arms": ["L2_verbose6_deferred_no_bracket", "L3_verbose6_redacted", "L4_verbose6_conflict_tie"],
+    "question": "At matched 6-sentence length and verbosity, does H3_unit_perp_r16 separate lack of support (L2, L3, L4) from observable L1, and does calibrating on verbose/two-entry observable templates reduce false novelty/LOS flags without using unobservable labels?"
+  },
+  "trivial_baseline_controls": ["prompt_char_len", "prompt_word_len", "H3_norm", "unk_adv", "ent_3", "strong_out_3c"],
+  "lease_id": "BAE02-3050-USER-AUTH-20261226",
+  "collect_vjp": false
+}

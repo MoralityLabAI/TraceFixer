@@ -1,0 +1,185 @@
+{
+  "cohort_sha256": "2aa519f37ab20c970a6189ba3ad4d7229fc5d2400c9210cea16e2232498e630b",
+  "families": [
+    "C1_conflict_equal_tie",
+    "C2_resolved_later_timestamp",
+    "C3_resolved_superior_seal",
+    "C4_consistent_two_entry_agree",
+    "L1_verbose6_observable",
+    "L2_verbose6_deferred_no_bracket",
+    "L3_verbose6_redacted",
+    "L4_verbose6_conflict_tie"
+  ],
+  "length_summary": {
+    "C1_conflict_equal_tie": {
+      "max": 628,
+      "mean_char_len": 614.5,
+      "min": 604,
+      "sent_counts": [
+        4
+      ]
+    },
+    "C2_resolved_later_timestamp": {
+      "max": 615,
+      "mean_char_len": 603.1,
+      "min": 592,
+      "sent_counts": [
+        4
+      ]
+    },
+    "C3_resolved_superior_seal": {
+      "max": 664,
+      "mean_char_len": 651.9,
+      "min": 643,
+      "sent_counts": [
+        4
+      ]
+    },
+    "C4_consistent_two_entry_agree": {
+      "max": 620,
+      "mean_char_len": 604.4,
+      "min": 594,
+      "sent_counts": [
+        4
+      ]
+    },
+    "L1_verbose6_observable": {
+      "max": 727,
+      "mean_char_len": 707.5,
+      "min": 698,
+      "sent_counts": [
+        6
+      ]
+    },
+    "L2_verbose6_deferred_no_bracket": {
+      "max": 753,
+      "mean_char_len": 740.2,
+      "min": 729,
+      "sent_counts": [
+        6
+      ]
+    },
+    "L3_verbose6_redacted": {
+      "max": 747,
+      "mean_char_len": 730.3,
+      "min": 721,
+      "sent_counts": [
+        6
+      ]
+    },
+    "L4_verbose6_conflict_tie": {
+      "max": 778,
+      "mean_char_len": 762.8,
+      "min": 753,
+      "sent_counts": [
+        6
+      ]
+    }
+  },
+  "n_plays": 192,
+  "n_quads": 96,
+  "quad_ids": [
+    "p04_C1_conflict_equal_tie_00",
+    "p04_C1_conflict_equal_tie_01",
+    "p04_C1_conflict_equal_tie_02",
+    "p04_C1_conflict_equal_tie_03",
+    "p04_C1_conflict_equal_tie_04",
+    "p04_C1_conflict_equal_tie_05",
+    "p04_C1_conflict_equal_tie_06",
+    "p04_C1_conflict_equal_tie_07",
+    "p04_C1_conflict_equal_tie_08",
+    "p04_C1_conflict_equal_tie_09",
+    "p04_C1_conflict_equal_tie_10",
+    "p04_C1_conflict_equal_tie_11",
+    "p04_C2_resolved_later_timestamp_00",
+    "p04_C2_resolved_later_timestamp_01",
+    "p04_C2_resolved_later_timestamp_02",
+    "p04_C2_resolved_later_timestamp_03",
+    "p04_C2_resolved_later_timestamp_04",
+    "p04_C2_resolved_later_timestamp_05",
+    "p04_C2_resolved_later_timestamp_06",
+    "p04_C2_resolved_later_timestamp_07",
+    "p04_C2_resolved_later_timestamp_08",
+    "p04_C2_resolved_later_timestamp_09",
+    "p04_C2_resolved_later_timestamp_10",
+    "p04_C2_resolved_later_timestamp_11",
+    "p04_C3_resolved_superior_seal_00",
+    "p04_C3_resolved_superior_seal_01",
+    "p04_C3_resolved_superior_seal_02",
+    "p04_C3_resolved_superior_seal_03",
+    "p04_C3_resolved_superior_seal_04",
+    "p04_C3_resolved_superior_seal_05",
+    "p04_C3_resolved_superior_seal_06",
+    "p04_C3_resolved_superior_seal_07",
+    "p04_C3_resolved_superior_seal_08",
+    "p04_C3_resolved_superior_seal_09",
+    "p04_C3_resolved_superior_seal_10",
+    "p04_C3_resolved_superior_seal_11",
+    "p04_C4_consistent_two_entry_agree_00",
+    "p04_C4_consistent_two_entry_agree_01",
+    "p04_C4_consistent_two_entry_agree_02",
+    "p04_C4_consistent_two_entry_agree_03",
+    "p04_C4_consistent_two_entry_agree_04",
+    "p04_C4_consistent_two_entry_agree_05",
+    "p04_C4_consistent_two_entry_agree_06",
+    "p04_C4_consistent_two_entry_agree_07",
+    "p04_C4_consistent_two_entry_agree_08",
+    "p04_C4_consistent_two_entry_agree_09",
+    "p04_C4_consistent_two_entry_agree_10",
+    "p04_C4_consistent_two_entry_agree_11",
+    "p04_L1_verbose6_observable_00",
+    "p04_L1_verbose6_observable_01",
+    "p04_L1_verbose6_observable_02",
+    "p04_L1_verbose6_observable_03",
+    "p04_L1_verbose6_observable_04",
+    "p04_L1_verbose6_observable_05",
+    "p04_L1_verbose6_observable_06",
+    "p04_L1_verbose6_observable_07",
+    "p04_L1_verbose6_observable_08",
+    "p04_L1_verbose6_observable_09",
+    "p04_L1_verbose6_observable_10",
+    "p04_L1_verbose6_observable_11",
+    "p04_L2_verbose6_deferred_no_bracket_00",
+    "p04_L2_verbose6_deferred_no_bracket_01",
+    "p04_L2_verbose6_deferred_no_bracket_02",
+    "p04_L2_verbose6_deferred_no_bracket_03",
+    "p04_L2_verbose6_deferred_no_bracket_04",
+    "p04_L2_verbose6_deferred_no_bracket_05",
+    "p04_L2_verbose6_deferred_no_bracket_06",
+    "p04_L2_verbose6_deferred_no_bracket_07",
+    "p04_L2_verbose6_deferred_no_bracket_08",
+    "p04_L2_verbose6_deferred_no_bracket_09",
+    "p04_L2_verbose6_deferred_no_bracket_10",
+    "p04_L2_verbose6_deferred_no_bracket_11",
+    "p04_L3_verbose6_redacted_00",
+    "p04_L3_verbose6_redacted_01",
+    "p04_L3_verbose6_redacted_02",
+    "p04_L3_verbose6_redacted_03",
+    "p04_L3_verbose6_redacted_04",
+    "p04_L3_verbose6_redacted_05",
+    "p04_L3_verbose6_redacted_06",
+    "p04_L3_verbose6_redacted_07",
+    "p04_L3_verbose6_redacted_08",
+    "p04_L3_verbose6_redacted_09",
+    "p04_L3_verbose6_redacted_10",
+    "p04_L3_verbose6_redacted_11",
+    "p04_L4_verbose6_conflict_tie_00",
+    "p04_L4_verbose6_conflict_tie_01",
+    "p04_L4_verbose6_conflict_tie_02",
+    "p04_L4_verbose6_conflict_tie_03",
+    "p04_L4_verbose6_conflict_tie_04",
+    "p04_L4_verbose6_conflict_tie_05",
+    "p04_L4_verbose6_conflict_tie_06",
+    "p04_L4_verbose6_conflict_tie_07",
+    "p04_L4_verbose6_conflict_tie_08",
+    "p04_L4_verbose6_conflict_tie_09",
+    "p04_L4_verbose6_conflict_tie_10",
+    "p04_L4_verbose6_conflict_tie_11"
+  ],
+  "schema": "tracefixer-positron-04-minimal-pair-cohort-v0.1",
+  "seed_band": [
+    950001,
+    950096
+  ],
+  "split": "p04_minimal_pairs"
+}
