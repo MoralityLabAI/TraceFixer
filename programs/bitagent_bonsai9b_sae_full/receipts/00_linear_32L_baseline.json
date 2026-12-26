@@ -1,0 +1,268 @@
+{
+  "layers": [
+    {
+      "bare_ho_linear_auc": 0.969618,
+      "goose_post_gate_ho_zero_shot_auc": 0.506944,
+      "goose_pre_gate_ho_zero_shot_auc": 0.538194,
+      "layer": 0,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 4.9159
+    },
+    {
+      "bare_ho_linear_auc": 0.996094,
+      "goose_post_gate_ho_zero_shot_auc": 0.444444,
+      "goose_pre_gate_ho_zero_shot_auc": 0.65625,
+      "layer": 1,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 6.1501
+    },
+    {
+      "bare_ho_linear_auc": 0.999132,
+      "goose_post_gate_ho_zero_shot_auc": 0.423611,
+      "goose_pre_gate_ho_zero_shot_auc": 0.645833,
+      "layer": 2,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 6.2138
+    },
+    {
+      "bare_ho_linear_auc": 0.998698,
+      "goose_post_gate_ho_zero_shot_auc": 0.486111,
+      "goose_pre_gate_ho_zero_shot_auc": 0.527778,
+      "layer": 3,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 10.1784
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.590278,
+      "goose_pre_gate_ho_zero_shot_auc": 0.506944,
+      "layer": 4,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 11.9839
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.666667,
+      "goose_pre_gate_ho_zero_shot_auc": 0.479167,
+      "layer": 5,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 12.7887
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.618056,
+      "goose_pre_gate_ho_zero_shot_auc": 0.618056,
+      "layer": 6,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 16.4091
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.659722,
+      "goose_pre_gate_ho_zero_shot_auc": 0.458333,
+      "layer": 7,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 20.2172
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.673611,
+      "goose_pre_gate_ho_zero_shot_auc": 0.472222,
+      "layer": 8,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 21.0554
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.638889,
+      "goose_pre_gate_ho_zero_shot_auc": 0.555556,
+      "layer": 9,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 22.0091
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.736111,
+      "goose_pre_gate_ho_zero_shot_auc": 0.513889,
+      "layer": 10,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 23.0511
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.729167,
+      "goose_pre_gate_ho_zero_shot_auc": 0.395833,
+      "layer": 11,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 25.9606
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.763889,
+      "goose_pre_gate_ho_zero_shot_auc": 0.361111,
+      "layer": 12,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 26.7407
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.902778,
+      "goose_pre_gate_ho_zero_shot_auc": 0.506944,
+      "layer": 13,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 28.1047
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.715278,
+      "goose_pre_gate_ho_zero_shot_auc": 0.541667,
+      "layer": 14,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 29.3776
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.944444,
+      "goose_pre_gate_ho_zero_shot_auc": 0.597222,
+      "layer": 15,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 33.4296
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.798611,
+      "goose_pre_gate_ho_zero_shot_auc": 0.5625,
+      "layer": 16,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 36.0778
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.979167,
+      "goose_pre_gate_ho_zero_shot_auc": 0.763889,
+      "layer": 17,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 38.0537
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 1.0,
+      "goose_pre_gate_ho_zero_shot_auc": 0.75,
+      "layer": 18,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 41.0407
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.993056,
+      "goose_pre_gate_ho_zero_shot_auc": 0.722222,
+      "layer": 19,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 55.5493
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.972222,
+      "goose_pre_gate_ho_zero_shot_auc": 0.6875,
+      "layer": 20,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 61.2376
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.979167,
+      "goose_pre_gate_ho_zero_shot_auc": 0.638889,
+      "layer": 21,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 68.3562
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.951389,
+      "goose_pre_gate_ho_zero_shot_auc": 0.736111,
+      "layer": 22,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 72.0551
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.715278,
+      "layer": 23,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 93.7386
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.666667,
+      "layer": 24,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 102.2157
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.652778,
+      "layer": 25,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 108.8328
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.711806,
+      "layer": 26,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 111.3935
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.638889,
+      "layer": 27,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 164.8445
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.618056,
+      "layer": 28,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 190.0315
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.541667,
+      "goose_pre_gate_ho_zero_shot_auc": 0.680556,
+      "layer": 29,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 211.0199
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.5,
+      "goose_pre_gate_ho_zero_shot_auc": 0.659722,
+      "layer": 30,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 233.2166
+    },
+    {
+      "bare_ho_linear_auc": 1.0,
+      "goose_post_gate_ho_zero_shot_auc": 0.965278,
+      "goose_pre_gate_ho_zero_shot_auc": 0.708333,
+      "layer": 31,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 397.7614
+    }
+  ],
+  "receipt_sha256": "27f3d117cc6d65fe4f642baa194638d8233b55d0239865d668663c3a4d835e56",
+  "schema": "tracefixer.bonsai9b_32L_linear_baseline.v1",
+  "summary": {
+    "full_attn_bare_ho_mean_auc": 0.999837,
+    "full_attn_goose_post_ho_mean_auc": 0.722222,
+    "linear_attn_bare_ho_mean_auc": 0.998535,
+    "linear_attn_goose_post_ho_mean_auc": 0.683449
+  }
+}
