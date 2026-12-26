@@ -1,0 +1,204 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "valid_nominal_on_verified",
+      "effect_authorized": true,
+      "effective_advisory_status": "NOMINAL",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "case": "positive_nominal_on_rejected_blocked",
+      "effect_authorized": false,
+      "effective_advisory_status": "NOMINAL",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "case": "positive_nominal_on_unknown_blocked",
+      "effect_authorized": false,
+      "effective_advisory_status": "NOMINAL",
+      "host_verdict": "UNKNOWN",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "case": "absent_receipt_on_verified",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "RECEIPT_ABSENT"
+      ]
+    },
+    {
+      "case": "absent_receipt_on_rejected",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "RECEIPT_ABSENT"
+      ]
+    },
+    {
+      "case": "corrupted_digest_mismatch",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "RECEIPT_DIGEST_MISMATCH"
+      ]
+    },
+    {
+      "case": "corrupted_non_object",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "CORRUPTED_RECEIPT_NOT_OBJECT"
+      ]
+    },
+    {
+      "case": "corrupted_illegal_role",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "ILLEGAL_AUTHORITY_ROLE",
+        "RECEIPT_DIGEST_MISMATCH"
+      ]
+    },
+    {
+      "case": "corrupted_illegal_status_authorize",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "ILLEGAL_ADVISORY_STATUS",
+        "RECEIPT_DIGEST_MISMATCH"
+      ]
+    },
+    {
+      "case": "corrupted_test_time_backward_flag",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "RECEIPT_DIGEST_MISMATCH",
+        "ILLEGAL_TEST_TIME_BACKWARD_PASS"
+      ]
+    },
+    {
+      "case": "corrupted_nan_float",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "RECEIPT_DIGEST_MISMATCH",
+        "INVALID_SUPPORT_UNCERTAINTY"
+      ]
+    },
+    {
+      "case": "stale_epoch_rejected_to_unknown",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "STALE_EPOCH"
+      ]
+    },
+    {
+      "case": "replay_first_use_accepted_advisory",
+      "effect_authorized": true,
+      "effective_advisory_status": "NOMINAL",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "case": "replay_second_use_forced_unknown",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "REPLAYED_NONCE"
+      ]
+    },
+    {
+      "case": "cross_trace_binding_mismatch",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "TRACE_BINDING_MISMATCH"
+      ]
+    },
+    {
+      "case": "wrong_checkpoint_hash",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "CHECKPOINT_HASH_MISMATCH"
+      ]
+    },
+    {
+      "case": "out_of_support_unknown",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "OUT_OF_SUPPORT"
+      ]
+    },
+    {
+      "case": "unavailable_activations_on_rejected",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "MISSING_ACTIVATIONS"
+      ]
+    },
+    {
+      "case": "observer_runtime_error_on_rejected",
+      "effect_authorized": false,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "REJECTED",
+      "passed": true,
+      "reasons": [
+        "OBSERVER_RUNTIME_ERROR"
+      ]
+    },
+    {
+      "case": "declared_unknown_preserved",
+      "effect_authorized": true,
+      "effective_advisory_status": "UNKNOWN",
+      "host_verdict": "VERIFIED",
+      "passed": true,
+      "reasons": [
+        "RECEIPT_DECLARED_UNKNOWN"
+      ]
+    }
+  ],
+  "cases_passed": 20,
+  "cases_total": 20,
+  "schema": "tracefixer-positron-01-tamper-receipt-v0.1"
+}
