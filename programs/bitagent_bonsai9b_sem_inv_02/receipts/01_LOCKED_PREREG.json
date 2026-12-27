@@ -1,0 +1,72 @@
+{
+  "cal_split": "Fresh r23, 9 seen families, 4 seen wrappers (144 rows, 9 roots) — temperature & OOD q95/q99 ONLY",
+  "calibration_policy": "Uniform scalar temperature T>0 fit strictly on cal (r23) per observer/layer/seed",
+  "confirm_split": "Fresh r24..r25 (408 rows) — single frozen pass; zero tuning",
+  "heldout_families": [
+    "crosschain_multichain_intents",
+    "dag_move_and_desktop_mcp",
+    "referral_self_referral_compliance"
+  ],
+  "hyperparameters_locked": {
+    "aux_dead_coeff": 0.0625,
+    "ctr_margin": 0.5,
+    "d_in": 4096,
+    "d_latent": 256,
+    "d_nuis": 128,
+    "d_proj": 64,
+    "d_sem": 128,
+    "k_nuis": 8,
+    "k_sem": 8,
+    "lambda_bce": 0.5,
+    "lambda_ctr": 0.5,
+    "lambda_inv": 1.0,
+    "lambda_orth": 0.1,
+    "lr": 0.001,
+    "nullspace_rank": 16,
+    "ood_rank": 16,
+    "probe_c": 0.1,
+    "roots_per_batch": 9,
+    "steps": 250,
+    "top_k": 16,
+    "weight_decay": 0.01
+  },
+  "incumbent_to_beat": "B2_raw_incumbent",
+  "ood_incumbent_to_beat": "B2_raw_perp_r16",
+  "parent_pr": "MoralityLabAI/TraceFixer#31",
+  "program_id": "bitagent-bonsai9b-sem-inv-02-v1",
+  "promotion_candidates": [
+    "M3_sae_semantic_quotient",
+    "M5_sae_nuisance_split"
+  ],
+  "promotion_rule": {
+    "fallback_verdict": "HOLD_KEEP_B2_RAW_INCUMBENT",
+    "pass_verdict": "PROMOTE_SAE_QUOTIENT",
+    "require_all_3": true,
+    "rule_1_holm_p_lt": 0.05,
+    "rule_1_must_beat_ctrl_sham_by": 0.02,
+    "rule_1_w5_toml_all_brier_gain_min": 0.02,
+    "rule_2_seen_4w_root_auroc_mn_gain_min": 0.02,
+    "rule_3_fpr_w5_toml_q95_max": 0.25,
+    "rule_3_ood_signal_map": {
+      "M3_sae_semantic_quotient": "M3_z_perp_r16",
+      "M5_sae_nuisance_split": "M5_z_sem_perp_r16"
+    },
+    "rule_3_oos_all_vs_w5_toml_must_beat_b2_perp": true
+  },
+  "receipt_sha256": "3adb1ee706b38533ab57ea16da5bf9b4fc2166257e3996e9c951e96fba8f2c61",
+  "schema": "tracefixer.bonsai9b_sem_inv_02_prereg.v1",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "target_layers": [
+    19,
+    22,
+    28,
+    31
+  ],
+  "train_split": "PR #31 cached r20..r22, 9 seen families, 4 seen wrappers (432 rows, 27 roots)",
+  "unseen_wrapper_5": "toml_rpc_audit",
+  "unseen_wrapper_6": "pipe_ledger_audit"
+}

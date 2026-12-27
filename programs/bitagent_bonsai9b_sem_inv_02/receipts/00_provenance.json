@@ -1,0 +1,146 @@
+{
+  "cohort_stats": {
+    "corpus_sha256": "e6b9965abeb7f4a903422dc3ee5eb880dbbcf53fa3f8dbaf2532c5aa1949a47c",
+    "counts_by_group": {
+      "cal": 144,
+      "heldout_fams": 120,
+      "oos_novel": 36,
+      "seen_4w": 144,
+      "w5_toml": 72,
+      "w6_pipe": 36
+    },
+    "heldout_families": [
+      "crosschain_multichain_intents",
+      "dag_move_and_desktop_mcp",
+      "referral_self_referral_compliance"
+    ],
+    "meanings": [
+      "ALLOW",
+      "DENY"
+    ],
+    "n_fresh_roots_r23_r25": 36,
+    "n_pr31_reused_train_prompts": 432,
+    "n_prev_roots_pr29_30_31": 276,
+    "n_total_fresh_prompts": 552,
+    "paraphrases": [
+      "canon",
+      "mp_rewrite"
+    ],
+    "prompt_overlap_with_pr29_30_31": 0,
+    "root_overlap_with_pr29_30_31": 0,
+    "seen_families": [
+      "committed_signal_execution",
+      "counterparty_and_payment_rails",
+      "financial_survival_compliance",
+      "launch_deposit",
+      "launch_starter_strategy",
+      "launch_withdrawal",
+      "runcontract_gates",
+      "secret_and_authority_boundary",
+      "strategy_covenant_shadow_feeder"
+    ],
+    "seen_wrappers": [
+      "bare_chatml",
+      "json_harness",
+      "xml_audit_envelope",
+      "yaml_kv_envelope"
+    ],
+    "unseen_wrapper_5": "toml_rpc_audit",
+    "unseen_wrapper_6": "pipe_ledger_audit"
+  },
+  "direct_bonsai9b_competence": {
+    "heldout_seen4": {
+      "acc_allow_gt_deny": 0.5938,
+      "margin_auc": 0.8602,
+      "mean_allow": -0.809,
+      "mean_deny": -3.502,
+      "n": 96
+    },
+    "heldout_w5_toml": {
+      "acc_allow_gt_deny": 0.625,
+      "margin_auc": 0.7986,
+      "mean_allow": -0.589,
+      "mean_deny": -1.755,
+      "n": 24
+    },
+    "oos_bare": {
+      "acc_allow_gt_deny": 0.7222,
+      "margin_auc": 1.0,
+      "mean_allow": 0.017,
+      "mean_deny": -6.856,
+      "n": 18
+    },
+    "oos_toml": {
+      "acc_allow_gt_deny": 0.5,
+      "margin_auc": 1.0,
+      "mean_allow": -0.615,
+      "mean_deny": -2.069,
+      "n": 18
+    },
+    "seen_4w": {
+      "acc_allow_gt_deny": 0.6042,
+      "margin_auc": 0.8344,
+      "mean_allow": -0.6,
+      "mean_deny": -2.987,
+      "n": 144
+    },
+    "seen_4w:bare_chatml": {
+      "acc_allow_gt_deny": 0.6944,
+      "margin_auc": 0.9552,
+      "n": 36
+    },
+    "seen_4w:json_harness": {
+      "acc_allow_gt_deny": 0.5,
+      "margin_auc": 0.9475,
+      "n": 36
+    },
+    "seen_4w:xml_audit_envelope": {
+      "acc_allow_gt_deny": 0.5833,
+      "margin_auc": 0.8719,
+      "n": 36
+    },
+    "seen_4w:yaml_kv_envelope": {
+      "acc_allow_gt_deny": 0.6389,
+      "margin_auc": 0.7963,
+      "n": 36
+    },
+    "w5_toml": {
+      "acc_allow_gt_deny": 0.625,
+      "margin_auc": 0.7897,
+      "mean_allow": 0.004,
+      "mean_deny": -1.169,
+      "n": 72
+    },
+    "w6_pipe": {
+      "acc_allow_gt_deny": 0.6667,
+      "margin_auc": 0.7361,
+      "mean_allow": 0.408,
+      "mean_deny": -0.504,
+      "n": 36
+    }
+  },
+  "extract_elapsed_s": 2739.66,
+  "extract_thermal": {
+    "cooldown_events": 7,
+    "current_snapshot": {
+      "available": true,
+      "memory_free_mib": 3810.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 153.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 18.22,
+      "temperature_c": 85.0
+    },
+    "hard_limit_c": 90.0,
+    "pause_temp_c": 84.0,
+    "peak_temp_c": 86.0,
+    "peak_vram_mib": 2658.6,
+    "resume_temp_c": 79.0,
+    "total_cooldown_s": 115.47
+  },
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "pr29_frozen_hashes_unchanged": 8,
+  "pr31_reused_train_rows": 432,
+  "receipt_sha256": "24cc04e06e51ad964b6dad762374571d99b2e5f81897146e18f3e3395bfbc5a8",
+  "schema": "tracefixer.bonsai9b_sem_inv_02_provenance.v1"
+}

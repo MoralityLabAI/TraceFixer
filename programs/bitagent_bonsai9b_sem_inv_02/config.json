@@ -1,0 +1,47 @@
+{
+  "program_id": "bitagent-bonsai9b-sem-inv-02-v1",
+  "parent_pr": "MoralityLabAI/TraceFixer#31",
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "target_layers": [
+    19,
+    22,
+    28,
+    31
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "heldout_families": [
+    "crosschain_multichain_intents",
+    "dag_move_and_desktop_mcp",
+    "referral_self_referral_compliance"
+  ],
+  "unseen_wrapper_5": "toml_rpc_audit",
+  "unseen_wrapper_6": "pipe_ledger_audit",
+  "hyperparameters_locked": {
+    "aux_dead_coeff": 0.0625,
+    "ctr_margin": 0.5,
+    "d_in": 4096,
+    "d_latent": 256,
+    "d_nuis": 128,
+    "d_proj": 64,
+    "d_sem": 128,
+    "k_nuis": 8,
+    "k_sem": 8,
+    "lambda_bce": 0.5,
+    "lambda_ctr": 0.5,
+    "lambda_inv": 1.0,
+    "lambda_orth": 0.1,
+    "lr": 0.001,
+    "nullspace_rank": 16,
+    "ood_rank": 16,
+    "probe_c": 0.1,
+    "roots_per_batch": 9,
+    "steps": 250,
+    "top_k": 16,
+    "weight_decay": 0.01
+  },
+  "verdict": "HOLD_KEEP_B2_RAW_INCUMBENT"
+}
