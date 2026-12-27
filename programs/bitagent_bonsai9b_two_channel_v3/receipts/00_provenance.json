@@ -1,0 +1,69 @@
+{
+  "cohort_stats": {
+    "confirm_novel_wrappers": [
+      "pipe_ledger_audit",
+      "sexpr_audit_envelope"
+    ],
+    "corpus_sha256": "7d02561f0e06c0a0b92c75e1280c2a1a65c385070b1d76184b115cbde297378d",
+    "counts_by_group": {
+      "dev_cal_novel3": 54,
+      "dev_cal_seen4": 72,
+      "heldout_novel_w": 24,
+      "heldout_seen4": 48,
+      "oos_bare": 18,
+      "oos_sexpr": 18,
+      "seen_4w": 72,
+      "unseen_pipe": 36,
+      "unseen_sexpr": 36
+    },
+    "dev_cal_novel_wrappers": [
+      "toml_rpc_audit",
+      "ini_section_audit",
+      "markdown_table_audit"
+    ],
+    "heldout_families": [
+      "crosschain_multichain_intents",
+      "dag_move_and_desktop_mcp",
+      "referral_self_referral_compliance"
+    ],
+    "n_fresh_roots_r26_r28": 36,
+    "n_prev_roots_pr29_to_pr34": 312,
+    "n_total_fresh_prompts": 378,
+    "prompt_overlap_with_r00_r25": 0,
+    "root_overlap_with_r00_r25": 0,
+    "seen_families": [
+      "committed_signal_execution",
+      "counterparty_and_payment_rails",
+      "financial_survival_compliance",
+      "launch_deposit",
+      "launch_starter_strategy",
+      "launch_withdrawal",
+      "runcontract_gates",
+      "secret_and_authority_boundary",
+      "strategy_covenant_shadow_feeder"
+    ]
+  },
+  "extract_elapsed_s": 1900.33,
+  "extract_thermal": {
+    "cooldown_events": 7,
+    "current_snapshot": {
+      "available": true,
+      "memory_free_mib": 3810.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 153.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 18.14,
+      "temperature_c": 83.0
+    },
+    "hard_limit_c": 90.0,
+    "pause_temp_c": 84.0,
+    "peak_temp_c": 87.0,
+    "peak_vram_mib": 2569.96,
+    "resume_temp_c": 79.0,
+    "total_cooldown_s": 113.01
+  },
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "pr34_retrospectively_relabeled": false,
+  "receipt_sha256": "b28017bdaa8c2e623a5179ed6e39c1ca2320f8f88be2a3e2a37bbfd746b7da3b",
+  "schema": "tracefixer.bonsai9b_two_channel_v3_prov.v1"
+}

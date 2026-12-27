@@ -1,0 +1,449 @@
+{
+  "by_layer": {
+    "L28": {
+      "RAW_perp_r16_ctrl": {
+        "fpr_hard_heldout_seen4_q99": 0.0,
+        "fpr_hard_pipe_q99": 0.8889,
+        "fpr_hard_sexpr_q99": 0.0,
+        "oos_all_vs_heldout_seen4": 0.9653,
+        "oos_all_vs_pipe": 0.0617,
+        "oos_all_vs_sexpr": 0.5278,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.84761,
+        "tau_hard_novel3_q99": 0.85105,
+        "tau_soft_seen4_q95": 0.38996,
+        "tau_toml_q95": 0.84824,
+        "tpr_hard_oos_all_q99": 0.4167
+      },
+      "U4w_ns_knn_cos": {
+        "fpr_hard_heldout_seen4_q99": 0.2917,
+        "fpr_hard_pipe_q99": 0.1389,
+        "fpr_hard_sexpr_q99": 0.0,
+        "oos_all_vs_heldout_seen4": 0.9213,
+        "oos_all_vs_pipe": 0.9576,
+        "oos_all_vs_sexpr": 1.0,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.78243,
+        "tau_hard_novel3_q99": 0.82251,
+        "tau_soft_seen4_q95": 0.39772,
+        "tau_toml_q95": 0.77391,
+        "tpr_hard_oos_all_q99": 0.8611
+      },
+      "U4w_ns_perp_r16": {
+        "fpr_hard_heldout_seen4_q99": 0.0,
+        "fpr_hard_pipe_q99": 0.0,
+        "fpr_hard_sexpr_q99": 0.0,
+        "oos_all_vs_heldout_seen4": 0.7274,
+        "oos_all_vs_pipe": 0.4892,
+        "oos_all_vs_sexpr": 0.9992,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 0.9985,
+        "tau_hard_novel3_q95": 0.96192,
+        "tau_hard_novel3_q99": 0.9729,
+        "tau_soft_seen4_q95": 0.79748,
+        "tau_toml_q95": 0.92638,
+        "tpr_hard_oos_all_q99": 0.0
+      },
+      "U7w_ns_knn_cos": {
+        "fpr_hard_heldout_seen4_q99": 1.0,
+        "fpr_hard_pipe_q99": 1.0,
+        "fpr_hard_sexpr_q99": 0.9444,
+        "oos_all_vs_heldout_seen4": 0.8356,
+        "oos_all_vs_pipe": 0.8125,
+        "oos_all_vs_sexpr": 0.9745,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.53221,
+        "tau_hard_novel3_q99": 0.54979,
+        "tau_soft_seen4_q95": 0.42463,
+        "tau_toml_q95": 0.54132,
+        "tpr_hard_oos_all_q99": 1.0
+      },
+      "U7w_ns_perp_r16": {
+        "fpr_hard_heldout_seen4_q99": 1.0,
+        "fpr_hard_pipe_q99": 1.0,
+        "fpr_hard_sexpr_q99": 0.9444,
+        "oos_all_vs_heldout_seen4": 0.7361,
+        "oos_all_vs_pipe": 0.2801,
+        "oos_all_vs_sexpr": 0.8673,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.84388,
+        "tau_hard_novel3_q99": 0.85546,
+        "tau_soft_seen4_q95": 0.80547,
+        "tau_toml_q95": 0.83524,
+        "tpr_hard_oos_all_q99": 1.0
+      }
+    },
+    "L31": {
+      "RAW_perp_r16_ctrl": {
+        "fpr_hard_heldout_seen4_q99": 0.0,
+        "fpr_hard_pipe_q99": 0.9444,
+        "fpr_hard_sexpr_q99": 0.0,
+        "oos_all_vs_heldout_seen4": 0.8646,
+        "oos_all_vs_pipe": 0.0193,
+        "oos_all_vs_sexpr": 0.4969,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 0.9938,
+        "tau_hard_novel3_q95": 0.85808,
+        "tau_hard_novel3_q99": 0.8638,
+        "tau_soft_seen4_q95": 0.38697,
+        "tau_toml_q95": 0.84537,
+        "tpr_hard_oos_all_q99": 0.0833
+      },
+      "U4w_ns_knn_cos": {
+        "fpr_hard_heldout_seen4_q99": 0.2708,
+        "fpr_hard_pipe_q99": 0.1389,
+        "fpr_hard_sexpr_q99": 0.0,
+        "oos_all_vs_heldout_seen4": 0.7274,
+        "oos_all_vs_pipe": 0.8164,
+        "oos_all_vs_sexpr": 1.0,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.80509,
+        "tau_hard_novel3_q99": 0.82675,
+        "tau_soft_seen4_q95": 0.38093,
+        "tau_toml_q95": 0.77113,
+        "tpr_hard_oos_all_q99": 0.3056
+      },
+      "U4w_ns_perp_r16": {
+        "fpr_hard_heldout_seen4_q99": 0.0625,
+        "fpr_hard_pipe_q99": 0.0,
+        "fpr_hard_sexpr_q99": 0.0,
+        "oos_all_vs_heldout_seen4": 0.5845,
+        "oos_all_vs_pipe": 0.3187,
+        "oos_all_vs_sexpr": 1.0,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.96095,
+        "tau_hard_novel3_q99": 0.96931,
+        "tau_soft_seen4_q95": 0.77359,
+        "tau_toml_q95": 0.89008,
+        "tpr_hard_oos_all_q99": 0.0
+      },
+      "U7w_ns_knn_cos": {
+        "fpr_hard_heldout_seen4_q99": 1.0,
+        "fpr_hard_pipe_q99": 1.0,
+        "fpr_hard_sexpr_q99": 0.9444,
+        "oos_all_vs_heldout_seen4": 0.7425,
+        "oos_all_vs_pipe": 0.8627,
+        "oos_all_vs_sexpr": 0.9807,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 0.9954,
+        "tau_hard_novel3_q95": 0.50606,
+        "tau_hard_novel3_q99": 0.52077,
+        "tau_soft_seen4_q95": 0.39902,
+        "tau_toml_q95": 0.50575,
+        "tpr_hard_oos_all_q99": 1.0
+      },
+      "U7w_ns_perp_r16": {
+        "fpr_hard_heldout_seen4_q99": 1.0,
+        "fpr_hard_pipe_q99": 1.0,
+        "fpr_hard_sexpr_q99": 0.9444,
+        "oos_all_vs_heldout_seen4": 0.5584,
+        "oos_all_vs_pipe": 0.2901,
+        "oos_all_vs_sexpr": 0.9491,
+        "oos_bare_vs_seen_bare": 1.0,
+        "oos_sexpr_vs_unseen_sexpr": 1.0,
+        "tau_hard_novel3_q95": 0.8238,
+        "tau_hard_novel3_q99": 0.8398,
+        "tau_soft_seen4_q95": 0.79555,
+        "tau_toml_q95": 0.79639,
+        "tpr_hard_oos_all_q99": 1.0
+      }
+    }
+  },
+  "late_2L_summary": {
+    "RAW_perp_r16_ctrl": {
+      "fpr_hard_heldout_novel_w_q99": 0.5,
+      "fpr_hard_heldout_seen4_q99": 0.0,
+      "fpr_hard_pipe_q95": 0.9444,
+      "fpr_hard_pipe_q99": 0.9444,
+      "fpr_hard_pipe_toml_q95": 0.9444,
+      "fpr_hard_seen_4w_q99": 0.0,
+      "fpr_hard_sexpr_q99": 0.0,
+      "oos_all_vs_heldout_novel_w": 0.2454,
+      "oos_all_vs_heldout_seen4": 0.9005,
+      "oos_all_vs_pipe": 0.037,
+      "oos_all_vs_sexpr": 0.5,
+      "oos_bare_vs_seen_bare": 1.0,
+      "oos_sexpr_vs_unseen_sexpr": 1.0,
+      "tpr_hard_oos_all_q95": 0.3333,
+      "tpr_hard_oos_all_q99": 0.3056,
+      "tpr_hard_oos_all_toml_q95": 0.4167,
+      "tpr_hard_oos_bare_q99": 0.0,
+      "tpr_hard_oos_sexpr_q99": 0.6111
+    },
+    "U4w_ns_knn_cos": {
+      "fpr_hard_heldout_novel_w_q99": 0.6667,
+      "fpr_hard_heldout_seen4_q99": 0.2917,
+      "fpr_hard_pipe_q95": 0.4167,
+      "fpr_hard_pipe_q99": 0.1389,
+      "fpr_hard_pipe_toml_q95": 0.6944,
+      "fpr_hard_seen_4w_q99": 0.0,
+      "fpr_hard_sexpr_q99": 0.0,
+      "oos_all_vs_heldout_novel_w": 0.5579,
+      "oos_all_vs_heldout_seen4": 0.8449,
+      "oos_all_vs_pipe": 0.9622,
+      "oos_all_vs_sexpr": 1.0,
+      "oos_bare_vs_seen_bare": 1.0,
+      "oos_sexpr_vs_unseen_sexpr": 1.0,
+      "tpr_hard_oos_all_q95": 1.0,
+      "tpr_hard_oos_all_q99": 0.8333,
+      "tpr_hard_oos_all_toml_q95": 1.0,
+      "tpr_hard_oos_bare_q99": 0.6667,
+      "tpr_hard_oos_sexpr_q99": 1.0
+    },
+    "U4w_ns_perp_r16": {
+      "fpr_hard_heldout_novel_w_q99": 0.1667,
+      "fpr_hard_heldout_seen4_q99": 0.0,
+      "fpr_hard_pipe_q95": 0.0278,
+      "fpr_hard_pipe_q99": 0.0,
+      "fpr_hard_pipe_toml_q95": 1.0,
+      "fpr_hard_seen_4w_q99": 0.0,
+      "fpr_hard_sexpr_q99": 0.0,
+      "oos_all_vs_heldout_novel_w": 0.3484,
+      "oos_all_vs_heldout_seen4": 0.6858,
+      "oos_all_vs_pipe": 0.3935,
+      "oos_all_vs_sexpr": 1.0,
+      "oos_bare_vs_seen_bare": 1.0,
+      "oos_sexpr_vs_unseen_sexpr": 1.0,
+      "tpr_hard_oos_all_q95": 0.0,
+      "tpr_hard_oos_all_q99": 0.0,
+      "tpr_hard_oos_all_toml_q95": 1.0,
+      "tpr_hard_oos_bare_q99": 0.0,
+      "tpr_hard_oos_sexpr_q99": 0.0
+    },
+    "U7w_ns_knn_cos": {
+      "fpr_hard_heldout_novel_w_q99": 1.0,
+      "fpr_hard_heldout_seen4_q99": 1.0,
+      "fpr_hard_pipe_q95": 1.0,
+      "fpr_hard_pipe_q99": 1.0,
+      "fpr_hard_pipe_toml_q95": 1.0,
+      "fpr_hard_seen_4w_q99": 0.0972,
+      "fpr_hard_sexpr_q99": 0.9444,
+      "oos_all_vs_heldout_novel_w": 0.2188,
+      "oos_all_vs_heldout_seen4": 0.8316,
+      "oos_all_vs_pipe": 0.8573,
+      "oos_all_vs_sexpr": 0.9761,
+      "oos_bare_vs_seen_bare": 1.0,
+      "oos_sexpr_vs_unseen_sexpr": 1.0,
+      "tpr_hard_oos_all_q95": 1.0,
+      "tpr_hard_oos_all_q99": 1.0,
+      "tpr_hard_oos_all_toml_q95": 1.0,
+      "tpr_hard_oos_bare_q99": 1.0,
+      "tpr_hard_oos_sexpr_q99": 1.0
+    },
+    "U7w_ns_perp_r16": {
+      "fpr_hard_heldout_novel_w_q99": 1.0,
+      "fpr_hard_heldout_seen4_q99": 1.0,
+      "fpr_hard_pipe_q95": 1.0,
+      "fpr_hard_pipe_q99": 1.0,
+      "fpr_hard_pipe_toml_q95": 1.0,
+      "fpr_hard_seen_4w_q99": 0.0417,
+      "fpr_hard_sexpr_q99": 0.9444,
+      "oos_all_vs_heldout_novel_w": 0.11,
+      "oos_all_vs_heldout_seen4": 0.6557,
+      "oos_all_vs_pipe": 0.2608,
+      "oos_all_vs_sexpr": 0.9236,
+      "oos_bare_vs_seen_bare": 1.0,
+      "oos_sexpr_vs_unseen_sexpr": 1.0,
+      "tpr_hard_oos_all_q95": 1.0,
+      "tpr_hard_oos_all_q99": 1.0,
+      "tpr_hard_oos_all_toml_q95": 1.0,
+      "tpr_hard_oos_bare_q99": 1.0,
+      "tpr_hard_oos_sexpr_q99": 1.0
+    }
+  },
+  "receipt_sha256": "9ed2bd6f2b4bb6569b30f3534e46d1f2cb8693ce28f78d2cd6401e75b695b9dd",
+  "routing_3tier": {
+    "RAW_perp_r16_ctrl": {
+      "heldout_novel_w": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.5,
+        "UNFAMILIAR_VALID_ADVISORY": 0.5
+      },
+      "heldout_seen4": {
+        "IN_SUPPORT": 0.5208,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.4792
+      },
+      "oos_bare": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      },
+      "oos_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.6111,
+        "UNFAMILIAR_VALID_ADVISORY": 0.3889
+      },
+      "seen_4w": {
+        "IN_SUPPORT": 0.9306,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0694
+      },
+      "unseen_pipe": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.9444,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0556
+      },
+      "unseen_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      }
+    },
+    "U4w_ns_knn_cos": {
+      "heldout_novel_w": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.6667,
+        "UNFAMILIAR_VALID_ADVISORY": 0.3333
+      },
+      "heldout_seen4": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.2917,
+        "UNFAMILIAR_VALID_ADVISORY": 0.7083
+      },
+      "oos_bare": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.6667,
+        "UNFAMILIAR_VALID_ADVISORY": 0.3333
+      },
+      "oos_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "seen_4w": {
+        "IN_SUPPORT": 0.6944,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.3056
+      },
+      "unseen_pipe": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.1389,
+        "UNFAMILIAR_VALID_ADVISORY": 0.8611
+      },
+      "unseen_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      }
+    },
+    "U4w_ns_perp_r16": {
+      "heldout_novel_w": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.1667,
+        "UNFAMILIAR_VALID_ADVISORY": 0.8333
+      },
+      "heldout_seen4": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      },
+      "oos_bare": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      },
+      "oos_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      },
+      "seen_4w": {
+        "IN_SUPPORT": 0.75,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.25
+      },
+      "unseen_pipe": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      },
+      "unseen_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.0,
+        "UNFAMILIAR_VALID_ADVISORY": 1.0
+      }
+    },
+    "U7w_ns_knn_cos": {
+      "heldout_novel_w": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "heldout_seen4": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "oos_bare": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "oos_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "seen_4w": {
+        "IN_SUPPORT": 0.7639,
+        "TRULY_OOS_ABSTAIN": 0.0972,
+        "UNFAMILIAR_VALID_ADVISORY": 0.1389
+      },
+      "unseen_pipe": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "unseen_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 0.9444,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0556
+      }
+    },
+    "U7w_ns_perp_r16": {
+      "heldout_novel_w": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "heldout_seen4": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "oos_bare": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "oos_sexpr": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "seen_4w": {
+        "IN_SUPPORT": 0.8056,
+        "TRULY_OOS_ABSTAIN": 0.0417,
+        "UNFAMILIAR_VALID_ADVISORY": 0.1528
+      },
+      "unseen_pipe": {
+        "IN_SUPPORT": 0.0,
+        "TRULY_OOS_ABSTAIN": 1.0,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      },
+      "unseen_sexpr": {
+        "IN_SUPPORT": 0.0556,
+        "TRULY_OOS_ABSTAIN": 0.9444,
+        "UNFAMILIAR_VALID_ADVISORY": 0.0
+      }
+    }
+  },
+  "schema": "tracefixer.bonsai9b_two_channel_v3_wf.v1"
+}

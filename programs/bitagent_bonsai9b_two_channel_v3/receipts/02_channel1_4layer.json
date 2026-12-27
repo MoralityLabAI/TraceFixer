@@ -1,0 +1,142 @@
+{
+  "b2_vs_ctrl_pipe_sexpr_brier": {
+    "ci_hi": 0.00018,
+    "ci_lo": -0.14307,
+    "holm_p": 0.05199,
+    "mean_diff": -0.07076,
+    "n_roots": 18,
+    "p_two_sided": 0.05199
+  },
+  "ensemble_4layer": {
+    "B2_plus_M1_ns_ens": {
+      "heldout_novel_w": {
+        "auroc": 0.6875,
+        "brier": 0.33333,
+        "mean_pred_allow": 0.5,
+        "n": 24
+      },
+      "heldout_seen4": {
+        "auroc": 0.9236,
+        "brier": 0.08333,
+        "mean_pred_allow": 0.5417,
+        "n": 48
+      },
+      "seen_4w": {
+        "auroc": 0.9861,
+        "brier": 0.02778,
+        "mean_pred_allow": 0.5278,
+        "n": 72
+      },
+      "unseen_pipe": {
+        "auroc": 0.8812,
+        "brier": 0.13889,
+        "mean_pred_allow": 0.4167,
+        "n": 36
+      },
+      "unseen_sexpr": {
+        "auroc": 0.7778,
+        "brier": 0.22224,
+        "mean_pred_allow": 0.7229,
+        "n": 36
+      }
+    },
+    "B2_raw_incumbent": {
+      "heldout_novel_w": {
+        "auroc": 0.6458,
+        "brier": 0.33469,
+        "mean_pred_allow": 0.6592,
+        "n": 24
+      },
+      "heldout_seen4": {
+        "auroc": 0.8924,
+        "brier": 0.10417,
+        "mean_pred_allow": 0.5625,
+        "n": 48
+      },
+      "seen_4w": {
+        "auroc": 0.9583,
+        "brier": 0.04167,
+        "mean_pred_allow": 0.5417,
+        "n": 72
+      },
+      "unseen_pipe": {
+        "auroc": 0.9383,
+        "brier": 0.11107,
+        "mean_pred_allow": 0.5,
+        "n": 36
+      },
+      "unseen_sexpr": {
+        "auroc": 0.6944,
+        "brier": 0.30556,
+        "mean_pred_allow": 0.8056,
+        "n": 36
+      }
+    },
+    "CTRL_permuted_y_b2": {
+      "heldout_novel_w": {
+        "auroc": 0.6181,
+        "brier": 0.25858,
+        "mean_pred_allow": 0.3664,
+        "n": 24
+      },
+      "heldout_seen4": {
+        "auroc": 0.6285,
+        "brier": 0.24001,
+        "mean_pred_allow": 0.5066,
+        "n": 48
+      },
+      "seen_4w": {
+        "auroc": 0.5216,
+        "brier": 0.24695,
+        "mean_pred_allow": 0.5057,
+        "n": 72
+      },
+      "unseen_pipe": {
+        "auroc": 0.3302,
+        "brier": 0.2818,
+        "mean_pred_allow": 0.3484,
+        "n": 36
+      },
+      "unseen_sexpr": {
+        "auroc": 0.6019,
+        "brier": 0.24539,
+        "mean_pred_allow": 0.4355,
+        "n": 36
+      }
+    },
+    "M1_nullspace_lda_k16": {
+      "heldout_novel_w": {
+        "auroc": 0.7292,
+        "brier": 0.29167,
+        "mean_pred_allow": 0.2917,
+        "n": 24
+      },
+      "heldout_seen4": {
+        "auroc": 0.8646,
+        "brier": 0.14583,
+        "mean_pred_allow": 0.5208,
+        "n": 48
+      },
+      "seen_4w": {
+        "auroc": 1.0,
+        "brier": 0.02778,
+        "mean_pred_allow": 0.5278,
+        "n": 72
+      },
+      "unseen_pipe": {
+        "auroc": 0.8611,
+        "brier": 0.13889,
+        "mean_pred_allow": 0.3611,
+        "n": 36
+      },
+      "unseen_sexpr": {
+        "auroc": 0.8333,
+        "brier": 0.16667,
+        "mean_pred_allow": 0.6667,
+        "n": 36
+      }
+    }
+  },
+  "receipt_sha256": "2b96c073f4b8d979bd92883a22d61ffbc3d4e003f93b2f4a05300a4c3075bb9d",
+  "schema": "tracefixer.bonsai9b_two_channel_v3_c1.v1"
+}
