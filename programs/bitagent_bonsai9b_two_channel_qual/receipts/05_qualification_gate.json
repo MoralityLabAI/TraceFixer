@@ -1,0 +1,36 @@
+{
+  "c1_b2_goose_pre_seen9_auroc": 0.64455,
+  "c1_b2_retained_pass": false,
+  "c1_b2_vs_ctrl_holm_p": 0.0025,
+  "c1_b2_w5_toml_all_auroc": 0.96268,
+  "c1_default_retained": "B2_raw_incumbent",
+  "c1_m1_beats_b2_on_both_w5_brier_and_s4_sel": false,
+  "c2_fmt_metrics": {
+    "fpr_seen_4w_q99": 0.02255,
+    "unseen_wrappers_vs_seen_4w_auroc": 0.8619,
+    "w5_toml_vs_oos_bare_auroc": 0.31648
+  },
+  "c2_fmt_pass": false,
+  "c2_wf_candidate_checks": {
+    "C2_wf_ns_knn_cos": {
+      "fpr_w5_toml_lowo_q95": 0.0078,
+      "oos_all_vs_w5_toml_auroc": 0.75788,
+      "oos_bare_vs_seen_bare_auroc": 1.0,
+      "oos_toml_vs_w5_toml_auroc": 0.6791,
+      "pass": false,
+      "tpr_oos_all_lowo_q95": 0.03907
+    },
+    "C2_wf_ns_perp_r16": {
+      "fpr_w5_toml_lowo_q95": 0.0,
+      "oos_all_vs_w5_toml_auroc": 0.7539,
+      "oos_bare_vs_seen_bare_auroc": 1.0,
+      "oos_toml_vs_w5_toml_auroc": 0.5784,
+      "pass": false,
+      "tpr_oos_all_lowo_q95": 0.02345
+    }
+  },
+  "c2_wf_pass": false,
+  "receipt_sha256": "d0e38098b5df7f5b67ebdf1ecd7ad118d5c34b6bc3503019836af8c20f26b910",
+  "schema": "tracefixer.bonsai9b_two_channel_gate.v1",
+  "verdict": "HOLD_PARTIAL_TWO_CHANNEL"
+}
