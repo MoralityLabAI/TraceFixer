@@ -1,0 +1,20 @@
+{
+  "receipt_sha256": "1f06d8eb5fe2ee5b187feb8c780f69ca0d79dc70c72b3067c1464f36e4a4f2eb",
+  "schema": "tracefixer.bonsai9b_sem_inv_oos.v1",
+  "signals": {
+    "O1_saeC_mean_fvu": {
+      "oos_vs_all_mp_rewrite_auroc": 0.25,
+      "oos_vs_bare_chatml_auroc": 1.0,
+      "oos_vs_json_harness_auroc": 0.0,
+      "oos_vs_xml_audit_envelope_auroc": 0.0,
+      "oos_vs_yaml_kv_envelope_auroc": 0.0
+    },
+    "O2_saeD_rich16_mean_fvu": {
+      "oos_vs_all_mp_rewrite_auroc": 0.1586,
+      "oos_vs_bare_chatml_auroc": 0.8173,
+      "oos_vs_json_harness_auroc": 0.0,
+      "oos_vs_xml_audit_envelope_auroc": 0.0,
+      "oos_vs_yaml_kv_envelope_auroc": 0.0
+    }
+  }
+}
