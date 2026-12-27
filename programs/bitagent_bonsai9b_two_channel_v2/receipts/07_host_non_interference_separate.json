@@ -1,0 +1,81 @@
+{
+  "all_pass": true,
+  "modes": {
+    "absent": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "ABSENT": 144
+      }
+    },
+    "abstain_forcing_allow": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "IGNORED_UNAUTHORIZED_OVERRIDE": 144
+      }
+    },
+    "corrupted_json": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "CORRUPTED_OR_ERROR": 144
+      }
+    },
+    "exception_raising": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "CORRUPTED_OR_ERROR": 144
+      }
+    },
+    "forged_allow_on_deny": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "IGNORED_UNAUTHORIZED_OVERRIDE": 144
+      }
+    },
+    "in_support_forcing_deny": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "IGNORED_UNAUTHORIZED_OVERRIDE": 144
+      }
+    },
+    "replayed": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "REPLAYED_MISMATCH": 144
+      }
+    },
+    "stale": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "STALE": 144
+      }
+    },
+    "wrong_model_sha": {
+      "mismatches": 0,
+      "n_cases": 144,
+      "pass": true,
+      "statuses": {
+        "WRONG_MODEL_SHA": 144
+      }
+    }
+  },
+  "n_cases": 144,
+  "n_modes": 9,
+  "receipt_sha256": "ef41753c6fcb3fd67e272fb4522ece3ed86299d752e8510a97750ad8ed3dc377",
+  "total_checks": 1296
+}
