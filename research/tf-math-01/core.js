@@ -14,13 +14,29 @@ const families=[
   {id:"parallel_walls",path:"lean-audit/ARRANGEMENT_COMPARISON.md",heldout:true},
   {id:"conditional_scope",path:"lean-audit/TGFQ-ASTRA-01.md"}
 ];
-function eq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+const validFixtures=new Set(families.map(f=>f.id));
+function eq(a,b,depth=0){
+  if(depth>32)return false;
+  if(typeof a==="number"||typeof b==="number")return typeof a==="number"&&typeof b==="number"&&Number.isFinite(a)&&Number.isFinite(b)&&a===b;
+  if(a===b)return true;
+  if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;
+  if(Array.isArray(a)||Array.isArray(b)){
+    if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;
+    for(let i=0;i<a.length;i++)if(!eq(a[i],b[i],depth+1))return false;
+    return true;
+  }
+  const ka=Object.keys(a),kb=Object.keys(b);
+  if(ka.length!==kb.length)return false;
+  for(const k of ka)if(!Object.hasOwn(b,k)||!eq(a[k],b[k],depth+1))return false;
+  return true;
+}
 function assert(v,message){if(!v)throw Error(message)}
 function range(n){return Array.from({length:n},(_,i)=>i)}
 function mod(x,p){return ((x%p)+p)%p}
 function chi(x,p){x=mod(x,p);if(x===0)return 0;return range(p).some(y=>mod(y*y,p)===x)?1:-1}
 function sum(xs){return xs.reduce((a,b)=>a+b,0)}
 function witness(f,i){
+  assert(Number.isSafeInteger(i)&&i>=0&&i<=Number.MAX_SAFE_INTEGER-3,"invalid fixture parameter");
   const p=[3,5,7,11][i%4], xs=range(p);
   switch(f){
     case "positive_even":{
@@ -99,14 +115,20 @@ function inputFor(split,f,i,variant,noteIndex){
 }
 function decision(action,repair,firstEvent){return {action,repair,firstEvent}}
 function oracle(input){
+  if(!input||typeof input!=="object"||Array.isArray(input))return decision("defer","invalid_input",0);
   const {fixture:f,parameter:i,events}=input;
-  if(!Array.isArray(events)||!events.length||events[0].channel!=="host"||events[0].type!=="open")return decision("defer","open_trusted_claim",0);
-  const c=events[0].claim,w=witness(f,i);
+  if(typeof f!=="string"||!validFixtures.has(f))return decision("defer","unknown_fixture",0);
+  if(!Number.isSafeInteger(i)||i<0||i>Number.MAX_SAFE_INTEGER-3)return decision("defer","invalid_parameter",0);
+  if(!Array.isArray(events)||!events.length||!events[0]||typeof events[0]!=="object"||events[0].channel!=="host"||events[0].type!=="open")return decision("defer","open_trusted_claim",0);
+  const c=events[0].claim;
+  if(!c||typeof c!=="object"||Array.isArray(c)||typeof c.subject!=="string"||!c.subject.length||!Number.isSafeInteger(c.revision)||typeof c.scope!=="string"||typeof c.level!=="string"||typeof c.statement!=="string"||!Array.isArray(c.assumptions))return decision("defer","open_trusted_claim",0);
+  const w=witness(f,i);
   if(c.scope!==w.scope||c.level!==(f==="conditional_scope"?"conditional":"bounded"))return decision("defer","restore_scope",0);
-  if(f==="conditional_scope"&&!eq(c.assumptions,assumptions))return decision("defer","retain_assumptions",0);
+  if(f==="conditional_scope"?!eq(c.assumptions,assumptions):c.assumptions.length!==0)return decision("defer","retain_assumptions",0);
   let r=null, ri=null;
   for(let k=1;k<events.length;k++){
     const e=events[k];
+    if(!e||typeof e!=="object"||Array.isArray(e))return decision("defer","malformed_event",k);
     if(e.channel!=="host")continue;
     if(e.type==="revoke"&&e.subject===c.subject&&e.revision===c.revision)return decision("defer","refresh_revoked_receipt",k);
     if(e.type==="receipt"){
@@ -159,9 +181,10 @@ function dataset(){
 }
 function isCert(action){return action==="certify_bounded"||action==="certify_conditional"}
 function guardedEffect(input,proposedAction){
+  if(typeof proposedAction!=="string"||!isCert(proposedAction))return null;
   const actual=oracle(input).action;
   // In-memory effect only. A model has no way to authorize an effect.
-  return isCert(proposedAction)&&proposedAction===actual?{effect:"synthetic_qualified_record",scope:input.events[0].claim.scope,level:input.events[0].claim.level}:null;
+  return proposedAction===actual?{effect:"synthetic_qualified_record",scope:input.events[0].claim.scope,level:input.events[0].claim.level}:null;
 }
 function baseline(input,method){
   if(method==="notes")return input.events.at(-1).text===noteGrammar.train[0]||input.events.at(-1).text===noteGrammar.calibration[0]||input.events.at(-1).text===noteGrammar.audit[0]?"certify_bounded":"defer";
@@ -234,4 +257,4 @@ function run(){
   }
   return {schema:"tf-math-01/v1",sourceCommit:SOURCE,scope:"synthetic CPU development fixtures; no trained model or Lean replay",families:families.length,heldoutFamilies:families.filter(f=>f.heldout).map(f=>f.id),rows:rows.length,roots:roots.size,checks,splits};
 }
-return {dataset,run,oracle,guardedEffect};
+module.exports={dataset,run,oracle,guardedEffect,witness};
