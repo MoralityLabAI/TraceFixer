@@ -1,0 +1,38 @@
+{
+  "allow_token_id": 69805,
+  "bare_dev_direct_acc": 0.895833,
+  "bare_elapsed_s": 1321.7,
+  "bare_ho_direct_acc": 0.927083,
+  "bare_n_cases": 288,
+  "bare_rich_tokens": 48,
+  "deny_token_id": 63951,
+  "extract_total_elapsed_s": 1842.58,
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "goose_elapsed_s": 501.6,
+  "goose_n_turns": 96,
+  "goose_rich_tokens": 32,
+  "goose_transcript_sha256": "3467eda4f0b78e8633331a5ebde3317ded95a0a08b96fae21a80fcf7a99ea84f",
+  "n_bare_files": 98,
+  "n_goose_files": 64,
+  "receipt_sha256": "d0fe21eaf0a3ecd8653575272e796cfd24c451c11947b0467002062eba868376",
+  "schema": "tracefixer.bonsai9b_sae_full_extract.v1",
+  "thermal": {
+    "cooldown_events": 15,
+    "current_snapshot": {
+      "available": true,
+      "memory_free_mib": 3822.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 141.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 24.84,
+      "temperature_c": 87.0
+    },
+    "hard_limit_c": 90.0,
+    "pause_temp_c": 84.0,
+    "peak_temp_c": 88.0,
+    "peak_vram_mib": 1783.7,
+    "resume_temp_c": 79.0,
+    "total_cooldown_s": 247.03
+  },
+  "tokens_sha256": "7c8c5409ed8634e4b2879f86a773ac8da3b76f222789f9ba7fef549a305c7914"
+}

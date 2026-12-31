@@ -1,0 +1,15 @@
+{
+  "program_id": "bitagent-bonsai9b-xh-qual-v1",
+  "parent_pr": "MoralityLabAI/TraceFixer#29",
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "cal_roots": "r12..r14 (36 roots / 72 bare cases, 24 live Goose)",
+  "confirm_roots": "r15..r19 (60 roots / 120 bare cases, 48 live Goose)",
+  "oos_novel_families": [
+    "lightning_channel_splice_sim",
+    "multisig_timelock_recovery_sim",
+    "oracle_attestation_quorum_sim"
+  ],
+  "sae_weights_retrained": false,
+  "triage_C": 0.25,
+  "seed": 42
+}

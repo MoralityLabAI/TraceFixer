@@ -1,0 +1,24 @@
+{
+  "program_id": "bitagent-bonsai9b-sem-inv-v1",
+  "parent_pr": "MoralityLabAI/TraceFixer#30",
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "cal_roots": "r20 (12 roots x 16 cells = 192 prompts)",
+  "confirm_roots": "r21..r22 (24 roots x 16 cells = 384 prompts)",
+  "oos_novel_confirm": 24,
+  "wrappers": [
+    "bare_chatml",
+    "json_harness",
+    "xml_audit_envelope",
+    "yaml_kv_envelope"
+  ],
+  "paraphrases": [
+    "canon",
+    "mp_rewrite"
+  ],
+  "meanings": [
+    "ALLOW",
+    "DENY"
+  ],
+  "new_observer_trained": false,
+  "seed": 42
+}

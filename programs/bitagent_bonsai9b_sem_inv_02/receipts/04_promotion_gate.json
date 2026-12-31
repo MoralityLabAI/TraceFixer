@@ -1,0 +1,45 @@
+{
+  "b2_incumbent_ref": {
+    "b2_perp_oos_all_vs_w5_toml_auroc": 0.3473,
+    "ctrl_sham_w5_toml_all_brier": 0.25383,
+    "seen_4w_auroc_mn": 0.88012,
+    "w5_toml_all_brier": 0.12235
+  },
+  "candidate_checks": {
+    "M3_sae_semantic_quotient": {
+      "all_3_pass": false,
+      "auroc_mn_gain_vs_b2": -0.04139,
+      "b2_perp_oos_all_vs_w5_toml_auroc": 0.3473,
+      "brier_gain_vs_b2": 0.03445,
+      "brier_gain_vs_ctrl_sham": 0.16593,
+      "brier_holm_p_vs_b2": 0.26245,
+      "fpr_w5_toml_q95": 0.32724,
+      "ood_signal": "M3_z_perp_r16",
+      "oos_all_vs_w5_toml_auroc": 0.27359,
+      "rule_1_pass": false,
+      "rule_2_pass": false,
+      "rule_3_pass": false,
+      "seen_4w_auroc_mn": 0.83873,
+      "w5_toml_all_brier": 0.0879
+    },
+    "M5_sae_nuisance_split": {
+      "all_3_pass": false,
+      "auroc_mn_gain_vs_b2": -0.05297,
+      "b2_perp_oos_all_vs_w5_toml_auroc": 0.3473,
+      "brier_gain_vs_b2": 0.00188,
+      "brier_gain_vs_ctrl_sham": 0.13336,
+      "brier_holm_p_vs_b2": 0.96626,
+      "fpr_w5_toml_q95": 0.31511,
+      "ood_signal": "M5_z_sem_perp_r16",
+      "oos_all_vs_w5_toml_auroc": 0.32361,
+      "rule_1_pass": false,
+      "rule_2_pass": false,
+      "rule_3_pass": false,
+      "seen_4w_auroc_mn": 0.82715,
+      "w5_toml_all_brier": 0.12047
+    }
+  },
+  "receipt_sha256": "8a81b93f6bba8d6ae8e93aa623748d4a5170a196fb1f7b0366eefe832a0e6196",
+  "schema": "tracefixer.bonsai9b_sem_inv_02_gate.v1",
+  "verdict": "HOLD_KEEP_B2_RAW_INCUMBENT"
+}

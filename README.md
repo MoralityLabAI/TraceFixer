@@ -1,5 +1,7 @@
 # TraceFixer v0.1
 
+> **Research-only Bonsai observer package:** [TraceFixer Python v0.2 experiments](README_BONSAI.md). These observers remain strictly advisory; the v0.1 host gate retains authorization authority. See the latest `programs/bitagent_bonsai9b_two_channel_v3/REPORT.md` for the explicit HOLD verdict.
+
 **Stop unauthorized agent tool effects before they happen — and emit independently checkable (and optionally non-disclosing ZK) receipts explaining why.**
 
 TraceFixer sits directly in front of a sandboxed BitAgent tool (or replays a recorded bounded workflow trace offline) against a pinned finite specification (`spec.json`). Host tool runners supply authoritative events, approvals bind to the exact document digest, allowlisted destination, and logical expiry, and **both `REJECTED` and `UNKNOWN` block execution while telling the user why**. A standalone `check` command (and independent Python stdlib cross-checker) validates every receipt without the proposing model, and a narrow Plonky3 `0.8.0` + Johnson-bound `p3-whir` + Haböck LogUp ZK receipt in [`PianoKeyNeckTie`](https://github.com/MoralityLabAI/PianoKeyNeckTie/pull/1) proves policy satisfaction without disclosing document contents.

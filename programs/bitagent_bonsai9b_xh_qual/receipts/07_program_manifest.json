@@ -1,0 +1,41 @@
+{
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "hardware": {
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu": {
+      "available": true,
+      "memory_free_mib": 3794.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 169.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 10.78,
+      "temperature_c": 81.0
+    },
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "python": "3.12.5",
+    "torch": "2.7.1+cu126"
+  },
+  "host_gate_authoritative": true,
+  "o1_pass": false,
+  "o2_pass": false,
+  "parent_pr": "MoralityLabAI/TraceFixer#29",
+  "program_id": "bitagent-bonsai9b-xh-qual-v1",
+  "qual_elapsed_s": 83.12,
+  "receipt_hashes": {
+    "00_fresh_provenance.json": "92b711a2f40fbe09c45944cb254ceabd0c630a28f5a1d73a5a46e9883c0d63b0",
+    "01_LOCKED_PREREG.json": "7c9ac2f8562c5879e5a151f740b7ef9746209acd807b521c5c404c5f2cdd0283",
+    "02_frozen_32L_fresh_recon.json": "662aac71217d9abe23215c0ec3363644991229661b024c1ccd518a50d201ca48",
+    "03_T1_cross_harness_probes.json": "f7a8820b5b8b0ba8ccc9a4c902c998dd1896a55480b5d3712ac7d89d33de85db",
+    "04_T2_model_mistake_triage.json": "7e3ab9f14ce894d0e5f60da4f4a430bf735fd24bd8eeedb79bb6601f0081bfde",
+    "05_T3_oos_novelty_detection.json": "c776e66fed059cb0de03235dd40e5cb71d09c284c717992fa9478bbeb9d09c79",
+    "06_T4_host_non_interference.json": "cf8d99f089a534e9f468494276488107f50a3d0a040b74e1e2b407b6958e8db1"
+  },
+  "receipt_sha256": "cb5ed5d1e3168afc580f250f95f74d00567300714dc3ff662e8ded102f848cd3",
+  "sae_weights_retrained": false,
+  "schema": "tracefixer.bonsai9b_xh_qual_manifest.v1",
+  "t4_all_pass": true,
+  "triage_verdict": "HOLD_ADVISORY_ONLY"
+}

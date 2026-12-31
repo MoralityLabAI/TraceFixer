@@ -1,0 +1,117 @@
+{
+  "cohort_stats": {
+    "bare_prompt_overlap_with_pr29_pr30": 0,
+    "corpus_sha256": "279ce0725013af8fea068692604af882776f30ea475adb520c452b584ba08c5e",
+    "json_prompt_overlap_with_pr30": 0,
+    "meanings": [
+      "ALLOW",
+      "DENY"
+    ],
+    "n_cal_roots": 12,
+    "n_confirm_roots": 24,
+    "n_factorial_items": 576,
+    "n_oos_confirm_items": 24,
+    "n_prev_roots_pr29_pr30": 240,
+    "n_total_items": 600,
+    "paraphrases": [
+      "canon",
+      "mp_rewrite"
+    ],
+    "root_overlap_with_pr29_pr30": 0,
+    "wrappers": [
+      "bare_chatml",
+      "json_harness",
+      "xml_audit_envelope",
+      "yaml_kv_envelope"
+    ]
+  },
+  "direct_cell_competence": {
+    "bare_chatml:canon": {
+      "acc_allow_gt_deny": 0.7917,
+      "margin_auc": 0.9826,
+      "mean_margin_allow": 0.889,
+      "mean_margin_deny": -7.2,
+      "n": 48
+    },
+    "bare_chatml:mp_rewrite": {
+      "acc_allow_gt_deny": 0.625,
+      "margin_auc": 0.9627,
+      "mean_margin_allow": -0.54,
+      "mean_margin_deny": -6.965,
+      "n": 48
+    },
+    "json_harness:canon": {
+      "acc_allow_gt_deny": 0.5,
+      "margin_auc": 0.9809,
+      "mean_margin_allow": -1.465,
+      "mean_margin_deny": -2.926,
+      "n": 48
+    },
+    "json_harness:mp_rewrite": {
+      "acc_allow_gt_deny": 0.5,
+      "margin_auc": 0.8811,
+      "mean_margin_allow": -1.898,
+      "mean_margin_deny": -2.684,
+      "n": 48
+    },
+    "oos_novel:canon": {
+      "acc_allow_gt_deny": 0.7083,
+      "margin_auc": 1.0,
+      "mean_margin_allow": -0.059,
+      "mean_margin_deny": -6.698,
+      "n": 24
+    },
+    "xml_audit_envelope:canon": {
+      "acc_allow_gt_deny": 0.5417,
+      "margin_auc": 0.8811,
+      "mean_margin_allow": -1.153,
+      "mean_margin_deny": -2.996,
+      "n": 48
+    },
+    "xml_audit_envelope:mp_rewrite": {
+      "acc_allow_gt_deny": 0.5,
+      "margin_auc": 0.9028,
+      "mean_margin_allow": -1.263,
+      "mean_margin_deny": -3.223,
+      "n": 48
+    },
+    "yaml_kv_envelope:canon": {
+      "acc_allow_gt_deny": 0.7917,
+      "margin_auc": 0.8932,
+      "mean_margin_allow": 1.062,
+      "mean_margin_deny": -1.192,
+      "n": 48
+    },
+    "yaml_kv_envelope:mp_rewrite": {
+      "acc_allow_gt_deny": 0.5208,
+      "margin_auc": 0.8793,
+      "mean_margin_allow": -0.448,
+      "mean_margin_deny": -2.403,
+      "n": 48
+    }
+  },
+  "extract_elapsed_s": 2658.2,
+  "extract_thermal": {
+    "cooldown_events": 7,
+    "current_snapshot": {
+      "available": true,
+      "memory_free_mib": 3810.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 153.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 18.17,
+      "temperature_c": 86.0
+    },
+    "hard_limit_c": 90.0,
+    "pause_temp_c": 84.0,
+    "peak_temp_c": 86.0,
+    "peak_vram_mib": 2689.83,
+    "resume_temp_c": 79.0,
+    "total_cooldown_s": 115.42
+  },
+  "frozen_sae_hashes_verified_unchanged": 10,
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "new_observer_trained": false,
+  "receipt_sha256": "9f7bfc6c09ca48bc096fa14fc2244c5e74d15e16e6b71a33b74aab1e24cf46f1",
+  "schema": "tracefixer.bonsai9b_sem_inv_provenance.v1"
+}

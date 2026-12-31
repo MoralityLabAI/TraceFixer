@@ -1,0 +1,77 @@
+{
+  "c1_default_incumbent": "B2_raw_incumbent",
+  "c1_layers": [
+    19,
+    22,
+    28,
+    31
+  ],
+  "fmt_primary_candidates": [
+    "full_nearest_centroid",
+    "within_std_centroid",
+    "wrapper_span_orth_frac",
+    "orth_res_frac",
+    "orth_res_norm"
+  ],
+  "fmt_primary_layers": [
+    3,
+    6
+  ],
+  "new_gpu_extraction": false,
+  "new_sae_training": false,
+  "parent_pr": "MoralityLabAI/TraceFixer#33",
+  "program_id": "bitagent-bonsai9b-two-channel-v2-v1",
+  "qualification_gate": {
+    "c1_b2_vs_ctrl_holm_p_lt": 0.05,
+    "c1_in_protocol_b2_4L_min_auroc": {
+      "heldout_seen4": 0.9,
+      "pr30_scope_shift_all": 0.9,
+      "w5_toml_all": 0.9,
+      "w6_pipe": 0.9
+    },
+    "c2_fmt_early_2L": {
+      "fpr_seen_4w_q99_max": 0.1,
+      "tpr_goose_pre_q99_min": 0.8,
+      "tpr_w6_pipe_q99_min": 0.7,
+      "unseen_w6_goose_vs_seen_4w_min": 0.9,
+      "w5_toml_vs_oos_bare_min": 0.85,
+      "w6_pipe_vs_oos_bare_min": 0.85
+    },
+    "c2_wf_late_2L": {
+      "fpr_heldout_seen4_max": 0.25,
+      "fpr_w6_pipe_max": 0.25,
+      "oos_all_vs_w6_pipe_min": 0.85,
+      "oos_bare_vs_seen_bare_min": 0.95,
+      "oos_toml_vs_heldout_w5_min": 0.85,
+      "tpr_oos_all_min": 0.75,
+      "tpr_oos_toml_min": 0.7
+    },
+    "goose_pre_off_protocol_flag_rate_min": 0.85,
+    "hold_verdict": "HOLD_PARTIAL_TWO_CHANNEL_V2",
+    "pass_verdict": "QUALIFIED_TWO_CHANNEL_ADVISORY",
+    "require_all_4": true
+  },
+  "receipt_sha256": "dd6524f9c33e5d3f7aadfaa45ff95b22724bfdfacdfe8a725a002e8fb24be700",
+  "schema": "tracefixer.bonsai9b_two_channel_v2_prereg.v1",
+  "threshold_policy": {
+    "heldout_wf_fpr_slices": [
+      "w6_pipe",
+      "heldout_seen4",
+      "heldout_w5_toml",
+      "seen_4w",
+      "pr30_scope_shift_all",
+      "pr30_rewrite_mp_seen9"
+    ],
+    "tau_fmt": "cal_4w (PR #32 r23) q99",
+    "tau_wf_primary": "cal_w5_fmt (PR #32 w5_toml, 9 seen families, 72 rows; NON-OOS!) q95",
+    "w5_toml_excluded_from_wf_fpr_eval": true
+  },
+  "wf_primary_candidates": [
+    "C2_wf_ns_perp_r16",
+    "C2_wf_ns_knn_cos"
+  ],
+  "wf_primary_layers": [
+    28,
+    31
+  ]
+}

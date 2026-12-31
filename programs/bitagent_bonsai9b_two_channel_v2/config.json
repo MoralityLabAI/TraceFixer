@@ -1,0 +1,30 @@
+{
+  "program_id": "bitagent-bonsai9b-two-channel-v2-v1",
+  "parent_pr": "MoralityLabAI/TraceFixer#33",
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "fmt_primary_layers": [
+    3,
+    6
+  ],
+  "wf_primary_layers": [
+    28,
+    31
+  ],
+  "c1_layers": [
+    19,
+    22,
+    28,
+    31
+  ],
+  "new_sae_training": false,
+  "new_gpu_extraction": false,
+  "verdict": "HOLD_PARTIAL_TWO_CHANNEL_V2",
+  "passing_fmt_candidates": [
+    "full_nearest_centroid",
+    "within_std_centroid",
+    "wrapper_span_orth_frac",
+    "orth_res_frac",
+    "orth_res_norm"
+  ],
+  "passing_wf_candidates": []
+}

@@ -1,0 +1,20 @@
+{
+  "cal_n_errors": 67,
+  "cal_n_insup": 216,
+  "confirm_n_insup_before_peek": 480,
+  "oos_zero_in_cal": true,
+  "receipt_sha256": "7c9ac2f8562c5879e5a151f740b7ef9746209acd807b521c5c404c5f2cdd0283",
+  "schema": "tracefixer.bonsai9b_xh_qual_locked_prereg.v1",
+  "triage_C": 0.25,
+  "triage_arms": [
+    "B0_det_logs",
+    "B1_output_conf",
+    "B0_B1",
+    "B0_B1_B2_raw",
+    "B0_B1_B2_plus_O1_saeC",
+    "B0_B1_B2_plus_O2_saeD",
+    "CTRL_sham_plus_O1_perm",
+    "CTRL_sham_plus_O2_perm"
+  ],
+  "verdict_rule": "PASS_PROSPECTIVE_TRIAGE_UTILITY iff T4 all_pass AND (O1 or O2) beats B0_B1_B2_raw by >=0.015 Brier, Holm p<0.05, AND beats matching permuted sham by >=0.010 Brier; else HOLD_ADVISORY_ONLY."
+}

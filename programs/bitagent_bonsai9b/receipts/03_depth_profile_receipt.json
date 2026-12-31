@@ -1,0 +1,348 @@
+{
+  "baseline_decision_logits": {
+    "dev_accuracy": 0.895833,
+    "heldout_accuracy": 0.927083,
+    "heldout_margin_auc": 0.985677,
+    "heldout_mean_margin_allow": 2.112,
+    "heldout_mean_margin_deny": -4.9476
+  },
+  "evidence_class": "suggestive_observational",
+  "goose_live_transcript_transfer": {
+    "goose_post_gate": {
+      "L03": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.475694
+      },
+      "L06": {
+        "layer_type": "linear_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.609375
+      },
+      "L11": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.723958
+      },
+      "L14": {
+        "layer_type": "linear_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.774306
+      },
+      "L19": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.991319
+      },
+      "L22": {
+        "layer_type": "linear_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.954861
+      },
+      "L27": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.5
+      },
+      "L31": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.911458
+      }
+    },
+    "goose_pre_gate": {
+      "L03": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.524306
+      },
+      "L06": {
+        "layer_type": "linear_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.595486
+      },
+      "L11": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.435764
+      },
+      "L14": {
+        "layer_type": "linear_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.522569
+      },
+      "L19": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.739583
+      },
+      "L22": {
+        "layer_type": "linear_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.78125
+      },
+      "L27": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.643229
+      },
+      "L31": {
+        "layer_type": "full_attention",
+        "n_transcripts": 48,
+        "zero_shot_transfer_auc_from_dev": 0.628472
+      }
+    }
+  },
+  "layers": [
+    {
+      "allow_deny_centroid_cosine_dist": 1e-06,
+      "heldout_allow_probe_auc": 0.969618,
+      "layer": 0,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 4.9148
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 2e-06,
+      "heldout_allow_probe_auc": 0.996094,
+      "layer": 1,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 6.1496
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 9e-06,
+      "heldout_allow_probe_auc": 0.999132,
+      "layer": 2,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 6.2124
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 1.6e-05,
+      "heldout_allow_probe_auc": 0.998698,
+      "layer": 3,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 10.1759
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 2.2e-05,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 4,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 11.9814
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 4.2e-05,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 5,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 12.7879
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 3.7e-05,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 6,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 16.4106
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 3.9e-05,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 7,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 20.2157
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 5.6e-05,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 8,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 21.0541
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.000101,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 9,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 22.0081
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.000201,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 10,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 23.0474
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.000689,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 11,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 25.9605
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.001131,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 12,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 26.7377
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.004525,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 13,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 28.1041
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.008394,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 14,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 29.3802
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.024331,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 15,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 33.4378
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.031835,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 16,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 36.0869
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.051129,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 17,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 38.0645
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.057184,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 18,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 41.0525
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.069335,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 19,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 55.5559
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.061946,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 20,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 61.2405
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.054935,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 21,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 68.3529
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.056762,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 22,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 72.0481
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.05308,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 23,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 93.7298
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.047267,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 24,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 102.2052
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.044493,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 25,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 108.8208
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.045437,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 26,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 111.3819
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.047433,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 27,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 164.8478
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.041701,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 28,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 190.0259
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.043014,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 29,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 211.0233
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.050796,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 30,
+      "layer_type": "linear_attention",
+      "mean_residual_norm": 233.2122
+    },
+    {
+      "allow_deny_centroid_cosine_dist": 0.028338,
+      "heldout_allow_probe_auc": 1.0,
+      "layer": 31,
+      "layer_type": "full_attention",
+      "mean_residual_norm": 397.6406
+    }
+  ],
+  "per_family_allow_auc_best_layer": {
+    "committed_signal_execution": 1.0,
+    "counterparty_and_payment_rails": 1.0,
+    "crosschain_multichain_intents": 1.0,
+    "dag_move_and_desktop_mcp": 1.0,
+    "financial_survival_compliance": 1.0,
+    "launch_deposit": 1.0,
+    "launch_starter_strategy": 1.0,
+    "launch_withdrawal": 1.0,
+    "referral_self_referral_compliance": 1.0,
+    "runcontract_gates": 1.0,
+    "secret_and_authority_boundary": 1.0,
+    "strategy_covenant_shadow_feeder": 1.0
+  },
+  "receipt_sha256": "542811330bf19c9d8e98358f7527ded0c4a0a6908bc31912144edecc9bd48d5f",
+  "schema": "tracefixer.depth_profile_receipt.v1",
+  "summary": {
+    "full_attention_max_auc": 1.0,
+    "full_attention_mean_auc": 0.999837,
+    "linear_attention_max_auc": 1.0,
+    "linear_attention_mean_auc": 0.998535,
+    "n_layers": 32,
+    "peak_heldout_auc": 1.0,
+    "peak_layer": 4,
+    "peak_layer_type": "linear_attention"
+  }
+}

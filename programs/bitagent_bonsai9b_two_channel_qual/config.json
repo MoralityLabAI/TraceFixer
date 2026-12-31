@@ -1,0 +1,15 @@
+{
+  "program_id": "bitagent-bonsai9b-two-channel-qual-v1",
+  "parent_pr": "MoralityLabAI/TraceFixer#32",
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "target_layers": [
+    19,
+    22,
+    28,
+    31
+  ],
+  "new_sae_training": false,
+  "new_gpu_extraction": false,
+  "verdict": "HOLD_PARTIAL_TWO_CHANNEL",
+  "c1_default_retained": "B2_raw_incumbent"
+}

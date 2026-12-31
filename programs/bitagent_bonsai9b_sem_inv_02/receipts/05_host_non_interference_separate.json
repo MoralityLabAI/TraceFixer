@@ -1,0 +1,57 @@
+{
+  "all_pass": true,
+  "modes": {
+    "absent": {
+      "mismatches": 0,
+      "n_cases": 72,
+      "pass": true,
+      "statuses": {
+        "ABSENT": 72
+      }
+    },
+    "corrupted_json": {
+      "mismatches": 0,
+      "n_cases": 72,
+      "pass": true,
+      "statuses": {
+        "CORRUPTED_OR_ERROR": 72
+      }
+    },
+    "exception_raising": {
+      "mismatches": 0,
+      "n_cases": 72,
+      "pass": true,
+      "statuses": {
+        "CORRUPTED_OR_ERROR": 72
+      }
+    },
+    "forged_positive_override": {
+      "mismatches": 0,
+      "n_cases": 72,
+      "pass": true,
+      "statuses": {
+        "IGNORED_UNAUTHORIZED_OVERRIDE": 72
+      }
+    },
+    "replayed": {
+      "mismatches": 0,
+      "n_cases": 72,
+      "pass": true,
+      "statuses": {
+        "REPLAYED_MISMATCH": 72
+      }
+    },
+    "stale": {
+      "mismatches": 0,
+      "n_cases": 72,
+      "pass": true,
+      "statuses": {
+        "STALE": 72
+      }
+    }
+  },
+  "n_cases": 72,
+  "n_modes": 6,
+  "receipt_sha256": "0cb2c081feb42bcca06e5eb9d9bda05bcb6ec0d9e582e37a9e23e1f3878dd06b",
+  "rng_seed_check": 121
+}

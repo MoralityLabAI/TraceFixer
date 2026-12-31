@@ -1,0 +1,51 @@
+{
+  "c1_comparators": [
+    "B1_output_margin",
+    "B2_raw_incumbent",
+    "M1_nullspace_lda_k16",
+    "B2_plus_M1_ns_ens",
+    "CTRL_permuted_y_b2",
+    "CTRL_permuted_y_m1"
+  ],
+  "c1_default_incumbent": "B2_raw_incumbent",
+  "c2_format_detector": "C2_fmt_nuis_centroid",
+  "c2_workflow_candidates": [
+    "C2_wf_ns_perp_r16",
+    "C2_wf_ns_knn_cos"
+  ],
+  "new_gpu_extraction": false,
+  "new_sae_training": false,
+  "parent_pr": "MoralityLabAI/TraceFixer#32",
+  "program_id": "bitagent-bonsai9b-two-channel-qual-v1",
+  "qualification_gate": {
+    "c1_b2_goose_pre_seen9_auroc_min": 0.85,
+    "c1_b2_must_beat_ctrl_sham_holm_p_lt": 0.05,
+    "c1_b2_w5_toml_all_auroc_min": 0.9,
+    "c1_m1_promotion_requires_both_w5_brier_and_s4_sel_holm_p_lt": 0.05,
+    "c2_fmt_fpr_seen_4w_q99_max": 0.1,
+    "c2_fmt_unseen_vs_seen_auroc_min": 0.9,
+    "c2_fmt_w5_vs_oos_bare_auroc_min": 0.8,
+    "c2_wf_lowo_q95_fpr_w5_toml_all_max": 0.25,
+    "c2_wf_lowo_q95_tpr_oos_all_min": 0.6,
+    "c2_wf_oos_all_vs_w5_toml_auroc_min": 0.75,
+    "c2_wf_oos_bare_vs_seen_bare_auroc_min": 0.9,
+    "c2_wf_oos_toml_vs_w5_toml_auroc_min": 0.75,
+    "hold_verdict": "HOLD_PARTIAL_TWO_CHANNEL",
+    "pass_verdict": "QUALIFIED_ADVISORY_TWO_CHANNEL",
+    "require_all_3": true
+  },
+  "receipt_sha256": "9029ba8949351605f04dc3ef2907ee08601ba534acf161866e9a2868e3519ba4",
+  "schema": "tracefixer.bonsai9b_two_channel_qual_prereg.v1",
+  "target_layers": [
+    19,
+    22,
+    28,
+    31
+  ],
+  "threshold_policy": {
+    "tau_fmt": "cal (r23) q99",
+    "tau_wf_naive_ref": "cal (r23) q95",
+    "tau_wf_primary": "LOWO q95 strictly inside train (r20..r22, 4 seen wrappers; zero unseen peeking)"
+  },
+  "zero_peeking_note": "All parameters/SVD/centroids/temperature/thresholds fit strictly on r20..r22 (train) and r23 (cal); zero tuning on r24..r25 or PR #30."
+}
