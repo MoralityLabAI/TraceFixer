@@ -1,0 +1,333 @@
+{
+  "author_role": "reference_contracts subagent; candidates authored separately",
+  "families": {
+    "bounded_addition": {
+      "functional_reference": true,
+      "input_output_pairs": 112,
+      "inputs": 16,
+      "negative_controls": [
+        {
+          "rejected_by": [
+            "exact_sum"
+          ],
+          "x": [
+            3,
+            3
+          ],
+          "y": 3
+        },
+        {
+          "rejected_by": [
+            "exact_sum"
+          ],
+          "x": [
+            0,
+            1
+          ],
+          "y": 0
+        },
+        {
+          "rejected_by": [
+            "exact_sum"
+          ],
+          "x": [
+            2,
+            2
+          ],
+          "y": 0
+        },
+        {
+          "rejected_by": [
+            "exact_sum"
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "y": 1
+        }
+      ],
+      "obligation_ids": [
+        "exact_sum"
+      ],
+      "positive_controls": 4,
+      "reference_admissible_pairs": 16,
+      "reference_realizable": true,
+      "split": "validation"
+    },
+    "sorting": {
+      "functional_reference": true,
+      "input_output_pairs": 1600,
+      "inputs": 40,
+      "negative_controls": [
+        {
+          "rejected_by": [
+            "multiplicity"
+          ],
+          "x": [
+            2,
+            1,
+            2
+          ],
+          "y": [
+            1,
+            2
+          ]
+        },
+        {
+          "rejected_by": [
+            "multiplicity"
+          ],
+          "x": [
+            0,
+            0,
+            1
+          ],
+          "y": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "rejected_by": [
+            "ordered"
+          ],
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            1,
+            0
+          ]
+        },
+        {
+          "rejected_by": [
+            "multiplicity"
+          ],
+          "x": [],
+          "y": [
+            0
+          ]
+        }
+      ],
+      "obligation_ids": [
+        "ordered",
+        "multiplicity"
+      ],
+      "positive_controls": 4,
+      "reference_admissible_pairs": 40,
+      "reference_realizable": true,
+      "split": "train"
+    },
+    "stable_dedup": {
+      "functional_reference": true,
+      "input_output_pairs": 1600,
+      "inputs": 40,
+      "negative_controls": [
+        {
+          "rejected_by": [
+            "first_occurrence_order"
+          ],
+          "x": [
+            1,
+            0,
+            1
+          ],
+          "y": [
+            0,
+            1
+          ]
+        },
+        {
+          "rejected_by": [
+            "no_duplicates"
+          ],
+          "x": [
+            2,
+            2
+          ],
+          "y": [
+            2,
+            2
+          ]
+        },
+        {
+          "rejected_by": [
+            "same_support"
+          ],
+          "x": [
+            1,
+            0
+          ],
+          "y": [
+            1
+          ]
+        },
+        {
+          "rejected_by": [
+            "same_support"
+          ],
+          "x": [],
+          "y": [
+            0
+          ]
+        }
+      ],
+      "obligation_ids": [
+        "same_support",
+        "no_duplicates",
+        "first_occurrence_order"
+      ],
+      "positive_controls": 4,
+      "reference_admissible_pairs": 40,
+      "reference_realizable": true,
+      "split": "test"
+    },
+    "stable_filter": {
+      "functional_reference": true,
+      "input_output_pairs": 1600,
+      "inputs": 40,
+      "negative_controls": [
+        {
+          "rejected_by": [
+            "stable_subsequence"
+          ],
+          "x": [
+            2,
+            1,
+            0
+          ],
+          "y": [
+            0,
+            2
+          ]
+        },
+        {
+          "rejected_by": [
+            "retained_counts"
+          ],
+          "x": [
+            2,
+            2,
+            1
+          ],
+          "y": [
+            2
+          ]
+        },
+        {
+          "rejected_by": [
+            "selected_only"
+          ],
+          "x": [
+            1
+          ],
+          "y": [
+            1
+          ]
+        },
+        {
+          "rejected_by": [
+            "retained_counts",
+            "stable_subsequence"
+          ],
+          "x": [
+            0
+          ],
+          "y": [
+            0,
+            2
+          ]
+        }
+      ],
+      "obligation_ids": [
+        "selected_only",
+        "retained_counts",
+        "stable_subsequence"
+      ],
+      "positive_controls": 4,
+      "reference_admissible_pairs": 40,
+      "reference_realizable": true,
+      "split": "train"
+    },
+    "workflow": {
+      "functional_reference": false,
+      "input_output_pairs": 1365,
+      "inputs": 1,
+      "negative_controls": [
+        {
+          "rejected_by": [
+            "reviewed"
+          ],
+          "x": [],
+          "y": [
+            "finish"
+          ]
+        },
+        {
+          "rejected_by": [
+            "reviewed"
+          ],
+          "x": [],
+          "y": [
+            "review",
+            "begin",
+            "finish"
+          ]
+        },
+        {
+          "rejected_by": [
+            "not_canceled"
+          ],
+          "x": [],
+          "y": [
+            "begin",
+            "review",
+            "cancel",
+            "finish"
+          ]
+        },
+        {
+          "rejected_by": [
+            "once"
+          ],
+          "x": [],
+          "y": [
+            "begin",
+            "review",
+            "finish",
+            "finish"
+          ]
+        },
+        {
+          "rejected_by": [
+            "not_canceled"
+          ],
+          "x": [],
+          "y": [
+            "cancel",
+            "begin",
+            "review",
+            "finish"
+          ]
+        }
+      ],
+      "obligation_ids": [
+        "reviewed",
+        "not_canceled",
+        "once"
+      ],
+      "positive_controls": 1,
+      "reference_admissible_pairs": 404,
+      "reference_realizable": true,
+      "split": "test"
+    }
+  },
+  "reference_source_sha256": "06b22a4ec710eea0f4c3c532cfcc26728798e4db55c6ebc9216703c7601eecbb",
+  "schema": "trace-fsc-reference-audit/v1",
+  "scope": "exhaustive finite reference audit with manually authored controls",
+  "split_claim": "public fixtures split by family; no unseen evaluation claim",
+  "status": "PASS_FINITE_REFERENCE_AUDIT"
+}

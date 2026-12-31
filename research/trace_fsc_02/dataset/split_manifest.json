@@ -1,0 +1,15 @@
+{
+  "assignment": "fixed by family before evaluation",
+  "candidate_source_sha256": "fc41e21e3768b7d4fa13e50e91602db0744ee2dd435a9a3e8cf2798fe7c7f130",
+  "families": {
+    "bounded_addition": "validation",
+    "sorting": "train",
+    "stable_dedup": "test",
+    "stable_filter": "train",
+    "workflow": "test"
+  },
+  "lineage_policy": "Every mutation and repair stays in its task family.",
+  "public_fixture_notice": "Sources and labels are public. A model holdout needs newly authored sealed families.",
+  "reference_sha256": "06b22a4ec710eea0f4c3c532cfcc26728798e4db55c6ebc9216703c7601eecbb",
+  "seed": null
+}

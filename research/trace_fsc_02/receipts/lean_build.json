@@ -1,0 +1,114 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_audit_complete": true,
+  "build_log_sha256": "edc354c066f267b90067e79fdbead318cc2cd8d863b2442424c285c33209f658",
+  "checker_sha256": "fc094fd6db67ac81338023b59ae3590e20bf2aac170542eb066506eb9b7e786f",
+  "command_template": "lean -o TEMP_DIR/Coverage.olean Coverage.lean",
+  "compiled_object_produced": true,
+  "compiler_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+  "compiler_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "exit_code": 0,
+  "expected_theorem_count": 39,
+  "proof_method": "Lean elaboration followed by kernel checking and dependency inspection",
+  "schema": "trace-fsc-02-lean-build-v1",
+  "scope": "The declarations in Coverage.lean; executable Python and JavaScript semantics require a separate refinement proof",
+  "source": "research/trace_fsc_02/lean/Coverage.lean",
+  "source_sha256": "533048fe861e8fc6354837b52d27b4add4e0d30d175f853d4325d9edeefb5a08",
+  "status": "KERNEL_CHECKED",
+  "theorem_count": 39,
+  "theorems": {
+    "TraceFSC.ClaimCoverage.each_input_has_larger_output": [],
+    "TraceFSC.ClaimCoverage.explicit_assumption_bridge": [],
+    "TraceFSC.ClaimCoverage.finite_scope_witness": [],
+    "TraceFSC.ClaimCoverage.one_output_for_all_inputs_impossible": [],
+    "TraceFSC.ClaimCoverage.quantifier_change_fails": [],
+    "TraceFSC.Sorting.bag_without_order_witness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Sorting.multiplicity_witness": [
+      "propext"
+    ],
+    "TraceFSC.Sorting.permutation_contract_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Sorting.permutation_implementation_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Sorting.permutation_preserves_counts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Sorting.weak_fails_reference": [
+      "propext"
+    ],
+    "TraceFSC.Sorting.weak_witness": [
+      "propext"
+    ],
+    "TraceFSC.Workflow.always_begin_no_finish": [
+      "propext"
+    ],
+    "TraceFSC.Workflow.always_begin_no_progress": [],
+    "TraceFSC.Workflow.always_begin_prefix_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Workflow.blocked_completion": [],
+    "TraceFSC.Workflow.completion_and_nonprogress_coexist": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Workflow.no_finish_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.Workflow.notCanceledFrom_of_no_finish": [],
+    "TraceFSC.Workflow.omitted_cancel_witness": [],
+    "TraceFSC.Workflow.omitted_once_witness": [],
+    "TraceFSC.Workflow.omitted_review_witness": [],
+    "TraceFSC.Workflow.reviewedFrom_of_no_finish": [],
+    "TraceFSC.Workflow.safe_can_complete": [
+      "propext"
+    ],
+    "TraceFSC.Workflow.safety_does_not_imply_progress": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.bundle_coverage_iff": [],
+    "TraceFSC.coverage_iff_pointwise_with_fibers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TraceFSC.implementation_covers_iff_pointwise": [
+      "propext"
+    ],
+    "TraceFSC.implementation_implies_pointwise": [
+      "propext"
+    ],
+    "TraceFSC.partial_local_counterexample": [],
+    "TraceFSC.partial_unrealizable": [],
+    "TraceFSC.partial_vacuously_covers_false": [],
+    "TraceFSC.patch_realizes": [
+      "propext"
+    ],
+    "TraceFSC.pointwise_countermodel": [
+      "propext"
+    ],
+    "TraceFSC.pointwise_implies_implementation": [],
+    "TraceFSC.pointwise_trans": [],
+    "TraceFSC.realizable_iff_fibers": [
+      "Classical.choice"
+    ],
+    "TraceFSC.stronger_candidate_covers": [],
+    "TraceFSC.unrealizable_vacuity": []
+  },
+  "unexpected_axioms": {},
+  "warnings_present": false
+}

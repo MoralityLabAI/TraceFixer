@@ -1,0 +1,2203 @@
+{
+  "bounded_qualification": {
+    "sort": {
+      "bag_only": false,
+      "full": true,
+      "impossible": false,
+      "ordered": false,
+      "ordered_length": false,
+      "ordered_length_support": false,
+      "redundant": true
+    },
+    "trace": {
+      "block_completion": false,
+      "full": true,
+      "impossible": false,
+      "omit_cancel": false,
+      "omit_once": false,
+      "omit_review": false,
+      "stronger": true
+    }
+  },
+  "bounded_qualification_definition": "All reference obligations covered, candidate realizable, and designated positive trace admitted for workflows. Sorting utility is total realizability.",
+  "bounded_qualified_count": 4,
+  "candidate_count": 14,
+  "limitations": [
+    "Finite domains and hand-authored predicates; this checker does not establish kernel-checked proofs.",
+    "The replay independently implements the supplied requirements; external human validation of those requirements remains open.",
+    "The workflow reference covers three safety clauses over words, with no transition system or fairness model.",
+    "Admitting one designated successful trace does not establish progress for every allowed execution.",
+    "Pointwise total-function extension requires independent output choices at each input; cross-input constraints need another argument."
+  ],
+  "node_assertions_passed": 70,
+  "node_original_receipt_byte_identical": true,
+  "node_stdout_sha256": "7e823fe5fbaf7db608fa40992405272ad5f826f059f6134d7200144bb9ccbf26",
+  "outcome_counts": {
+    "CERTIFIED_BOUNDED": 5,
+    "INCONSISTENT": 2,
+    "REFUTED_BOUNDED": 7
+  },
+  "python_assertions_by_group": {
+    "comparison": 16,
+    "consistency": 7,
+    "countermodel_assignments": 160,
+    "domain": 2,
+    "node_replay": 3,
+    "receipt_mutations": 7,
+    "reference_contract": 41,
+    "total_countermodels": 4,
+    "witnesses": 7,
+    "workflow_scope_controls": 6
+  },
+  "python_assertions_passed": 253,
+  "python_node_semantic_results_identical": true,
+  "results": {
+    "sort": {
+      "bag_only": {
+        "admissible_pairs": 112,
+        "obligations": {
+          "bag": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "ordered": {
+            "status": "REFUTED_BOUNDED",
+            "witness": {
+              "x": [
+                0,
+                1
+              ],
+              "y": [
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "status": "REFUTED_BOUNDED",
+        "total_function_exists": true
+      },
+      "full": {
+        "admissible_pairs": 40,
+        "obligations": {
+          "bag": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "ordered": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "status": "CERTIFIED_BOUNDED",
+        "total_function_exists": true
+      },
+      "impossible": {
+        "admissible_pairs": 0,
+        "obligations": {
+          "bag": {
+            "status": "INCONSISTENT"
+          },
+          "ordered": {
+            "status": "INCONSISTENT"
+          }
+        },
+        "status": "INCONSISTENT",
+        "total_function_exists": false
+      },
+      "ordered": {
+        "admissible_pairs": 800,
+        "obligations": {
+          "bag": {
+            "status": "REFUTED_BOUNDED",
+            "witness": {
+              "x": [],
+              "y": [
+                0
+              ]
+            }
+          },
+          "ordered": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "status": "REFUTED_BOUNDED",
+        "total_function_exists": true
+      },
+      "ordered_length": {
+        "admissible_pairs": 334,
+        "obligations": {
+          "bag": {
+            "status": "REFUTED_BOUNDED",
+            "witness": {
+              "x": [
+                0
+              ],
+              "y": [
+                1
+              ]
+            }
+          },
+          "ordered": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "status": "REFUTED_BOUNDED",
+        "total_function_exists": true
+      },
+      "ordered_length_support": {
+        "admissible_pairs": 58,
+        "obligations": {
+          "bag": {
+            "status": "REFUTED_BOUNDED",
+            "witness": {
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                1
+              ]
+            }
+          },
+          "ordered": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "status": "REFUTED_BOUNDED",
+        "total_function_exists": true
+      },
+      "redundant": {
+        "admissible_pairs": 40,
+        "obligations": {
+          "bag": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "ordered": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "status": "CERTIFIED_BOUNDED",
+        "total_function_exists": true
+      }
+    },
+    "trace": {
+      "block_completion": {
+        "admissible_traces": 121,
+        "obligations": {
+          "not_canceled": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "once": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "reviewed": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "positive_control": false,
+        "status": "CERTIFIED_BOUNDED"
+      },
+      "full": {
+        "admissible_traces": 129,
+        "obligations": {
+          "not_canceled": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "once": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "reviewed": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "positive_control": true,
+        "status": "CERTIFIED_BOUNDED"
+      },
+      "impossible": {
+        "admissible_traces": 0,
+        "obligations": {
+          "not_canceled": {
+            "status": "INCONSISTENT"
+          },
+          "once": {
+            "status": "INCONSISTENT"
+          },
+          "reviewed": {
+            "status": "INCONSISTENT"
+          }
+        },
+        "positive_control": false,
+        "status": "INCONSISTENT"
+      },
+      "omit_cancel": {
+        "admissible_traces": 132,
+        "obligations": {
+          "not_canceled": {
+            "status": "REFUTED_BOUNDED",
+            "witness": [
+              "begin",
+              "review",
+              "cancel",
+              "finish"
+            ]
+          },
+          "once": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "reviewed": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "positive_control": true,
+        "status": "REFUTED_BOUNDED"
+      },
+      "omit_once": {
+        "admissible_traces": 130,
+        "obligations": {
+          "not_canceled": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "once": {
+            "status": "REFUTED_BOUNDED",
+            "witness": [
+              "begin",
+              "review",
+              "finish",
+              "finish"
+            ]
+          },
+          "reviewed": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "positive_control": true,
+        "status": "REFUTED_BOUNDED"
+      },
+      "omit_review": {
+        "admissible_traces": 211,
+        "obligations": {
+          "not_canceled": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "once": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "reviewed": {
+            "status": "REFUTED_BOUNDED",
+            "witness": [
+              "finish"
+            ]
+          }
+        },
+        "positive_control": true,
+        "status": "REFUTED_BOUNDED"
+      },
+      "stronger": {
+        "admissible_traces": 38,
+        "obligations": {
+          "not_canceled": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "once": {
+            "status": "CERTIFIED_BOUNDED"
+          },
+          "reviewed": {
+            "status": "CERTIFIED_BOUNDED"
+          }
+        },
+        "positive_control": true,
+        "status": "CERTIFIED_BOUNDED"
+      }
+    }
+  },
+  "schema_version": 1,
+  "scope": {
+    "list_alphabet": [
+      0,
+      1,
+      2
+    ],
+    "list_inputs": 40,
+    "list_max_length": 3,
+    "list_outputs": 40,
+    "pairs": 1600,
+    "trace_alphabet": [
+      "begin",
+      "review",
+      "finish",
+      "cancel"
+    ],
+    "trace_max_length": 4,
+    "traces": 341
+  },
+  "sort_total_countermodels": [
+    {
+      "all_candidate_obligations_hold": true,
+      "assignments": [
+        {
+          "input": [],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "candidate_id": "ordered",
+      "obligation_id": "bag",
+      "reference_obligation_fails_at_witness": true,
+      "witness": {
+        "x": [],
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "all_candidate_obligations_hold": true,
+      "assignments": [
+        {
+          "input": [],
+          "output": []
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "candidate_id": "ordered_length",
+      "obligation_id": "bag",
+      "reference_obligation_fails_at_witness": true,
+      "witness": {
+        "x": [
+          0
+        ],
+        "y": [
+          1
+        ]
+      }
+    },
+    {
+      "all_candidate_obligations_hold": true,
+      "assignments": [
+        {
+          "input": [],
+          "output": []
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "candidate_id": "ordered_length_support",
+      "obligation_id": "bag",
+      "reference_obligation_fails_at_witness": true,
+      "witness": {
+        "x": [
+          0,
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "all_candidate_obligations_hold": true,
+      "assignments": [
+        {
+          "input": [],
+          "output": []
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "candidate_id": "bag_only",
+      "obligation_id": "ordered",
+      "reference_obligation_fails_at_witness": true,
+      "witness": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "sort_total_function_counts": {
+    "bag_only": "1156831381426176",
+    "full": "1",
+    "impossible": "0",
+    "ordered": "10995116277760000000000000000000000000000000000000000",
+    "ordered_length": "272097792000000000000000000000000000",
+    "ordered_length_support": "262144",
+    "redundant": "1"
+  },
+  "source_sha256": {
+    "research/trace_fsc_01/pilot.js": "c3c6ef96313fded6e57810fda5bc31f7e77a9ca567fc9cf21378f1139fd83c1c",
+    "research/trace_fsc_01/receipt.json": "7e823fe5fbaf7db608fa40992405272ad5f826f059f6134d7200144bb9ccbf26",
+    "research/trace_fsc_02/independent_replay.py": "e353d3cb1019ed5f48519d7b827041d65ca9ec386264c21030eec9262a7ddc0b"
+  },
+  "status": "PASS_INDEPENDENT_BOUNDED_REPLAY",
+  "toolchain": {
+    "node": "v24.24.0",
+    "python": "3.12.16",
+    "python_implementation": "CPython"
+  },
+  "witness_count": 7,
+  "workflow_scope_controls": {
+    "block_completion_has_coverage": true,
+    "block_completion_rejects_positive": true,
+    "cancellation_after_finish_is_allowed": true,
+    "empty_trace_is_safety_admissible": true,
+    "review_before_begin_fails": true,
+    "two_begins_are_allowed": true
+  }
+}

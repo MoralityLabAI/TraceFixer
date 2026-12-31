@@ -1,0 +1,2471 @@
+{
+  "bounded_addition": {
+    "domain": {
+      "input_count": 16,
+      "input_output_pairs": 112,
+      "output_counts": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "scope": {
+        "arithmetic": "exact_integer_addition",
+        "arity": 2,
+        "candidate_semantics": "pointwise_constraints",
+        "input_max": 3,
+        "input_min": 0,
+        "kind": "finite_total_function",
+        "output_max": 6,
+        "output_min": 0
+      },
+      "sha256": "4451b36a02dfcc37716e5665eff6801fd252eea8874f5ec856abbaba0e930a36"
+    },
+    "errors": [],
+    "family": "bounded_addition",
+    "finite_reference_sha256": "ccb1157778b0abf3158212f6325385130336fff406f2d0bf391c9bf977234d9a",
+    "negative_controls": [
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          3,
+          3
+        ],
+        "output": 3,
+        "rejected_by": [
+          "exact_sum"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          0,
+          1
+        ],
+        "output": 0,
+        "rejected_by": [
+          "exact_sum"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          2,
+          2
+        ],
+        "output": 0,
+        "rejected_by": [
+          "exact_sum"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          0,
+          0
+        ],
+        "output": 1,
+        "rejected_by": [
+          "exact_sum"
+        ]
+      }
+    ],
+    "oracle_checks": [
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0
+        ],
+        "output": 0
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1
+        ],
+        "output": 1
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2
+        ],
+        "output": 2
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          3
+        ],
+        "output": 3
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0
+        ],
+        "output": 1
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1
+        ],
+        "output": 2
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2
+        ],
+        "output": 3
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          3
+        ],
+        "output": 4
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0
+        ],
+        "output": 2
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1
+        ],
+        "output": 3
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2
+        ],
+        "output": 4
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          3
+        ],
+        "output": 5
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          3,
+          0
+        ],
+        "output": 3
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          3,
+          1
+        ],
+        "output": 4
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          3,
+          2
+        ],
+        "output": 5
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          3,
+          3
+        ],
+        "output": 6
+      }
+    ],
+    "pair_count": 112,
+    "positive_controls": [
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          0,
+          0
+        ],
+        "output": 0,
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          3,
+          3
+        ],
+        "output": 6,
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          1,
+          2
+        ],
+        "output": 3,
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          3,
+          0
+        ],
+        "output": 3,
+        "rejected_by": []
+      }
+    ],
+    "reference_admissible_pairs": 16,
+    "reference_functional": true,
+    "reference_id": "bounded_addition/reference/v1",
+    "reference_realizable": true,
+    "status": "VALIDATED_FINITE_REFERENCE"
+  },
+  "sorting": {
+    "domain": {
+      "input_count": 40,
+      "input_output_pairs": 1600,
+      "output_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "scope": {
+        "candidate_semantics": "pointwise_constraints",
+        "input_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "input_max_length": 3,
+        "kind": "finite_total_function",
+        "output_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "output_max_length": 3
+      },
+      "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+    },
+    "errors": [],
+    "family": "sorting",
+    "finite_reference_sha256": "2197a1f0749323c84b39e811a5ab2b825ca4d852b3693813642cddcb3f8bd83e",
+    "negative_controls": [
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2
+        ],
+        "rejected_by": [
+          "multiplicity"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          0,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          1
+        ],
+        "rejected_by": [
+          "multiplicity"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          0,
+          1
+        ],
+        "output": [
+          1,
+          0
+        ],
+        "rejected_by": [
+          "ordered"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          0
+        ],
+        "rejected_by": [
+          "multiplicity"
+        ]
+      }
+    ],
+    "oracle_checks": [
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [],
+        "output": []
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1
+        ],
+        "output": [
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0
+        ],
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          2
+        ],
+        "output": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          2
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          2
+        ],
+        "output": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          2
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          0
+        ],
+        "output": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          2
+        ],
+        "output": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          1
+        ],
+        "output": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          2
+        ],
+        "output": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          2
+        ],
+        "output": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          1
+        ],
+        "output": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          2
+        ],
+        "output": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "pair_count": 1600,
+    "positive_controls": [
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [],
+        "output": [],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2,
+          2
+        ],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          2,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1
+        ],
+        "rejected_by": []
+      }
+    ],
+    "reference_admissible_pairs": 40,
+    "reference_functional": true,
+    "reference_id": "sorting/reference/v1",
+    "reference_realizable": true,
+    "status": "VALIDATED_FINITE_REFERENCE"
+  },
+  "stable_dedup": {
+    "domain": {
+      "input_count": 40,
+      "input_output_pairs": 1600,
+      "output_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "scope": {
+        "candidate_semantics": "pointwise_constraints",
+        "input_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "input_max_length": 3,
+        "kind": "finite_total_function",
+        "output_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "output_max_length": 3
+      },
+      "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+    },
+    "errors": [],
+    "family": "stable_dedup",
+    "finite_reference_sha256": "d95a75e3421a63867fbb294b8ab4618d10383c707be20c4a54849cd7b2740139",
+    "negative_controls": [
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1
+        ],
+        "rejected_by": [
+          "first_occurrence_order"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          2,
+          2
+        ],
+        "output": [
+          2,
+          2
+        ],
+        "rejected_by": [
+          "no_duplicates"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          1,
+          0
+        ],
+        "output": [
+          1
+        ],
+        "rejected_by": [
+          "same_support"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          0
+        ],
+        "rejected_by": [
+          "same_support"
+        ]
+      }
+    ],
+    "oracle_checks": [
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [],
+        "output": []
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1
+        ],
+        "output": [
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0
+        ],
+        "output": [
+          1,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1
+        ],
+        "output": [
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1
+        ],
+        "output": [
+          2,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          0
+        ],
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          1
+        ],
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          2
+        ],
+        "output": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          1
+        ],
+        "output": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          0
+        ],
+        "output": [
+          1,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "output": [
+          1,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          2
+        ],
+        "output": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          0
+        ],
+        "output": [
+          1,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          1
+        ],
+        "output": [
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          2
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          0
+        ],
+        "output": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          1
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          2
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          1
+        ],
+        "output": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          2
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "output": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          1
+        ],
+        "output": [
+          2,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          2,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          1
+        ],
+        "output": [
+          2,
+          1
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          2
+        ],
+        "output": [
+          2
+        ]
+      }
+    ],
+    "pair_count": 1600,
+    "positive_controls": [
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [],
+        "output": [],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          2,
+          1
+        ],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "output": [
+          1,
+          0
+        ],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "output": [
+          0
+        ],
+        "rejected_by": []
+      }
+    ],
+    "reference_admissible_pairs": 40,
+    "reference_functional": true,
+    "reference_id": "stable_dedup/reference/v1",
+    "reference_realizable": true,
+    "status": "VALIDATED_FINITE_REFERENCE"
+  },
+  "stable_filter": {
+    "domain": {
+      "input_count": 40,
+      "input_output_pairs": 1600,
+      "output_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "scope": {
+        "candidate_semantics": "pointwise_constraints",
+        "input_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "input_max_length": 3,
+        "kind": "finite_total_function",
+        "output_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "output_max_length": 3,
+        "selection_predicate": "value % 2 == 0"
+      },
+      "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+    },
+    "errors": [],
+    "family": "stable_filter",
+    "finite_reference_sha256": "4b2711cb4986e48d76bfdc98208713b7fd1d89b414bec539cb514f1ccb06079d",
+    "negative_controls": [
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "output": [
+          0,
+          2
+        ],
+        "rejected_by": [
+          "stable_subsequence"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          2,
+          2,
+          1
+        ],
+        "output": [
+          2
+        ],
+        "rejected_by": [
+          "retained_counts"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          1
+        ],
+        "output": [
+          1
+        ],
+        "rejected_by": [
+          "selected_only"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [
+          0
+        ],
+        "output": [
+          0,
+          2
+        ],
+        "rejected_by": [
+          "retained_counts",
+          "stable_subsequence"
+        ]
+      }
+    ],
+    "oracle_checks": [
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [],
+        "output": []
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1
+        ],
+        "output": []
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1
+        ],
+        "output": []
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          0,
+          2
+        ],
+        "output": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          0
+        ],
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          1
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          1,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          1
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          0,
+          2,
+          2
+        ],
+        "output": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          0,
+          2
+        ],
+        "output": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          0
+        ],
+        "output": [
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          1
+        ],
+        "output": []
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          1,
+          2
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          1
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          1,
+          2,
+          2
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          0
+        ],
+        "output": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          1
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          0,
+          2
+        ],
+        "output": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          1
+        ],
+        "output": [
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          1,
+          2
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          0
+        ],
+        "output": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          1
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "admissible_output_count": 1,
+        "input": [
+          2,
+          2,
+          2
+        ],
+        "output": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "pair_count": 1600,
+    "positive_controls": [
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [],
+        "output": [],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          1,
+          1
+        ],
+        "output": [],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "output": [
+          2,
+          0
+        ],
+        "rejected_by": []
+      },
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [
+          0,
+          2,
+          0
+        ],
+        "output": [
+          0,
+          2,
+          0
+        ],
+        "rejected_by": []
+      }
+    ],
+    "reference_admissible_pairs": 40,
+    "reference_functional": true,
+    "reference_id": "stable_filter/reference/v1",
+    "reference_realizable": true,
+    "status": "VALIDATED_FINITE_REFERENCE"
+  },
+  "workflow": {
+    "domain": {
+      "input_count": 1,
+      "input_output_pairs": 1365,
+      "output_counts": [
+        1365
+      ],
+      "scope": {
+        "candidate_semantics": "trace_predicate",
+        "event_alphabet": [
+          "begin",
+          "review",
+          "finish",
+          "cancel"
+        ],
+        "input_count": 1,
+        "kind": "finite_trace_language",
+        "liveness": "unmodeled",
+        "trace_max_length": 5,
+        "utility": "admits_canonical_completion"
+      },
+      "sha256": "5d3fd931a89aecb9909e5cbe1dde8744ba0f22fd2a5bebd6bbc340152f704734"
+    },
+    "errors": [],
+    "family": "workflow",
+    "finite_reference_sha256": "99b8e78169fd800e0ecf1f7031031c8564c37b5308c6e2b83e157238b7a67f8e",
+    "negative_controls": [
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          "finish"
+        ],
+        "rejected_by": [
+          "reviewed"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          "review",
+          "begin",
+          "finish"
+        ],
+        "rejected_by": [
+          "reviewed"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          "begin",
+          "review",
+          "cancel",
+          "finish"
+        ],
+        "rejected_by": [
+          "not_canceled"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          "begin",
+          "review",
+          "finish",
+          "finish"
+        ],
+        "rejected_by": [
+          "once"
+        ]
+      },
+      {
+        "accepted": false,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          "cancel",
+          "begin",
+          "review",
+          "finish"
+        ],
+        "rejected_by": [
+          "not_canceled"
+        ]
+      }
+    ],
+    "oracle_checks": [
+      {
+        "accepted": true,
+        "admissible_output_count": 404,
+        "input": [],
+        "output": [
+          "begin",
+          "review",
+          "finish"
+        ]
+      }
+    ],
+    "pair_count": 1365,
+    "positive_controls": [
+      {
+        "accepted": true,
+        "domain_member": true,
+        "input": [],
+        "output": [
+          "begin",
+          "review",
+          "finish"
+        ],
+        "rejected_by": []
+      }
+    ],
+    "reference_admissible_pairs": 404,
+    "reference_functional": false,
+    "reference_id": "workflow/reference/v1",
+    "reference_realizable": true,
+    "status": "VALIDATED_FINITE_REFERENCE"
+  }
+}

@@ -1,0 +1,39 @@
+'TraceFSC.patch_realizes' depends on axioms: [propext]
+'TraceFSC.pointwise_implies_implementation' does not depend on any axioms
+'TraceFSC.implementation_implies_pointwise' depends on axioms: [propext]
+'TraceFSC.implementation_covers_iff_pointwise' depends on axioms: [propext]
+'TraceFSC.realizable_iff_fibers' depends on axioms: [Classical.choice]
+'TraceFSC.coverage_iff_pointwise_with_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFSC.pointwise_countermodel' depends on axioms: [propext]
+'TraceFSC.unrealizable_vacuity' does not depend on any axioms
+'TraceFSC.pointwise_trans' does not depend on any axioms
+'TraceFSC.stronger_candidate_covers' does not depend on any axioms
+'TraceFSC.bundle_coverage_iff' does not depend on any axioms
+'TraceFSC.partial_unrealizable' does not depend on any axioms
+'TraceFSC.partial_local_counterexample' does not depend on any axioms
+'TraceFSC.partial_vacuously_covers_false' does not depend on any axioms
+'TraceFSC.Sorting.weak_witness' depends on axioms: [propext]
+'TraceFSC.Sorting.multiplicity_witness' depends on axioms: [propext]
+'TraceFSC.Sorting.weak_fails_reference' depends on axioms: [propext]
+'TraceFSC.Sorting.permutation_preserves_counts' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Sorting.permutation_contract_covers' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Sorting.permutation_implementation_covers' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Sorting.bag_without_order_witness' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Workflow.reviewedFrom_of_no_finish' does not depend on any axioms
+'TraceFSC.Workflow.notCanceledFrom_of_no_finish' does not depend on any axioms
+'TraceFSC.Workflow.no_finish_safe' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Workflow.blocked_completion' does not depend on any axioms
+'TraceFSC.Workflow.safe_can_complete' depends on axioms: [propext]
+'TraceFSC.Workflow.omitted_review_witness' does not depend on any axioms
+'TraceFSC.Workflow.omitted_cancel_witness' does not depend on any axioms
+'TraceFSC.Workflow.omitted_once_witness' does not depend on any axioms
+'TraceFSC.Workflow.always_begin_no_finish' depends on axioms: [propext]
+'TraceFSC.Workflow.always_begin_prefix_safe' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Workflow.always_begin_no_progress' does not depend on any axioms
+'TraceFSC.Workflow.safety_does_not_imply_progress' depends on axioms: [propext, Quot.sound]
+'TraceFSC.Workflow.completion_and_nonprogress_coexist' depends on axioms: [propext, Quot.sound]
+'TraceFSC.ClaimCoverage.each_input_has_larger_output' does not depend on any axioms
+'TraceFSC.ClaimCoverage.one_output_for_all_inputs_impossible' does not depend on any axioms
+'TraceFSC.ClaimCoverage.quantifier_change_fails' does not depend on any axioms
+'TraceFSC.ClaimCoverage.finite_scope_witness' does not depend on any axioms
+'TraceFSC.ClaimCoverage.explicit_assumption_bridge' does not depend on any axioms

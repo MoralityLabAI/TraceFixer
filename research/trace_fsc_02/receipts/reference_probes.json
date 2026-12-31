@@ -1,0 +1,1914 @@
+[
+  {
+    "audit": {
+      "domain": {
+        "input_count": 40,
+        "input_output_pairs": 1600,
+        "output_counts": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "scope": {
+          "candidate_semantics": "pointwise_constraints",
+          "input_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "input_max_length": 3,
+          "kind": "finite_total_function",
+          "output_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "output_max_length": 3
+        },
+        "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+      },
+      "errors": [
+        "Reference has no output at []",
+        "Oracle rejected or outside domain at []",
+        "Reference has no output at [0]",
+        "Oracle rejected or outside domain at [0]",
+        "Reference has no output at [1]",
+        "Oracle rejected or outside domain at [1]",
+        "Reference has no output at [2]",
+        "Oracle rejected or outside domain at [2]",
+        "Reference has no output at [0,0]",
+        "Oracle rejected or outside domain at [0,0]",
+        "Reference has no output at [0,1]",
+        "Oracle rejected or outside domain at [0,1]",
+        "Reference has no output at [0,2]",
+        "Oracle rejected or outside domain at [0,2]",
+        "Reference has no output at [1,0]",
+        "Oracle rejected or outside domain at [1,0]",
+        "Reference has no output at [1,1]",
+        "Oracle rejected or outside domain at [1,1]",
+        "Reference has no output at [1,2]",
+        "Oracle rejected or outside domain at [1,2]",
+        "Reference has no output at [2,0]",
+        "Oracle rejected or outside domain at [2,0]",
+        "Reference has no output at [2,1]",
+        "Oracle rejected or outside domain at [2,1]",
+        "Reference has no output at [2,2]",
+        "Oracle rejected or outside domain at [2,2]",
+        "Reference has no output at [0,0,0]",
+        "Oracle rejected or outside domain at [0,0,0]",
+        "Reference has no output at [0,0,1]",
+        "Oracle rejected or outside domain at [0,0,1]",
+        "Reference has no output at [0,0,2]",
+        "Oracle rejected or outside domain at [0,0,2]",
+        "Reference has no output at [0,1,0]",
+        "Oracle rejected or outside domain at [0,1,0]",
+        "Reference has no output at [0,1,1]",
+        "Oracle rejected or outside domain at [0,1,1]",
+        "Reference has no output at [0,1,2]",
+        "Oracle rejected or outside domain at [0,1,2]",
+        "Reference has no output at [0,2,0]",
+        "Oracle rejected or outside domain at [0,2,0]",
+        "Reference has no output at [0,2,1]",
+        "Oracle rejected or outside domain at [0,2,1]",
+        "Reference has no output at [0,2,2]",
+        "Oracle rejected or outside domain at [0,2,2]",
+        "Reference has no output at [1,0,0]",
+        "Oracle rejected or outside domain at [1,0,0]",
+        "Reference has no output at [1,0,1]",
+        "Oracle rejected or outside domain at [1,0,1]",
+        "Reference has no output at [1,0,2]",
+        "Oracle rejected or outside domain at [1,0,2]",
+        "Reference has no output at [1,1,0]",
+        "Oracle rejected or outside domain at [1,1,0]",
+        "Reference has no output at [1,1,1]",
+        "Oracle rejected or outside domain at [1,1,1]",
+        "Reference has no output at [1,1,2]",
+        "Oracle rejected or outside domain at [1,1,2]",
+        "Reference has no output at [1,2,0]",
+        "Oracle rejected or outside domain at [1,2,0]",
+        "Reference has no output at [1,2,1]",
+        "Oracle rejected or outside domain at [1,2,1]",
+        "Reference has no output at [1,2,2]",
+        "Oracle rejected or outside domain at [1,2,2]",
+        "Reference has no output at [2,0,0]",
+        "Oracle rejected or outside domain at [2,0,0]",
+        "Reference has no output at [2,0,1]",
+        "Oracle rejected or outside domain at [2,0,1]",
+        "Reference has no output at [2,0,2]",
+        "Oracle rejected or outside domain at [2,0,2]",
+        "Reference has no output at [2,1,0]",
+        "Oracle rejected or outside domain at [2,1,0]",
+        "Reference has no output at [2,1,1]",
+        "Oracle rejected or outside domain at [2,1,1]",
+        "Reference has no output at [2,1,2]",
+        "Oracle rejected or outside domain at [2,1,2]",
+        "Reference has no output at [2,2,0]",
+        "Oracle rejected or outside domain at [2,2,0]",
+        "Reference has no output at [2,2,1]",
+        "Oracle rejected or outside domain at [2,2,1]",
+        "Reference has no output at [2,2,2]",
+        "Oracle rejected or outside domain at [2,2,2]",
+        "positive_controls failed at [[],[]]",
+        "positive_controls failed at [[2,1,2],[1,2,2]]",
+        "positive_controls failed at [[2,0,1],[0,1,2]]",
+        "positive_controls failed at [[1,1],[1,1]]"
+      ],
+      "family": "sorting",
+      "finite_reference_sha256": "48c66a728e0c75c0696a25792a13d32a1e79dfdecc639d3f450813c5166fd829",
+      "negative_controls": [
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ],
+          "rejected_by": [
+            "multiplicity",
+            "false"
+          ]
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "rejected_by": [
+            "multiplicity",
+            "false"
+          ]
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ],
+          "rejected_by": [
+            "ordered",
+            "false"
+          ]
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [],
+          "output": [
+            0
+          ],
+          "rejected_by": [
+            "multiplicity",
+            "false"
+          ]
+        }
+      ],
+      "oracle_checks": [
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [],
+          "output": []
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": false,
+          "admissible_output_count": 0,
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "pair_count": 1600,
+      "positive_controls": [
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [],
+          "output": [],
+          "rejected_by": [
+            "false"
+          ]
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "rejected_by": [
+            "false"
+          ]
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "rejected_by": [
+            "false"
+          ]
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "rejected_by": [
+            "false"
+          ]
+        }
+      ],
+      "reference_admissible_pairs": 0,
+      "reference_functional": false,
+      "reference_id": "sorting/reference/v1",
+      "reference_realizable": false,
+      "status": "INVALID_REFERENCE"
+    },
+    "probe": "contradictory_reference",
+    "receipt": {
+      "admissible_pairs": null,
+      "admissible_pairs_observed": 0,
+      "budget": {
+        "pair_limit": null,
+        "reference_audit_included": false,
+        "unit": "candidate_pair_evaluations"
+      },
+      "candidate_id": "sorting/full",
+      "consistency": "UNKNOWN",
+      "domain": {
+        "input_count": 40,
+        "input_output_pairs": 1600,
+        "output_counts": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "scope": {
+          "candidate_semantics": "pointwise_constraints",
+          "input_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "input_max_length": 3,
+          "kind": "finite_total_function",
+          "output_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "output_max_length": 3
+        },
+        "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+      },
+      "enumeration_complete": false,
+      "evaluation_error": null,
+      "family": "sorting",
+      "finite_reference_sha256": "48c66a728e0c75c0696a25792a13d32a1e79dfdecc639d3f450813c5166fd829",
+      "kind": "complete",
+      "obligations": {
+        "false": {
+          "implementation": null,
+          "implementation_sha256": null,
+          "obligation_id": "sorting/reference/v1/false",
+          "status": "INVALID_REFERENCE",
+          "witness": null
+        },
+        "multiplicity": {
+          "implementation": null,
+          "implementation_sha256": null,
+          "obligation_id": "sorting/reference/v1/multiplicity",
+          "status": "INVALID_REFERENCE",
+          "witness": null
+        },
+        "ordered": {
+          "implementation": null,
+          "implementation_sha256": null,
+          "obligation_id": "sorting/reference/v1/ordered",
+          "status": "INVALID_REFERENCE",
+          "witness": null
+        }
+      },
+      "pairs_examined": 0,
+      "qualified_for_bounded_use": false,
+      "reference_audit_sha256": "ab4d8bf8a776da5bc0ac43cda6d0f695f1903e1dfb6d430f99ef2f944392ff2b",
+      "reference_errors": [
+        "Reference has no output at []",
+        "Oracle rejected or outside domain at []",
+        "Reference has no output at [0]",
+        "Oracle rejected or outside domain at [0]",
+        "Reference has no output at [1]",
+        "Oracle rejected or outside domain at [1]",
+        "Reference has no output at [2]",
+        "Oracle rejected or outside domain at [2]",
+        "Reference has no output at [0,0]",
+        "Oracle rejected or outside domain at [0,0]",
+        "Reference has no output at [0,1]",
+        "Oracle rejected or outside domain at [0,1]",
+        "Reference has no output at [0,2]",
+        "Oracle rejected or outside domain at [0,2]",
+        "Reference has no output at [1,0]",
+        "Oracle rejected or outside domain at [1,0]",
+        "Reference has no output at [1,1]",
+        "Oracle rejected or outside domain at [1,1]",
+        "Reference has no output at [1,2]",
+        "Oracle rejected or outside domain at [1,2]",
+        "Reference has no output at [2,0]",
+        "Oracle rejected or outside domain at [2,0]",
+        "Reference has no output at [2,1]",
+        "Oracle rejected or outside domain at [2,1]",
+        "Reference has no output at [2,2]",
+        "Oracle rejected or outside domain at [2,2]",
+        "Reference has no output at [0,0,0]",
+        "Oracle rejected or outside domain at [0,0,0]",
+        "Reference has no output at [0,0,1]",
+        "Oracle rejected or outside domain at [0,0,1]",
+        "Reference has no output at [0,0,2]",
+        "Oracle rejected or outside domain at [0,0,2]",
+        "Reference has no output at [0,1,0]",
+        "Oracle rejected or outside domain at [0,1,0]",
+        "Reference has no output at [0,1,1]",
+        "Oracle rejected or outside domain at [0,1,1]",
+        "Reference has no output at [0,1,2]",
+        "Oracle rejected or outside domain at [0,1,2]",
+        "Reference has no output at [0,2,0]",
+        "Oracle rejected or outside domain at [0,2,0]",
+        "Reference has no output at [0,2,1]",
+        "Oracle rejected or outside domain at [0,2,1]",
+        "Reference has no output at [0,2,2]",
+        "Oracle rejected or outside domain at [0,2,2]",
+        "Reference has no output at [1,0,0]",
+        "Oracle rejected or outside domain at [1,0,0]",
+        "Reference has no output at [1,0,1]",
+        "Oracle rejected or outside domain at [1,0,1]",
+        "Reference has no output at [1,0,2]",
+        "Oracle rejected or outside domain at [1,0,2]",
+        "Reference has no output at [1,1,0]",
+        "Oracle rejected or outside domain at [1,1,0]",
+        "Reference has no output at [1,1,1]",
+        "Oracle rejected or outside domain at [1,1,1]",
+        "Reference has no output at [1,1,2]",
+        "Oracle rejected or outside domain at [1,1,2]",
+        "Reference has no output at [1,2,0]",
+        "Oracle rejected or outside domain at [1,2,0]",
+        "Reference has no output at [1,2,1]",
+        "Oracle rejected or outside domain at [1,2,1]",
+        "Reference has no output at [1,2,2]",
+        "Oracle rejected or outside domain at [1,2,2]",
+        "Reference has no output at [2,0,0]",
+        "Oracle rejected or outside domain at [2,0,0]",
+        "Reference has no output at [2,0,1]",
+        "Oracle rejected or outside domain at [2,0,1]",
+        "Reference has no output at [2,0,2]",
+        "Oracle rejected or outside domain at [2,0,2]",
+        "Reference has no output at [2,1,0]",
+        "Oracle rejected or outside domain at [2,1,0]",
+        "Reference has no output at [2,1,1]",
+        "Oracle rejected or outside domain at [2,1,1]",
+        "Reference has no output at [2,1,2]",
+        "Oracle rejected or outside domain at [2,1,2]",
+        "Reference has no output at [2,2,0]",
+        "Oracle rejected or outside domain at [2,2,0]",
+        "Reference has no output at [2,2,1]",
+        "Oracle rejected or outside domain at [2,2,1]",
+        "Reference has no output at [2,2,2]",
+        "Oracle rejected or outside domain at [2,2,2]",
+        "positive_controls failed at [[],[]]",
+        "positive_controls failed at [[2,1,2],[1,2,2]]",
+        "positive_controls failed at [[2,0,1],[0,1,2]]",
+        "positive_controls failed at [[1,1],[1,1]]"
+      ],
+      "reference_id": "sorting/reference/v1",
+      "reference_validity": "INVALID_REFERENCE",
+      "schema": "trace-fsc-02/coverage-v1",
+      "split": "train",
+      "status": "INVALID_REFERENCE",
+      "unrealizable_input": null,
+      "utility_controls": [
+        {
+          "input": [],
+          "output": [],
+          "status": "UNEXAMINED"
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "status": "UNEXAMINED"
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "status": "UNEXAMINED"
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "status": "UNEXAMINED"
+        }
+      ],
+      "utility_controls_pass": null
+    }
+  },
+  {
+    "audit": {
+      "domain": {
+        "input_count": 40,
+        "input_output_pairs": 1600,
+        "output_counts": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "scope": {
+          "candidate_semantics": "pointwise_constraints",
+          "input_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "input_max_length": 3,
+          "kind": "finite_total_function",
+          "output_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "output_max_length": 3
+        },
+        "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+      },
+      "errors": [
+        "negative_controls failed at [[2,1,2],[1,2]]",
+        "negative_controls failed at [[0,0,1],[0,1,1]]",
+        "negative_controls failed at [[],[0]]"
+      ],
+      "family": "sorting",
+      "finite_reference_sha256": "bd8ebf4ad8082a207302c8a0ffd843ac26f5833e5ccbb1313d5b7737d5f943bc",
+      "negative_controls": [
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ],
+          "rejected_by": []
+        },
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "rejected_by": []
+        },
+        {
+          "accepted": false,
+          "domain_member": true,
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            1,
+            0
+          ],
+          "rejected_by": [
+            "ordered"
+          ]
+        },
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [],
+          "output": [
+            0
+          ],
+          "rejected_by": []
+        }
+      ],
+      "oracle_checks": [
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [],
+          "output": []
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "accepted": true,
+          "admissible_output_count": 20,
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "pair_count": 1600,
+      "positive_controls": [
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [],
+          "output": [],
+          "rejected_by": []
+        },
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "rejected_by": []
+        },
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "rejected_by": []
+        },
+        {
+          "accepted": true,
+          "domain_member": true,
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "rejected_by": []
+        }
+      ],
+      "reference_admissible_pairs": 800,
+      "reference_functional": false,
+      "reference_id": "sorting/reference/v1",
+      "reference_realizable": true,
+      "status": "INVALID_REFERENCE"
+    },
+    "probe": "missing_multiplicity",
+    "receipt": {
+      "admissible_pairs": null,
+      "admissible_pairs_observed": 0,
+      "budget": {
+        "pair_limit": null,
+        "reference_audit_included": false,
+        "unit": "candidate_pair_evaluations"
+      },
+      "candidate_id": "sorting/full",
+      "consistency": "UNKNOWN",
+      "domain": {
+        "input_count": 40,
+        "input_output_pairs": 1600,
+        "output_counts": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "scope": {
+          "candidate_semantics": "pointwise_constraints",
+          "input_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "input_max_length": 3,
+          "kind": "finite_total_function",
+          "output_alphabet": [
+            0,
+            1,
+            2
+          ],
+          "output_max_length": 3
+        },
+        "sha256": "a32969a1162411f1b1d65f9fcb94690ece6c452d04f1e090d9080351d2597239"
+      },
+      "enumeration_complete": false,
+      "evaluation_error": null,
+      "family": "sorting",
+      "finite_reference_sha256": "bd8ebf4ad8082a207302c8a0ffd843ac26f5833e5ccbb1313d5b7737d5f943bc",
+      "kind": "complete",
+      "obligations": {
+        "ordered": {
+          "implementation": null,
+          "implementation_sha256": null,
+          "obligation_id": "sorting/reference/v1/ordered",
+          "status": "INVALID_REFERENCE",
+          "witness": null
+        }
+      },
+      "pairs_examined": 0,
+      "qualified_for_bounded_use": false,
+      "reference_audit_sha256": "6b412e8ac086d721fe1d8899a27e6bd2c50ffb3f7cc3b5f809f1f959c1c88a36",
+      "reference_errors": [
+        "negative_controls failed at [[2,1,2],[1,2]]",
+        "negative_controls failed at [[0,0,1],[0,1,1]]",
+        "negative_controls failed at [[],[0]]"
+      ],
+      "reference_id": "sorting/reference/v1",
+      "reference_validity": "INVALID_REFERENCE",
+      "schema": "trace-fsc-02/coverage-v1",
+      "split": "train",
+      "status": "INVALID_REFERENCE",
+      "unrealizable_input": null,
+      "utility_controls": [
+        {
+          "input": [],
+          "output": [],
+          "status": "UNEXAMINED"
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "status": "UNEXAMINED"
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "status": "UNEXAMINED"
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "status": "UNEXAMINED"
+        }
+      ],
+      "utility_controls_pass": null
+    }
+  }
+]

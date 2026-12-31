@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRACE-FSC-02 finite coverage receipt",
+  "type": "object",
+  "required": ["schema", "reference_id", "candidate_id", "family", "domain", "budget", "reference_validity", "status", "consistency", "utility_controls_pass", "qualified_for_bounded_use", "pairs_examined", "enumeration_complete", "obligations"],
+  "properties": {
+    "schema": {"const": "trace-fsc-02/coverage-v1"},
+    "reference_id": {"type": "string"},
+    "candidate_id": {"type": "string"},
+    "family": {"type": "string"},
+    "domain": {"type": ["object", "null"]},
+    "budget": {"type": "object", "required": ["pair_limit", "unit", "reference_audit_included"]},
+    "reference_validity": {"enum": ["VALIDATED_FINITE_REFERENCE", "INVALID_REFERENCE"]},
+    "status": {"enum": ["CERTIFIED_BOUNDED", "REFUTED_BOUNDED", "UNKNOWN", "INCONSISTENT", "INVALID_REFERENCE"]},
+    "consistency": {"enum": ["REALIZABLE", "UNREALIZABLE", "UNKNOWN"]},
+    "utility_controls_pass": {"type": ["boolean", "null"]},
+    "qualified_for_bounded_use": {"type": "boolean"},
+    "pairs_examined": {"type": "integer", "minimum": 0},
+    "enumeration_complete": {"type": "boolean"},
+    "obligations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["obligation_id", "status", "witness", "implementation", "implementation_sha256"],
+        "properties": {
+          "obligation_id": {"type": "string"},
+          "status": {"enum": ["CERTIFIED_BOUNDED", "REFUTED_BOUNDED", "UNKNOWN", "INCONSISTENT", "INVALID_REFERENCE"]},
+          "witness": {"type": ["object", "null"]},
+          "implementation": {"type": ["array", "null"]},
+          "implementation_sha256": {"type": ["string", "null"]}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"qualified_for_bounded_use": {"const": true}}},
+      "then": {"properties": {"status": {"const": "CERTIFIED_BOUNDED"}, "reference_validity": {"const": "VALIDATED_FINITE_REFERENCE"}, "consistency": {"const": "REALIZABLE"}, "utility_controls_pass": {"const": true}, "enumeration_complete": {"const": true}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "INCONSISTENT"}}},
+      "then": {"properties": {"consistency": {"const": "UNREALIZABLE"}, "qualified_for_bounded_use": {"const": false}}}
+    }
+  ],
+  "$comment": "Structural schema. Semantic validation requires rerunning evaluate and validate_countermodels with the bound reference and candidate sources. Lean theorem evidence has a separate build receipt."
+}

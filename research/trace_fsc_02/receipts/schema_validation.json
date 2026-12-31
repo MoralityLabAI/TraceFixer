@@ -1,0 +1,8 @@
+{
+  "receipts_validated": 59,
+  "schema": "trace-fsc-02/structural-validation-v1",
+  "schema_sha256": "9c9668ebbe7aad33eb98e1426868c630ddf0cd135a298f369654ac54a868fb84",
+  "status": "PASS",
+  "validator": "jsonschema",
+  "validator_version": "4.26.0"
+}

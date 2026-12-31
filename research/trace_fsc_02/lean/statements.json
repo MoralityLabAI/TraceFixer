@@ -1,0 +1,162 @@
+{
+  "source_sha256": "533048fe861e8fc6354837b52d27b4add4e0d30d175f853d4325d9edeefb5a08",
+  "statement_count": 39,
+  "statements": [
+    {
+      "declaration": "theorem patch_realizes [DecidableEq X] {P : X \u2192 Y \u2192 Prop}\n    {f : X \u2192 Y} {x\u2080 : X} {y\u2080 : Y}\n    (hf : Realizes P f) (hy : P x\u2080 y\u2080) :\n    Realizes P (patch f x\u2080 y\u2080)",
+      "name": "TraceFSC.patch_realizes"
+    },
+    {
+      "declaration": "theorem pointwise_implies_implementation {P R : X \u2192 Y \u2192 Prop}\n    (h : PointwiseCovers P R) : ImplementationCovers P R",
+      "name": "TraceFSC.pointwise_implies_implementation"
+    },
+    {
+      "declaration": "theorem implementation_implies_pointwise [DecidableEq X]\n    {P R : X \u2192 Y \u2192 Prop} (hr : Realizable P)\n    (h : ImplementationCovers P R) : PointwiseCovers P R",
+      "name": "TraceFSC.implementation_implies_pointwise"
+    },
+    {
+      "declaration": "theorem implementation_covers_iff_pointwise [DecidableEq X]\n    {P R : X \u2192 Y \u2192 Prop} (hr : Realizable P) :\n    ImplementationCovers P R \u2194 PointwiseCovers P R",
+      "name": "TraceFSC.implementation_covers_iff_pointwise"
+    },
+    {
+      "declaration": "theorem realizable_iff_fibers (P : X \u2192 Y \u2192 Prop) :\n    Realizable P \u2194 \u2200 x, \u2203 y, P x y",
+      "name": "TraceFSC.realizable_iff_fibers"
+    },
+    {
+      "declaration": "theorem coverage_iff_pointwise_with_fibers\n    {P R : X \u2192 Y \u2192 Prop} (h : \u2200 x, \u2203 y, P x y) :\n    ImplementationCovers P R \u2194 PointwiseCovers P R",
+      "name": "TraceFSC.coverage_iff_pointwise_with_fibers"
+    },
+    {
+      "declaration": "theorem pointwise_countermodel [DecidableEq X]\n    {P R : X \u2192 Y \u2192 Prop} {f : X \u2192 Y} {x\u2080 : X} {y\u2080 : Y}\n    (hf : Realizes P f) (hp : P x\u2080 y\u2080) (hn : \u00ac R x\u2080 y\u2080) :\n    \u2203 g, Realizes P g \u2227 \u00ac Realizes R g",
+      "name": "TraceFSC.pointwise_countermodel"
+    },
+    {
+      "declaration": "theorem unrealizable_vacuity {P R : X \u2192 Y \u2192 Prop}\n    (h : \u00ac Realizable P) : ImplementationCovers P R",
+      "name": "TraceFSC.unrealizable_vacuity"
+    },
+    {
+      "declaration": "theorem pointwise_trans {P Q R : X \u2192 Y \u2192 Prop}\n    (hPQ : PointwiseCovers P Q) (hQR : PointwiseCovers Q R) :\n    PointwiseCovers P R",
+      "name": "TraceFSC.pointwise_trans"
+    },
+    {
+      "declaration": "theorem stronger_candidate_covers {P Q R : X \u2192 Y \u2192 Prop}\n    (hQP : PointwiseCovers Q P) (hPR : ImplementationCovers P R) :\n    ImplementationCovers Q R",
+      "name": "TraceFSC.stronger_candidate_covers"
+    },
+    {
+      "declaration": "theorem bundle_coverage_iff {I : Type w}\n    (P : X \u2192 Y \u2192 Prop) (R : I \u2192 X \u2192 Y \u2192 Prop) :\n    (\u2200 i, PointwiseCovers P (R i)) \u2194\n      PointwiseCovers P (fun x y => \u2200 i, R i x y)",
+      "name": "TraceFSC.bundle_coverage_iff"
+    },
+    {
+      "declaration": "theorem partial_unrealizable : \u00ac Realizable partialSpec",
+      "name": "TraceFSC.partial_unrealizable"
+    },
+    {
+      "declaration": "theorem partial_local_counterexample :\n    \u00ac PointwiseCovers partialSpec (fun _ _ => False)",
+      "name": "TraceFSC.partial_local_counterexample"
+    },
+    {
+      "declaration": "theorem partial_vacuously_covers_false :\n    ImplementationCovers partialSpec (fun _ _ => False)",
+      "name": "TraceFSC.partial_vacuously_covers_false"
+    },
+    {
+      "declaration": "theorem weak_witness : Weak [0, 0, 1] [0, 1, 1]",
+      "name": "TraceFSC.Sorting.weak_witness"
+    },
+    {
+      "declaration": "theorem multiplicity_witness : \u00ac SameBag [0, 0, 1] [0, 1, 1]",
+      "name": "TraceFSC.Sorting.multiplicity_witness"
+    },
+    {
+      "declaration": "theorem weak_fails_reference : \u00ac PointwiseCovers Weak Reference",
+      "name": "TraceFSC.Sorting.weak_fails_reference"
+    },
+    {
+      "declaration": "theorem permutation_preserves_counts {xs ys : List Nat} (h : xs.Perm ys) :\n    SameBag xs ys",
+      "name": "TraceFSC.Sorting.permutation_preserves_counts"
+    },
+    {
+      "declaration": "theorem permutation_contract_covers :\n    PointwiseCovers PermutationContract Reference",
+      "name": "TraceFSC.Sorting.permutation_contract_covers"
+    },
+    {
+      "declaration": "theorem permutation_implementation_covers :\n    ImplementationCovers PermutationContract Reference",
+      "name": "TraceFSC.Sorting.permutation_implementation_covers"
+    },
+    {
+      "declaration": "theorem bag_without_order_witness :\n    SameBag [0, 1] [1, 0] \u2227 \u00ac Ordered [1, 0]",
+      "name": "TraceFSC.Sorting.bag_without_order_witness"
+    },
+    {
+      "declaration": "theorem reviewedFrom_of_no_finish (t : List Event) (h : NoFinish t) :\n    \u2200 begun reviewed, reviewedFrom begun reviewed t = true",
+      "name": "TraceFSC.Workflow.reviewedFrom_of_no_finish"
+    },
+    {
+      "declaration": "theorem notCanceledFrom_of_no_finish (t : List Event) (h : NoFinish t) :\n    \u2200 canceled, notCanceledFrom canceled t = true",
+      "name": "TraceFSC.Workflow.notCanceledFrom_of_no_finish"
+    },
+    {
+      "declaration": "theorem no_finish_safe (t : List Event) (h : NoFinish t) : Safe t",
+      "name": "TraceFSC.Workflow.no_finish_safe"
+    },
+    {
+      "declaration": "theorem blocked_completion : \u00ac CanComplete NoFinish",
+      "name": "TraceFSC.Workflow.blocked_completion"
+    },
+    {
+      "declaration": "theorem safe_can_complete : CanComplete Safe",
+      "name": "TraceFSC.Workflow.safe_can_complete"
+    },
+    {
+      "declaration": "theorem omitted_review_witness :\n    NotCanceled [finish] \u2227 Once [finish] \u2227 \u00ac Reviewed [finish]",
+      "name": "TraceFSC.Workflow.omitted_review_witness"
+    },
+    {
+      "declaration": "theorem omitted_cancel_witness :\n    Reviewed [begin, review, cancel, finish] \u2227\n      Once [begin, review, cancel, finish] \u2227\n      \u00ac NotCanceled [begin, review, cancel, finish]",
+      "name": "TraceFSC.Workflow.omitted_cancel_witness"
+    },
+    {
+      "declaration": "theorem omitted_once_witness :\n    Reviewed [begin, review, finish, finish] \u2227\n      NotCanceled [begin, review, finish, finish] \u2227\n      \u00ac Once [begin, review, finish, finish]",
+      "name": "TraceFSC.Workflow.omitted_once_witness"
+    },
+    {
+      "declaration": "theorem always_begin_no_finish (n : Nat) : NoFinish (tracePrefix alwaysBegin n)",
+      "name": "TraceFSC.Workflow.always_begin_no_finish"
+    },
+    {
+      "declaration": "theorem always_begin_prefix_safe : PrefixSafe alwaysBegin",
+      "name": "TraceFSC.Workflow.always_begin_prefix_safe"
+    },
+    {
+      "declaration": "theorem always_begin_no_progress : \u00ac EventuallyFinish alwaysBegin",
+      "name": "TraceFSC.Workflow.always_begin_no_progress"
+    },
+    {
+      "declaration": "theorem safety_does_not_imply_progress :\n    \u00ac (\u2200 t, PrefixSafe t \u2192 EventuallyFinish t)",
+      "name": "TraceFSC.Workflow.safety_does_not_imply_progress"
+    },
+    {
+      "declaration": "theorem completion_and_nonprogress_coexist :\n    CanComplete Safe \u2227 \u2203 t, PrefixSafe t \u2227 \u00ac EventuallyFinish t",
+      "name": "TraceFSC.Workflow.completion_and_nonprogress_coexist"
+    },
+    {
+      "declaration": "theorem each_input_has_larger_output : \u2200 n : Nat, \u2203 m : Nat, n < m",
+      "name": "TraceFSC.ClaimCoverage.each_input_has_larger_output"
+    },
+    {
+      "declaration": "theorem one_output_for_all_inputs_impossible : \u00ac \u2203 m : Nat, \u2200 n : Nat, n < m",
+      "name": "TraceFSC.ClaimCoverage.one_output_for_all_inputs_impossible"
+    },
+    {
+      "declaration": "theorem quantifier_change_fails :\n    \u00ac ((\u2200 n : Nat, \u2203 m : Nat, n < m) \u2192 (\u2203 m : Nat, \u2200 n : Nat, n < m))",
+      "name": "TraceFSC.ClaimCoverage.quantifier_change_fails"
+    },
+    {
+      "declaration": "theorem finite_scope_witness (bound : Nat) :\n    (\u2200 n : Nat, n \u2264 bound \u2192 n \u2264 bound) \u2227 \u00ac (\u2200 n : Nat, n \u2264 bound)",
+      "name": "TraceFSC.ClaimCoverage.finite_scope_witness"
+    },
+    {
+      "declaration": "theorem explicit_assumption_bridge (p q : Prop) : Covers (p \u2192 q) p q",
+      "name": "TraceFSC.ClaimCoverage.explicit_assumption_bridge"
+    }
+  ]
+}

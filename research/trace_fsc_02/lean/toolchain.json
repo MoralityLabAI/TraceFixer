@@ -1,0 +1,12 @@
+{
+  "distribution": "Lean 4.19.0 Linux x86_64 official release",
+  "release_url": "https://github.com/leanprover/lean4/releases/tag/v4.19.0",
+  "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst",
+  "archive_size_bytes": 343842845,
+  "observed_archive_sha256": "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe",
+  "archive_integrity_check": "zstd -t passed after the HTTP transfer reached the expected total length",
+  "compiler_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "imports": ["Std"],
+  "external_package_dependencies": [],
+  "network_during_proof_build": false
+}
