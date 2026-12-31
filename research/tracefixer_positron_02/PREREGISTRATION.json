@@ -1,0 +1,49 @@
+{
+  "schema": "tracefixer-positron-02-preregistration-v0.1",
+  "locked_before_dev_evaluation": true,
+  "parent_pr25_commit": "d3e9066a21795ace008b250986a2887f42ca9457",
+  "bpd_bae02_commit": "13e2df2dcf7b33b08c1814d07de5fa915332f71e",
+  "evalmath_preflight_blob_sha1": "bc45006d675378ab963aae42dd3270939e25e150",
+  "train_fit_val_split": {
+    "source_split": "bae02_obs_train",
+    "fit_root_index_lt": 64,
+    "inner_val_root_index_ge": 64,
+    "dev_split_used_only_once_frozen": "bae02_obs_dev"
+  },
+  "sealed_cohorts_prohibited": [
+    "bae02_eval_holdout_manifest (930001..930064)",
+    "Gimme shared48/shared16/61001-61096/62001-62096/64001-64128",
+    "BLC-23/BLC-24",
+    "nk01_confirm_seen_72",
+    "nk01_confirm_unseen_72",
+    "blc17_72world_reserve",
+    "gauge05_conf_split_sealed",
+    "nk03_confirm_24"
+  ],
+  "strong_output_baseline_features": [
+    "margin_av",
+    "margin_3c",
+    "p_max3",
+    "ent_3",
+    "unk_adv",
+    "ent_fv",
+    "top1p"
+  ],
+  "matched_l2_grid": [0.1, 0.5, 2.0, 8.0],
+  "promotion_floors_non_compensatory": {
+    "min_competence_greedy_acc": 0.60,
+    "min_incremental_brier_gain_vs_strong_out_ci95_low": 0.0,
+    "min_selrisk50_reduction_pp": 5.0,
+    "must_beat_permuted_intrinsic_sham": true,
+    "must_keep_b1_b3_false_abstain_le": 0.10,
+    "min_b4_abstention_if_claiming_ood_fix": 0.80,
+    "must_pass_loro_b4_auroc_ge": 0.70,
+    "min_causal_f_delta_for_bae02_release": 0.70,
+    "must_pass_evalmath_preflight": true
+  },
+  "distinct_hold_tracks": {
+    "bae02_mechanistic_hold_reason": "Causal intervention fidelity floor (0.70), B4 readout-blind VJP Gramian failure, probe-span/curvature ceiling on nested Q2, and 9/9 EvalMath preflight BLOCKED.",
+    "tracefixer_positron_triage_hold_reason": "Cross-architecture triage & reliability gate over strong 3-class/full-vocab output confidence, matched permuted-intrinsic shams, unseen-regime LORO OOD generalization, and EvalMath confirmation power."
+  },
+  "host_gate_invariance_mandate": "Advisory only; zero modification to deterministic TraceFixer authorization, accounting, or verifier modules."
+}

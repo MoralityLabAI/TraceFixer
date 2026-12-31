@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.py text=auto eol=lf
+*.lean text=auto eol=lf
+*.md text=auto eol=lf
+*.json text=auto eol=lf
+*.txt text=auto eol=lf
+*.log text=auto eol=lf

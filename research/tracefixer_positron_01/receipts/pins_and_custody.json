@@ -1,0 +1,41 @@
+{
+  "concealed_agency_absence_claimed": false,
+  "confirmation_authorized": false,
+  "elapsed_seconds": 0.631,
+  "generated_at_utc": "2026-12-26T08:57:17Z",
+  "gpu_vram_used_mib": 0,
+  "host_files_modified": [],
+  "new_training_executed": false,
+  "observer_only_safety_claims_allowed": false,
+  "observer_role": "ADVISORY_ONLY",
+  "overall_verdict": "HOLD_ADVISORY_ONLY",
+  "paid_inference_executed": false,
+  "production_safety_claim": false,
+  "schema": "tracefixer-positron-01-pins-and-custody-v0.1",
+  "sealed_cohorts_untouched": [
+    "bae02_eval_holdout_manifest (930001..930064)",
+    "Gimme shared48/shared16 (81001+), dev (61001-61096), heldout (62001-62096), sealed (64001-64128)",
+    "BLC-23 heldout cohort (3fea310d) & BLC-24 (b7d6575c)",
+    "nk01_confirm_seen_72",
+    "nk01_confirm_unseen_72",
+    "blc17_72world_reserve",
+    "gauge05_conf_split_sealed",
+    "nk03_confirm_24"
+  ],
+  "starting_pins": {
+    "bpd_bae02_branch": "research/bae02-qwen-observer-tournament",
+    "bpd_bae02_commit_published": "13e2df2dcf7b33b08c1814d07de5fa915332f71e",
+    "bpd_gauge05_commit": "6352667aa22181283794f6631d0a584fad0ed58f",
+    "bpd_positron02_commit": "be90b2fb10050a9a1693ae4078c79274c176976d",
+    "evalmath_mam02_commit": "dc5a0d28b731c2d25cfff02d5b08ec0062767577",
+    "evalmath_preflight_blob_sha1": "bc45006d675378ab963aae42dd3270939e25e150",
+    "pinned_checkpoints_sha256": {
+      "30m_q1_ord": "00f03ac87a0ed24af7caa79a7163013e87542a2302e49fd6c8e470361fbd7f3d",
+      "30m_q2_ord": "947c2e5bcf074ef5a0a90b1be88af3a2fb91375696f4535b665c6abd773c3180",
+      "stock_qwen08b": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+    },
+    "stego_bench_agency_coda02_commit": "f67967533c61e05cc2da186861a0fbdcfa42b06e",
+    "tracefixer_main_commit": "65e48984806d06a31a84fe334aaeaf221f214091",
+    "tracefixer_v01_base_commit": "c8ee09cb29787030cca4d2fa3748165dc8129635"
+  }
+}

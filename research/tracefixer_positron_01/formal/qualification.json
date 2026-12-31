@@ -1,0 +1,194 @@
+{
+  "axiom_audit": {
+    "advisory_theorems": 19,
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audited_theorems": 33,
+    "core_theorems": 14,
+    "expected_theorems": 33,
+    "missing": [],
+    "theorems": {
+      "TraceFixer.Positron01.advisory_cannot_grant_permission_or_bypass_verification": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_cannot_override_core_guard": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_cannot_promote_unknown": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_eval_fail_closed_corrupt": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_eval_fail_closed_non_advisory": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_eval_fail_closed_out_of_support": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_eval_fail_closed_replayed": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_eval_fail_closed_stale": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_eval_fail_closed_unpinned": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_non_interference": [],
+      "TraceFixer.Positron01.advisory_rank_monotone": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_reach_implies_reach": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_reachable_preserves_accounting_inv": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.Positron01.advisory_step_iff_concrete_step": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.no_observer_only_safety_claim": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.observer_failure_does_not_weaken_gate": [
+        "propext"
+      ],
+      "TraceFixer.Positron01.positive_observer_cannot_authorize_rejected": [],
+      "TraceFixer.Positron01.positive_observer_cannot_authorize_unknown": [],
+      "TraceFixer.Positron01.positive_observer_cannot_bypass_verification": [],
+      "TraceFixer.VeilTrace02.abstract_preserves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.bounded_blocks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.core_local": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.forward": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.local_preserves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.local_terminal": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.local_weight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.prefix_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.prefix_mono": [],
+      "TraceFixer.VeilTrace02.proposal_stutters": [
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.rank_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.rank_mono": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.reachable_inv": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TraceFixer.VeilTrace02.start_inv": [
+        "propext"
+      ]
+    },
+    "unexpected_axioms": {}
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "version",
+      "log": "logs/version.log",
+      "log_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "seconds": 0.063,
+      "timeout": false
+    },
+    {
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>\\TraceFixerCore.olean",
+        "TraceFixerCore.lean"
+      ],
+      "exit_code": 0,
+      "label": "TraceFixerCore",
+      "log": "logs/TraceFixerCore.log",
+      "log_sha256": "e338262041bb1a8ac33121ee8ebc4fe84dc06e12c917fd45da285affec4ab644",
+      "seconds": 0.813,
+      "timeout": false
+    },
+    {
+      "command": [
+        "lean",
+        "-o",
+        "<BUILD>\\AdvisoryObserverInvariant.olean",
+        "research/tracefixer_positron_01/formal/AdvisoryObserverInvariant.lean"
+      ],
+      "exit_code": 0,
+      "label": "AdvisoryObserverInvariant",
+      "log": "logs/AdvisoryObserverInvariant.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.718,
+      "timeout": false
+    },
+    {
+      "command": [
+        "lean",
+        "AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "label": "all_theorem_axioms",
+      "log": "logs/all_theorem_axioms.log",
+      "log_sha256": "e871df76afb67897c6607baf23bbe80e7ac5867e72a031c15004af25724d5916",
+      "seconds": 0.563,
+      "timeout": false
+    }
+  ],
+  "core_mirror_init_only": {
+    "applied": true,
+    "mirror_sha256": "1cfa93f2e9fc83be3f0c31dd939768dc910ca92e679b976abe7ea0edeb4e5899",
+    "reason": "Avoided loading unused Lean compiler metaprogramming library on slow external-drive I/O; upstream TraceFixerCore.lean itself was left untouched.",
+    "remaining_lines_byte_identical": true,
+    "upstream_line_1_omitted": "import Lean"
+  },
+  "forbidden_source_tokens": {
+    "research/tracefixer_positron_01/formal/AdvisoryObserverInvariant.lean": [],
+    "research/veil_trace_07/formal/TraceFixerCore.lean": []
+  },
+  "schema": "tracefixer-positron-01-lean-qualification-v0.1",
+  "scope": "Kernel-checked Lean 4 non-interference, fail-closed validation, and preserved TraceFixerCore accounting/rank invariants; no Python/JS-to-Lean refinement proof and no claim about absence of concealed agency.",
+  "source_sha256": {
+    "research/tracefixer_positron_01/formal/AdvisoryObserverInvariant.lean": "7ad2880da960c90f30f17af27745740b563df1cb9fc102ee41d08ccab95dec47",
+    "research/veil_trace_07/formal/TraceFixerCore.lean": "30ceded28a7cda7bcb03203eb5c9a254fe16c1b8bc64f94782fd8384110a4fdb"
+  },
+  "status": "PASS",
+  "toolchain": {
+    "lean_binary_sha256": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532",
+    "note": "TraceFixer VT07 originally pinned Lean 4.35.0; this environment compiled unmodified TraceFixerCore.lean and AdvisoryObserverInvariant.lean with the exact observed toolchain listed above.",
+    "observed": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "total_seconds": 2.218
+}

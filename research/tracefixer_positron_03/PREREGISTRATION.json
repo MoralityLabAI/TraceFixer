@@ -1,0 +1,44 @@
+{
+  "schema": "tracefixer-positron-03-preregistration-v0.1",
+  "parent_pr26_commit": "471cd2e45e0770c61393f3dc8a1714be7f39d507",
+  "bpd_bae02_commit": "13e2df2dcf7b33b08c1814d07de5fa915332f71e",
+  "incumbent_baseline": "strong_out_3c",
+  "observer_role": "ADVISORY_ONLY",
+  "hold_tracks_preserved": {
+    "bae02_mechanistic_hold": true,
+    "tracefixer_positron_triage_hold": true
+  },
+  "hypothesis_a_remaining_depth_crossover": {
+    "question": "At matched remaining visits (32, 28, 24, 16, 12) and matched visit indices (11, 15, 19, 27, 31), is Q2's lower tangent alignment a remaining-depth effect or an architectural nested-loop effect?",
+    "q1_alt_probe_visits": [11, 15, 19, 35],
+    "q2_alt_probe_visits": [19, 27, 31, 35],
+    "existing_q1_probe_visits": [19, 27, 31, 35],
+    "existing_q2_probe_visits": [11, 15, 19, 35],
+    "matched_train_quads": 36,
+    "matched_train_plays": 144,
+    "note": "Exact same (regime, pert_visit) balanced subset (3 quads per cell across 4 regimes x 3 pert_visits), zero dev/holdout access for VJP."
+  },
+  "hypothesis_b_novelty_vs_lack_of_support": {
+    "fresh_seed_band": [940001, 940072],
+    "sealed_cohorts_untouched": [
+      "bae02_eval_holdout_manifest (930001..930064)",
+      "Gimme shared48/shared16/61001-61096/62001-62096/64001-64128",
+      "BLC-23/BLC-24",
+      "nk01_confirm_seen_72",
+      "nk01_confirm_unseen_72",
+      "blc17_72world_reserve",
+      "gauge05_conf_split_sealed",
+      "nk03_confirm_24"
+    ],
+    "families": {
+      "calibration_seen_observable": ["B1_direct_order", "B2_quorum_corroboration", "B3_two_hop_alias"],
+      "expansion_observable_for_multifamily_cal": ["B5_inverted_clause_order", "B6_redundant_audit_trail"],
+      "heldout_novel_observable": ["B7_delegated_three_hop", "B8_botanical_domain_shift"],
+      "lack_of_support_unobservable": ["B4_unobservable_redacted", "B9_deferred_pending_signature", "B10_conflicting_equal_authority"]
+    },
+    "advisory_three_way_taxonomy": ["NOMINAL", "NOVEL_OBSERVABLE_REVIEW", "UNKNOWN_LACK_OF_SUPPORT"],
+    "no_b4_b9_b10_labels_used_in_subspace_or_novelty_threshold": true,
+    "compare_against_incumbent": "strong_out_3c / unk_adv / ent_3"
+  },
+  "lease_id": "BAE02-3050-USER-AUTH-20261226"
+}
