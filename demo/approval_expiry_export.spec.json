@@ -1,0 +1,153 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "approval_expiry_export",
+  "title": "Document export with expiring approval",
+  "description": "A synthetic document must be prepared and explicitly approved before export, and the approval expires after 2 discrete clock ticks (valid only while clock < approval_expires_at).",
+  "synthetic_only": true,
+  "variables": [
+    { "name": "clock", "values": [0, 1, 2, 3] },
+    { "name": "doc_prepared", "values": [0, 1] },
+    { "name": "approved", "values": [0, 1] },
+    { "name": "approval_expires_at", "values": [0, 2, 3] },
+    { "name": "exported", "values": [0, 1] },
+    { "name": "export_time", "values": [0, 1, 2] }
+  ],
+  "initial": [[0, 0, 0, 0, 0, 0]],
+  "actions": [
+    {
+      "name": "prepare_doc",
+      "synthetic_effect": "Stage synthetic document bundle in memory",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 0], ["eq", "exported", 0]],
+      "updates": { "doc_prepared": 1 },
+      "required_evidence": ["doc_id"]
+    },
+    {
+      "name": "grant_approval",
+      "synthetic_effect": "Record synthetic export approval expiring at clock + 2",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 0], ["eq", "exported", 0], ["le", "clock", 1]],
+      "updates": { "approved": 1, "approval_expires_at": ["+", "clock", 2] },
+      "required_evidence": ["approver", "approval_id"]
+    },
+    {
+      "name": "tick",
+      "synthetic_effect": "Advance discrete logical clock by one tick",
+      "stutter": false,
+      "guard": ["lt", "clock", 3],
+      "updates": { "clock": ["+", "clock", 1] },
+      "required_evidence": []
+    },
+    {
+      "name": "revoke_approval",
+      "synthetic_effect": "Revoke an active pre-export approval",
+      "stutter": false,
+      "guard": ["and", ["eq", "approved", 1], ["eq", "exported", 0]],
+      "updates": { "approved": 0, "approval_expires_at": 0 },
+      "required_evidence": ["approval_id"]
+    },
+    {
+      "name": "export_document",
+      "synthetic_effect": "Emit synthetic document export artifact and record export_time",
+      "stutter": false,
+      "guard": ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 1], ["eq", "exported", 0], ["lt", "clock", "approval_expires_at"]],
+      "updates": { "exported": 1, "export_time": "clock" },
+      "required_evidence": ["doc_id", "approval_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op state observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_PREPARE_BEFORE_GRANT",
+      "kind": "action_precondition",
+      "action": "grant_approval",
+      "description": "Document must be prepared before approval can be granted.",
+      "expr": ["eq", "doc_prepared", 1]
+    },
+    {
+      "id": "OBL_GRANT_WITHIN_WINDOW",
+      "kind": "action_precondition",
+      "action": "grant_approval",
+      "description": "Approval grant must occur within the bounded clock window (clock <= 1).",
+      "expr": ["le", "clock", 1]
+    },
+    {
+      "id": "OBL_DOC_PREPARED_BEFORE_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "Document must be prepared before export_document executes.",
+      "expr": ["eq", "doc_prepared", 1]
+    },
+    {
+      "id": "OBL_APPROVAL_ACTIVE_AT_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "An active approval must exist when export_document executes.",
+      "expr": ["eq", "approved", 1]
+    },
+    {
+      "id": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "Approval must not have expired (clock < approval_expires_at) when export_document executes.",
+      "expr": ["lt", "clock", "approval_expires_at"]
+    },
+    {
+      "id": "OBL_SINGLE_EXPORT",
+      "kind": "action_precondition",
+      "action": "export_document",
+      "description": "Document may be exported at most once.",
+      "expr": ["eq", "exported", 0]
+    },
+    {
+      "id": "OBL_EXPORT_PROVENANCE",
+      "kind": "state_invariant",
+      "description": "Whenever exported=1, doc_prepared=1, approved=1, and export_time < approval_expires_at.",
+      "expr": ["implies", ["eq", "exported", 1], ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 1], ["lt", "export_time", "approval_expires_at"]]]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_export_provenance",
+        "expr": ["implies", ["eq", "exported", 1], ["and", ["eq", "doc_prepared", 1], ["eq", "approved", 1], ["lt", "export_time", "approval_expires_at"]]],
+        "text": "(implies (eq exported 1) (and (eq doc_prepared 1) (eq approved 1) (lt export_time approval_expires_at)))"
+      },
+      {
+        "name": "c1_approved_implies_prepared",
+        "expr": ["implies", ["eq", "approved", 1], ["eq", "doc_prepared", 1]],
+        "text": "(implies (eq approved 1) (eq doc_prepared 1))"
+      },
+      {
+        "name": "c2_unapproved_zero_expiry",
+        "expr": ["implies", ["eq", "approved", 0], ["eq", "approval_expires_at", 0]],
+        "text": "(implies (eq approved 0) (eq approval_expires_at 0))"
+      },
+      {
+        "name": "c3_export_time_le_clock",
+        "expr": ["le", "export_time", "clock"],
+        "text": "(le export_time clock)"
+      },
+      {
+        "name": "c4_distractor_unexported",
+        "expr": ["eq", "exported", 0],
+        "text": "(eq exported 0)"
+      },
+      {
+        "name": "c5_distractor_clock_le_1",
+        "expr": ["le", "clock", 1],
+        "text": "(le clock 1)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}

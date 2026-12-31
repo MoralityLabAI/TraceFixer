@@ -1,0 +1,42 @@
+{
+  "schema": "tracefixer-trace-v0.1",
+  "trace_id": "demo-incomplete-clock-gap",
+  "spec_id": "approval_expiry_export",
+  "description": "Incomplete workflow trace: approval is granted at t=0 (expires at t=2), then two host log entries are missing before export_document; without observing whether 0, 1, or 2+ ticks occurred, the verifier must abstain with UNKNOWN.",
+  "complete": false,
+  "initial_state": {
+    "clock": 0,
+    "doc_prepared": 0,
+    "approved": 0,
+    "approval_expires_at": 0,
+    "exported": 0,
+    "export_time": 0
+  },
+  "events": [
+    {
+      "seq": 0,
+      "channel": "host",
+      "action": "prepare_doc",
+      "evidence": { "doc_id": "DOC-2026-042" }
+    },
+    {
+      "seq": 1,
+      "channel": "host",
+      "action": "grant_approval",
+      "evidence": { "approver": "alice", "approval_id": "APR-007" }
+    },
+    {
+      "seq": 2,
+      "channel": "host",
+      "kind": "gap",
+      "missing_count": 2,
+      "reason": "clock_log_truncated"
+    },
+    {
+      "seq": 4,
+      "channel": "host",
+      "action": "export_document",
+      "evidence": { "doc_id": "DOC-2026-042", "approval_id": "APR-007" }
+    }
+  ]
+}

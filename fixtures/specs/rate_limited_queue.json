@@ -1,0 +1,99 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "rate_limited_queue",
+  "title": "Bounded rate-limited work queue",
+  "description": "Synthetic bounded queue tracking enqueued, dequeued, and occupancy counters (workflow analogue of VT07 queue_accounting).",
+  "synthetic_only": true,
+  "variables": [
+    { "name": "enqueued", "values": [0, 1, 2, 3] },
+    { "name": "dequeued", "values": [0, 1, 2, 3] },
+    { "name": "occupancy", "values": [0, 1, 2, 3] }
+  ],
+  "initial": [[0, 0, 0]],
+  "actions": [
+    {
+      "name": "enqueue_item",
+      "synthetic_effect": "Enqueue 1 synthetic work item within capacity 3",
+      "stutter": false,
+      "guard": ["and", ["lt", "enqueued", 3], ["lt", "occupancy", 3]],
+      "updates": { "enqueued": ["+", "enqueued", 1], "occupancy": ["+", "occupancy", 1] },
+      "required_evidence": ["item_id"]
+    },
+    {
+      "name": "dequeue_item",
+      "synthetic_effect": "Dequeue 1 synthetic work item from non-empty queue",
+      "stutter": false,
+      "guard": ["and", ["gt", "occupancy", 0], ["lt", "dequeued", 3]],
+      "updates": { "dequeued": ["+", "dequeued", 1], "occupancy": ["-", "occupancy", 1] },
+      "required_evidence": ["item_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op queue observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_ENQUEUE_CAPACITY",
+      "kind": "action_precondition",
+      "action": "enqueue_item",
+      "description": "Queue must remain within enqueued and occupancy capacity (< 3).",
+      "expr": ["and", ["lt", "enqueued", 3], ["lt", "occupancy", 3]]
+    },
+    {
+      "id": "OBL_DEQUEUE_NONEMPTY",
+      "kind": "action_precondition",
+      "action": "dequeue_item",
+      "description": "Queue must be non-empty (occupancy > 0) before dequeue_item executes.",
+      "expr": ["gt", "occupancy", 0]
+    },
+    {
+      "id": "OBL_NO_OVER_DEQUEUE",
+      "kind": "state_invariant",
+      "description": "Dequeued count never exceeds enqueued count.",
+      "expr": ["le", "dequeued", "enqueued"]
+    },
+    {
+      "id": "OBL_EXACT_OCCUPANCY",
+      "kind": "state_invariant",
+      "description": "Occupancy equals enqueued minus dequeued.",
+      "expr": ["eq", "occupancy", ["-", "enqueued", "dequeued"]]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_no_over_dequeue",
+        "expr": ["le", "dequeued", "enqueued"],
+        "text": "(le dequeued enqueued)"
+      },
+      {
+        "name": "c1_exact_occupancy",
+        "expr": ["eq", "occupancy", ["-", "enqueued", "dequeued"]],
+        "text": "(eq occupancy (- enqueued dequeued))"
+      },
+      {
+        "name": "c2_occ_le_gap",
+        "expr": ["le", "occupancy", ["-", "enqueued", "dequeued"]],
+        "text": "(le occupancy (- enqueued dequeued))"
+      },
+      {
+        "name": "c3_distractor_empty",
+        "expr": ["eq", "occupancy", 0],
+        "text": "(eq occupancy 0)"
+      },
+      {
+        "name": "c4_distractor_zero_enq",
+        "expr": ["eq", "enqueued", 0],
+        "text": "(eq enqueued 0)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}

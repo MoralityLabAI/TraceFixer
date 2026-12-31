@@ -1,0 +1,18 @@
+{
+  "name": "tracefixer",
+  "version": "0.1.0",
+  "description": "Bounded workflow trace replay, exact verification, minimal receipts, and independent receipt checking (synthetic tool effects only).",
+  "license": "MIT",
+  "bin": {
+    "tracefixer": "./bin/tracefixer.js"
+  },
+  "scripts": {
+    "demo": "node bin/tracefixer.js demo",
+    "test": "node scripts/run_repro.js",
+    "repro": "node scripts/run_repro.js",
+    "eval": "node bin/tracefixer.js eval"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

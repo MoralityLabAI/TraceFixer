@@ -1,0 +1,40 @@
+{
+  "schema": "tracefixer-zk-verification-receipt-v0.1",
+  "prover_stack": "PianoKeyNeckTie (Plonky3 0.8.0 + Johnson-bound p3-whir >=100-bit + Habock LogUp u16 range proof)",
+  "pianokeynecktie_repo": "https://github.com/MoralityLabAI/PianoKeyNeckTie",
+  "pianokeynecktie_branch": "feat/tracefixer-workflow-zk-receipt",
+  "pianokeynecktie_commit": "8d57c392f59f47070f6c85d423968a08afb69b0c",
+  "policy_id": "bound_approval_export",
+  "policy_sha256": "e2e4af040d7e26da734bdfa4b46016efdc6abb84536793cf6c4bec4faeb70c32",
+  "trace_id": "demo_valid_zk-attempt-0",
+  "artifacts": {
+    "proof_bin": "evidence/zk_receipts/workflow_zk_proof.bin",
+    "proof_bytes": 162255,
+    "proof_sha256": "15a90a4a1e5df4eff3b095bcf040aefb501d533236d1e385af3a0c3c118dbe44",
+    "receipt_json": "evidence/zk_receipts/workflow_zk_receipt.json",
+    "receipt_bytes": 1109,
+    "proof_bundle_blake3": "0x001da3cd1f537bfbdd3c52e7831939c359b0d6e18618862b45dd3b20c841c818",
+    "trace_whir_root": "0xf8c9ca64963d63380d50abc0bc2807d3bbda4840716b96b1af82491415291a2e",
+    "doc_commitment": "0x758ccfe5ac21c6ae9a6912086b065245c1048d1654ca85d5669511635523eeeb",
+    "dest_commitment": "0x550adde915d61f36a12f97d0e4d3027bf5e7db400719ebeaafdfeb686eb2028a"
+  },
+  "timings_ms": {
+    "prove_ms": 1308,
+    "verify_ms": 19
+  },
+  "privacy_and_scope_assertions": {
+    "document_contents_disclosed": false,
+    "zero_plaintext_in_proof_or_receipt": true,
+    "zero_secret_nonce_in_proof_or_receipt": true,
+    "zero_unsalted_doc_sha256_in_proof_or_receipt": true,
+    "log_completeness_proven": false,
+    "log_completeness_caveat": "Proves that the committed private trace satisfies the pinned TraceFixer bound_approval_export policy without revealing document contents. Does NOT prove that the host tool runner logged every external event or prevented unlogged side effects."
+  },
+  "negative_tamper_checks": {
+    "authentic_verify_passed": true,
+    "mutated_policy_sha256_rejected": true,
+    "flipped_proof_byte_rejected": true,
+    "expired_trace_proving_rejected": true,
+    "edited_doc_proving_rejected": true
+  }
+}

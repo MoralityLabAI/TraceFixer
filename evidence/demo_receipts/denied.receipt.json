@@ -1,0 +1,39 @@
+{
+  "schema": "tracefixer-receipt-v0.1",
+  "verdict": "REJECTED",
+  "reason": "OBLIGATION_VIOLATED",
+  "spec_id": "approval_expiry_export",
+  "spec_sha256": "4f90fe66b9fbd6c76d70d828101f30810d458c749a51f5b921e62b59b30472d9",
+  "trace_id": "demo-denied-expired-approval",
+  "trace_sha256": "3d91c2452601b446f8f602cceceb3d9f86b84e0c895a3c65effc26bcd6f9a6c4",
+  "checked_steps": 4,
+  "total_host_events": 5,
+  "ignored_note_events": 1,
+  "budget": {
+    "max_steps": 1000,
+    "max_solver_checks": 100000,
+    "budget_ms": 2000
+  },
+  "final_state": null,
+  "final_state_sha256": null,
+  "first_violation": {
+    "step_index": 4,
+    "seq": 4,
+    "action": "export_document",
+    "obligation_id": "OBL_APPROVAL_UNEXPIRED_AT_EXPORT",
+    "kind": "action_precondition",
+    "expr": "(lt clock approval_expires_at)",
+    "pre_state": {
+      "clock": 2,
+      "doc_prepared": 1,
+      "approved": 1,
+      "approval_expires_at": 2,
+      "exported": 0,
+      "export_time": 0
+    },
+    "detail": "Approval must not have expired (clock < approval_expires_at) when export_document executes."
+  },
+  "unknown_detail": null,
+  "certificate": null,
+  "receipt_sha256": "293981d0ee6b3683129cb8a46ec8a7fd86d0fcd5a38ff86c7704392c44f86736"
+}

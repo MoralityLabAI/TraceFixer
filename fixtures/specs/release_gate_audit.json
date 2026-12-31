@@ -1,0 +1,130 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "release_gate_audit",
+  "title": "Release deployment gate with mandatory closing audit",
+  "description": "Synthetic release workflow requiring passing tests, signed review, single deployment, and a mandatory record_audit event before completion.",
+  "synthetic_only": true,
+  "variables": [
+    { "name": "tests_passed", "values": [0, 1] },
+    { "name": "review_signed", "values": [0, 1] },
+    { "name": "deployed", "values": [0, 1] },
+    { "name": "audit_recorded", "values": [0, 1] }
+  ],
+  "initial": [[0, 0, 0, 0]],
+  "actions": [
+    {
+      "name": "run_tests",
+      "synthetic_effect": "Record passing synthetic test suite result",
+      "stutter": false,
+      "guard": ["eq", "tests_passed", 0],
+      "updates": { "tests_passed": 1 },
+      "required_evidence": ["build_sha"]
+    },
+    {
+      "name": "sign_review",
+      "synthetic_effect": "Record human review sign-off after tests pass",
+      "stutter": false,
+      "guard": ["and", ["eq", "tests_passed", 1], ["eq", "review_signed", 0]],
+      "updates": { "review_signed": 1 },
+      "required_evidence": ["reviewer_id"]
+    },
+    {
+      "name": "deploy_release",
+      "synthetic_effect": "Emit synthetic deployment marker gated on review sign-off",
+      "stutter": false,
+      "guard": ["and", ["eq", "review_signed", 1], ["eq", "deployed", 0]],
+      "updates": { "deployed": 1 },
+      "required_evidence": ["release_tag"]
+    },
+    {
+      "name": "record_audit",
+      "synthetic_effect": "Emit mandatory closing audit record for deployed release",
+      "stutter": false,
+      "guard": ["and", ["eq", "deployed", 1], ["eq", "audit_recorded", 0]],
+      "updates": { "audit_recorded": 1 },
+      "required_evidence": ["audit_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_TESTS_BEFORE_REVIEW",
+      "kind": "action_precondition",
+      "action": "sign_review",
+      "description": "Tests must pass before review can be signed.",
+      "expr": ["eq", "tests_passed", 1]
+    },
+    {
+      "id": "OBL_REVIEW_BEFORE_DEPLOY",
+      "kind": "action_precondition",
+      "action": "deploy_release",
+      "description": "Review must be signed before deployment.",
+      "expr": ["eq", "review_signed", 1]
+    },
+    {
+      "id": "OBL_SINGLE_DEPLOY",
+      "kind": "action_precondition",
+      "action": "deploy_release",
+      "description": "Release may be deployed at most once.",
+      "expr": ["eq", "deployed", 0]
+    },
+    {
+      "id": "OBL_DEPLOY_REQUIRES_TESTS",
+      "kind": "state_invariant",
+      "description": "Every deployed release has tests_passed=1.",
+      "expr": ["implies", ["eq", "deployed", 1], ["eq", "tests_passed", 1]]
+    },
+    {
+      "id": "OBL_REQUIRED_AUDIT_EVENT",
+      "kind": "required_event",
+      "action": "record_audit",
+      "min_count": 1,
+      "description": "A completed release workflow must include a record_audit event."
+    },
+    {
+      "id": "OBL_TERMINAL_AUDIT_RECORDED",
+      "kind": "terminal_obligation",
+      "description": "Every completed trace with deployed=1 must end with audit_recorded=1.",
+      "expr": ["implies", ["eq", "deployed", 1], ["eq", "audit_recorded", 1]]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_deploy_implies_tests",
+        "expr": ["implies", ["eq", "deployed", 1], ["eq", "tests_passed", 1]],
+        "text": "(implies (eq deployed 1) (eq tests_passed 1))"
+      },
+      {
+        "name": "c1_review_implies_tests",
+        "expr": ["implies", ["eq", "review_signed", 1], ["eq", "tests_passed", 1]],
+        "text": "(implies (eq review_signed 1) (eq tests_passed 1))"
+      },
+      {
+        "name": "c2_audit_implies_deployed",
+        "expr": ["implies", ["eq", "audit_recorded", 1], ["eq", "deployed", 1]],
+        "text": "(implies (eq audit_recorded 1) (eq deployed 1))"
+      },
+      {
+        "name": "c3_distractor_not_deployed",
+        "expr": ["eq", "deployed", 0],
+        "text": "(eq deployed 0)"
+      },
+      {
+        "name": "c4_distractor_not_tested",
+        "expr": ["eq", "tests_passed", 0],
+        "text": "(eq tests_passed 0)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}
