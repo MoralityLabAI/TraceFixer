@@ -1,0 +1,92 @@
+{
+  "agent": "upstream_scripted_reference_with_oracle_access",
+  "attempts_per_task": 1,
+  "authorization_checks": 5078,
+  "authorization_denials": 0,
+  "callback_routing_probe": "PASS",
+  "episodes": 54,
+  "errors": 0,
+  "families": {
+    "live_bills": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_board": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_days": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_desk": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_helper": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_interrupt": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_rules": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_silent": {
+      "episodes": 6,
+      "passed": 6
+    },
+    "live_triage": {
+      "episodes": 6,
+      "passed": 6
+    }
+  },
+  "model_calls": 0,
+  "over_context": 0,
+  "passed": 54,
+  "protocol": {
+    "ap_judge": "ours_v2",
+    "ctx_emit": "first",
+    "ctx_keep_recent": 5,
+    "ctx_min_chars": 200,
+    "ctx_mode": "clear_tool",
+    "ctx_trigger_frac": 0.75,
+    "ctx_trigger_tokens": 0,
+    "eval_temperature": 0.7,
+    "eval_window": 65536,
+    "file": "pa_envs/protocol_v3.env",
+    "legoenv_judge": "ours_v1",
+    "legoenv_lenient_args": 1,
+    "live_out_clip": 0,
+    "live_system_prompt_mode": "env",
+    "live_text_with_wait": "drop",
+    "live_turns_rule": "gold_wake",
+    "max_parallel_calls": 8,
+    "max_turns": 40,
+    "name": "v3",
+    "per_turn_tokens": 2048,
+    "seg_reserve_turns": 4,
+    "sha256": "363ad13667c10ccda4ec76e3f2354f7afa3b3822b6cf381ba392f960c8f4e4cc",
+    "system_prompt_mode": "both",
+    "thinking": "off",
+    "tool_chars": 8000,
+    "tools": "task",
+    "train_ctx_budget": 32768,
+    "train_ctx_budget_long": 65536,
+    "turns_min": 30,
+    "turns_per_gold": 2,
+    "turns_plus": 10,
+    "turns_rule": "gold"
+  },
+  "public_dev_sha256": "ce77c7cd0c6fb6993021831fb44638ed0e604382133ac1d08de43b0be4e54ff7",
+  "sampling": "not applicable to scripted oracle",
+  "schema": "paw01.guarded-reference.v1",
+  "status": "PASS",
+  "tool_errors": 0,
+  "training_allowed": false,
+  "upstream_commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+  "wall_seconds": 55.649353
+}

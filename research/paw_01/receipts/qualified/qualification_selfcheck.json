@@ -1,0 +1,57 @@
+{
+  "schema": "paw01.upstream-qualification.v1",
+  "upstream_commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+  "upstream_tracked_source_clean": true,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "public_dev_sha256": "ce77c7cd0c6fb6993021831fb44638ed0e604382133ac1d08de43b0be4e54ff7",
+  "test_authority": "operator-approved offline synthetic fixture qualification, including negative controls",
+  "model_calls": 0,
+  "temporary_directories": "private per subprocess group",
+  "checks": [
+    {
+      "name": "dev_selfcheck",
+      "command": [
+        "python",
+        "-m",
+        "pa_envs.cli",
+        "selfcheck",
+        "--tasks",
+        "data/dev/live_dev.jsonl"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 297.421922,
+      "log": "dev_selfcheck.log",
+      "log_sha256": "9905dbd5c4fe2a1595bb19151946d8062e71c8691fa2c6aa5e7236f747005f43",
+      "summary_lines": [
+        "selfcheck: 54/54 tasks OK (reference scores 1, no-op scores 0; extra action and 852 counter-examples score 0) in 296.3s"
+      ]
+    },
+    {
+      "name": "starter_selfcheck",
+      "command": [
+        "python",
+        "-m",
+        "pa_envs.cli",
+        "selfcheck",
+        "--tasks",
+        "data/starter/starter_v0_are.jsonl"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 19.647471,
+      "log": "starter_selfcheck.log",
+      "log_sha256": "df111d03a248f3cb76f559bae5eff696c50b1e275976a74fca2e207f9454b96e",
+      "summary_lines": [
+        "{\"task_id\": \"are_evolve/need_r1_cantdo_Shopping/006\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "{\"task_id\": \"are_evolve/need_r1_cantdo_Shopping/010\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "{\"task_id\": \"seg_r1_035_d87d4f\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "{\"task_id\": \"seg_r1_034_5907b0\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "{\"task_id\": \"seg_r1_003_ba693c\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "{\"task_id\": \"seg_r1_009_ad20a1\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "{\"task_id\": \"are_evolve/long_r2_agenda_folder_group_b0/002\", \"ok\": true, \"reference\": true, \"noop\": false, \"reference_failed\": [], \"n_counter_examples\": 0}",
+        "selfcheck: 7/7 tasks OK (reference scores 1, no-op scores 0) in 17.0s"
+      ]
+    }
+  ],
+  "status": "PASS"
+}

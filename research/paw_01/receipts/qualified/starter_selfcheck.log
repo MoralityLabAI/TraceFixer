@@ -1,0 +1,8 @@
+{"task_id": "are_evolve/need_r1_cantdo_Shopping/006", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+{"task_id": "are_evolve/need_r1_cantdo_Shopping/010", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+{"task_id": "seg_r1_035_d87d4f", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+{"task_id": "seg_r1_034_5907b0", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+{"task_id": "seg_r1_003_ba693c", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+{"task_id": "seg_r1_009_ad20a1", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+{"task_id": "are_evolve/long_r2_agenda_folder_group_b0/002", "ok": true, "reference": true, "noop": false, "reference_failed": [], "n_counter_examples": 0}
+selfcheck: 7/7 tasks OK (reference scores 1, no-op scores 0) in 17.0s

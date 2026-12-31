@@ -1,0 +1,27 @@
+{
+  "schema": "paw01.upstream-qualification.v1",
+  "upstream_commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+  "upstream_tracked_source_clean": true,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "public_dev_sha256": "ce77c7cd0c6fb6993021831fb44638ed0e604382133ac1d08de43b0be4e54ff7",
+  "test_authority": "operator-approved offline synthetic fixture qualification, including negative controls",
+  "model_calls": 0,
+  "checks": [
+    {
+      "name": "regenerate_dev",
+      "command": [
+        "python",
+        "scripts/make_dev_set.py",
+        "--out",
+        "<receipts>/regenerated_dev.jsonl"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 116.998864,
+      "log": "regenerate_dev.log",
+      "log_sha256": "0eb225e69e2757ea26d8e617c85a96cc483d83f6c2c9f296dfe501f13e3f6abe",
+      "summary_lines": []
+    }
+  ],
+  "status": "FAIL"
+}

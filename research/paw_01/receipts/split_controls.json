@@ -1,0 +1,16 @@
+{
+  "schema": "paw01.split-controls.v1",
+  "checks": {
+    "original_public_rejected": true,
+    "renamed_public_rejected": true,
+    "renamed_ids_distinct": true,
+    "renamed_content_recognized": true,
+    "fresh_record_separated": true
+  },
+  "renamed_public_tasks_rejected": 54,
+  "renamed_identity_matches": 0,
+  "renamed_content_matches": 54,
+  "fresh_synthetic_manifest_control": "PASS_EXACT_SEPARATION",
+  "control_scope": "The positive control exercises the split checker only; it is not an admissible PA-World training task.",
+  "status": "PASS"
+}

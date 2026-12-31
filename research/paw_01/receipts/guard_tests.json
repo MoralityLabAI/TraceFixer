@@ -1,0 +1,11 @@
+{
+  "schema": "paw01.guard-test-receipt.v1",
+  "tests": 42,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "wall_seconds": 15.487,
+  "junit_sha256": "a8bd689b41aa02248b0c91d7fec3c904e581a53936f9423631dc6cc898ab00b2",
+  "temporary_directory": "isolated before importing ARE",
+  "status": "PASS"
+}

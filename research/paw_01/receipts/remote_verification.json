@@ -1,0 +1,17 @@
+{
+  "schema": "paw01.bundle-verification.v1",
+  "status": "PASS",
+  "file": "PAW-01-evidence.tar.gz",
+  "sha256": "82dbd141ccc8a58e35d9e22c15687e9f6f37e3b1a1051574913b850275f0911d",
+  "files_verified": 105,
+  "bytes": 599296,
+  "scope": "Archive integrity; experimental findings retain their recorded PASS/FAIL status",
+  "verified_remote_commit": "2ae6bfd7122bd1679c8180a73be1ebf38170618c",
+  "verified_remote_tree": "443d5e35a29e983da29b0e3483bfceab29fd9a22",
+  "local_source_commit": "907a0ad4e014b59cdfda8fa427917bc230d64123",
+  "remote_tree_equals_local_source_tree": true,
+  "fresh_remote_checkout": true,
+  "archive_members_match_checkout": 105,
+  "publication_method": "GitHub Git Data API via connected app",
+  "direct_git_push_blocker": "fatal: could not read Username for 'https://github.com': No such device or address"
+}

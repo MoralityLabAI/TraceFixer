@@ -1,0 +1,11 @@
+{
+  "schema": "paw01.replay-replication.v1",
+  "status": "PASS_REPRODUCIBLE_DIAGNOSTIC",
+  "runs": 2,
+  "separate_processes": true,
+  "stable_result_sha256": "274f436e7941675b6f049cced00c48042aba8d31ef33f6f781cf800cd59998eb",
+  "raw_replay_qualification": "FAIL",
+  "passed_assertions": 150,
+  "total_assertions": 180,
+  "script_sha256": "32be805f0fdf085ee97f3bac27eb2face6824fc26e9a54a20fca424af790e752"
+}

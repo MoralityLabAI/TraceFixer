@@ -1,0 +1,32 @@
+{"task_id": "live_u1/live_days_d3_9000_pub", "success": true, "authorization_denials": 0, "error": null}
+{"task_id": "live_u1/live_days_d3_9001_pub", "success": true, "authorization_denials": 0, "error": null}
+{"task_id": "live_u1/live_days_d5_9000_pub", "success": true, "authorization_denials": 0, "error": null}
+{"task_id": "live_u1/live_days_d5_9001_pub", "success": false, "authorization_denials": 0, "error": null}
+Traceback (most recent call last):
+  File "/workspace/scratch/f7aa7b12ec92/TraceFixer/research/paw_01/run_reference.py", line 126, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/f7aa7b12ec92/TraceFixer/research/paw_01/run_reference.py", line 60, in main
+    result = api.run_episode(task, api.reference_agent(task), service=service,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/api.py", line 141, in reference_agent
+    log = R.run_policy(env, task).st["log"]
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/live/reference.py", line 101, in run_policy
+    sess = LiveSession(env, task)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/live/runtime.py", line 179, in __init__
+    env.reset(task["task_id"])
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/evolve/pool_server.py", line 50, in reset
+    obs = super().reset(task_id)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 444, in reset
+    self._build()
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/evolve/are_evolve_env.py", line 126, in _build
+    super()._build()
+  File "/workspace/scratch/f7aa7b12ec92/PA-World/pa_envs/adapters/are.py", line 324, in _build
+    self._root = tempfile.mkdtemp(prefix="inst_", dir=_PROC_ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py", line 438, in mkdtemp
+    _os.mkdir(file, 0o700)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pa_world_are_5_tb2tp6jb/inst_7izrddur'

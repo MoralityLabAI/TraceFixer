@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+receipts/upstream/regenerated_dev.jsonl
+receipts/qualified/regenerated_dev.jsonl
+receipts/initial_shared_tmp/upstream/regenerated_dev.jsonl

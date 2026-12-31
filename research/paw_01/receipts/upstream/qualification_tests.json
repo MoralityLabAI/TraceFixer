@@ -1,0 +1,66 @@
+{
+  "schema": "paw01.upstream-qualification.v1",
+  "upstream_commit": "f85be8afc8f0ccd1b5635c3957d26b98553bac3c",
+  "upstream_tracked_source_clean": true,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "public_dev_sha256": "ce77c7cd0c6fb6993021831fb44638ed0e604382133ac1d08de43b0be4e54ff7",
+  "test_authority": "operator-approved offline synthetic fixture qualification, including negative controls",
+  "model_calls": 0,
+  "checks": [
+    {
+      "name": "core_tests",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "pa_envs/live/tests",
+        "pa_envs/scenarios/are_pa/tests",
+        "tests"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 172.692461,
+      "log": "core_tests.log",
+      "log_sha256": "e4535bb11dab384a7511745f73b74eeb11d9dd36fca3f27977246328c92ab955",
+      "summary_lines": [
+        "17 failed, 65 passed, 16 warnings in 164.45s (0:02:44)"
+      ]
+    },
+    {
+      "name": "training_cpu_tests",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "training/recipes/pa_mix/tests"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 157.293196,
+      "log": "training_cpu_tests.log",
+      "log_sha256": "cc9afa4f9bf6196b8364d11ab5063c04c96158342a9ffa3b2e959ea849cace51",
+      "summary_lines": [
+        "324 passed, 27 skipped in 147.70s (0:02:27)"
+      ]
+    },
+    {
+      "name": "registry_lock",
+      "command": [
+        "python",
+        "-W",
+        "ignore",
+        "-m",
+        "pa_envs.live.registry",
+        "lock",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.750854,
+      "log": "registry_lock.log",
+      "log_sha256": "3acbda4355027fba8fc342ade80021842704007ae4e84914a7f8c12e76e0373c",
+      "summary_lines": []
+    }
+  ],
+  "status": "FAIL"
+}
