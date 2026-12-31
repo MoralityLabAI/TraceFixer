@@ -108,11 +108,8 @@ function run(legacy){
     scheduled:[[1,2],[2,2],[2,3],[3,3],[3,4]].map(([w,n])=>reachableSchedule(legacy,w,n)),
     scope:"offline finite parity and synthetic policy; no Lean or upstream replay"};
 }
-function loadLegacy(source){
-  return Function("const require=undefined,module=undefined;\n"+source+"\nreturn {steps,init};")();
-}
+if(typeof module!=="undefined")module.exports={exact,nexts,choose,schedule,run};
 if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===module){
-  const fs=require("node:fs"),p=require("node:path");
-  const legacy=loadLegacy(fs.readFileSync(p.join(__dirname,"../veil_trace_01/check.js"),"utf8"));
+  const legacy=require("../veil_trace_01/check.js");
   console.log(JSON.stringify(run(legacy),null,2));
 }

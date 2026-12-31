@@ -208,23 +208,29 @@ function evaluate(P, split, deadlineMs) {
   for (const task of tasks) {
     if (task.split !== split) continue;
     const t0 = performance.now();
+    const deadline = Number.isFinite(deadlineMs) ? t0 + deadlineMs : undefined;
     let graph;
-    try { graph = engine.graph(task); } catch (err) { out.push({ id: task.id, valid: false, error: "graph:" + err.name, time_ms: performance.now() - t0 }); continue; }
+    try {
+      graph = engine.graph(task, { deadline });
+    } catch (err) {
+      if (err.name === "Timeout") { out.push({ id: task.id, family: task.family, valid: false, error: "timeout", time_ms: performance.now() - t0 }); continue; }
+      out.push({ id: task.id, family: task.family, valid: false, error: "graph:" + err.name, time_ms: performance.now() - t0 }); continue;
+    }
     // branching with Houdini + witness reuse + score ordering
     let result;
+    let valid;
     try {
-      const deadline = performance.now() + deadlineMs;
       result = engine.solve(graph, {
         method: "branching",
         houdini: true,
         reuse: true,
         order: (g, m, e, j, stats, cache) => scoreChoice(P, engine.features(g, m, e, j)),
       });
+      valid = result.answer === null ? true : engine.verify(graph, result.answer);
     } catch (err) {
-      if (err.name === "Timeout") { out.push({ id: task.id, valid: false, error: "timeout", time_ms: performance.now() - t0 }); continue; }
-      out.push({ id: task.id, valid: false, error: "solve:" + err.name, time_ms: performance.now() - t0 }); continue;
+      if (err.name === "Timeout") { out.push({ id: task.id, family: task.family, valid: false, error: "timeout", time_ms: performance.now() - t0 }); continue; }
+      out.push({ id: task.id, family: task.family, valid: false, error: "solve:" + err.name, time_ms: performance.now() - t0 }); continue;
     }
-    const valid = result.answer === null ? true : engine.verify(graph, result.answer);
     out.push({
       id: task.id, family: task.family,
       valid, error: null,
@@ -267,6 +273,7 @@ function summarize(results) {
   };
 }
 
+function main() {
 // ---- main ----
 const rows = buildRows();
 console.log("train rows:", rows.length);
@@ -292,3 +299,7 @@ console.log("budget_gate (>=10pp solved within 50ms):", budgetGate);
 console.log("overall:", gatePassed || budgetGate ? "PASS" : "FAIL - stop learning, preserve result");
 
 fs.writeFileSync(path.join(ROOT, "trm-results.json"), JSON.stringify({ schema: "veil-trace-07-trm-v1", best_exact_ms: bestExact, seeds: results, time_gate: gatePassed, budget_gate: budgetGate }, (k, v) => v === undefined ? null : v, 2));
+}
+
+module.exports = { mulberry32, initParams, forward, train, scoreChoice, buildRows, evaluate, summarize, main };
+if (require.main === module) main();

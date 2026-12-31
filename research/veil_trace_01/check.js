@@ -102,5 +102,6 @@ function run(){
     reachability:reach,induction:ind,
     progress:"If rank>0 implies a strict rank decrease within B transitions, rank=0 within 2*n*B transitions. This is conditional; arbitrary proposals can stutter forever."};
 }
+if(typeof module!=="undefined")module.exports={steps,init,run};
 if(typeof require!=="undefined" && typeof module!=="undefined" && require.main===module)
   console.log(JSON.stringify(run(),null,2));

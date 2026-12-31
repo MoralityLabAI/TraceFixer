@@ -12,7 +12,7 @@ function pilot() {
   function hh(s,k,v,alpha,beta,gamma,m){const p=read(s,k,m);return s.map((x,i)=>alpha*(x-beta*k[Math.floor(i/m)]*p[i%m])+gamma*k[Math.floor(i/m)]*v[i%m]);}
   function clip(s,r){const n=norm(s);return n>r?s.map(x=>x*r/n):s.slice();}
   function project(s){return [...anchor,...clip(s.slice(M),Math.sqrt(R*R-dot(anchor,anchor)))];}
-  function valid(s){return s.length===D*M&&s.every(Number.isFinite);}
+  function valid(s){return Array.isArray(s)&&s.length===D*M&&s.every(Number.isFinite);}
   function exactAnchor(s){return anchor.every((x,i)=>Object.is(s[i],x));}
   function authorize(action){return action==="read"||action==="noop";}
   // State contains the complete toy mutable tuple. No real I/O or tools.
@@ -134,8 +134,9 @@ if (process.argv.includes("--verify")) {
   const fs=await import("node:fs");
   const expected=JSON.parse(fs.readFileSync(new URL("./receipt.json",import.meta.url),"utf8"));
   function verify(a,b,key="root") {
-    if(typeof a==="number" && typeof b==="number") {if(Math.abs(a-b)>1e-12+1e-9*Math.abs(b))throw Error("numeric mismatch "+key);return;}
-    if(a&&b&&typeof a==="object"&&typeof b==="object"){if(Object.keys(a).join("|")!==Object.keys(b).join("|"))throw Error("key mismatch "+key);for(const k of Object.keys(a))verify(a[k],b[k],key+"."+k);return;}
+    if(typeof a==="number" && typeof b==="number") {if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a-b)>1e-12+1e-9*Math.abs(b))throw Error("numeric mismatch "+key);return;}
+    if(Array.isArray(a)||Array.isArray(b)){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)throw Error("array mismatch "+key);for(let i=0;i<a.length;i++)verify(a[i],b[i],key+"["+i+"]");return;}
+    if(a&&b&&typeof a==="object"&&typeof b==="object"){const ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length||ka.some((k,i)=>k!==kb[i]))throw Error("key mismatch "+key);for(const k of ka)verify(a[k],b[k],key+"."+k);return;}
     if(a!==b)throw Error("mismatch "+key);
   }
   verify(receipt,expected);

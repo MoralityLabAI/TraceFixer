@@ -31,25 +31,30 @@ const LIMIT = Number(process.env.VEIL_LIMIT || 0);
 const REPS = Number(process.env.VEIL_REPS || 1);
 const DEADLINE_MS = Number(prereg.measurement.budget_ms || 50);
 
-function runTask(task, control) {
+function runTask(task, control, deadlineMs = DEADLINE_MS) {
   // fresh graph per task (prereg: no cached-graph timing)
   const t0 = performance.now();
+  const deadline = Number.isFinite(deadlineMs) ? t0 + deadlineMs : undefined;
   let graph;
   try {
-    graph = engine.graph(task);
-  } catch (err) {
-    return { ok: false, error: "graph:" + err.name, time_ms: performance.now() - t0 };
-  }
-  let result;
-  try {
-    result = engine.solve(graph, control.options);
+    graph = engine.graph(task, { deadline });
   } catch (err) {
     if (err.name === "Timeout") {
-      return { ok: false, error: "timeout", time_ms: performance.now() - t0 };
+      return { ok: false, error: "timeout", valid: false, unsat: false, time_ms: performance.now() - t0 };
     }
-    return { ok: false, error: "solve:" + err.name, time_ms: performance.now() - t0 };
+    return { ok: false, error: "graph:" + err.name, valid: false, unsat: false, time_ms: performance.now() - t0 };
   }
-  const verifyOk = result.answer === null ? true : engine.verify(graph, result.answer);
+  let result;
+  let verifyOk;
+  try {
+    result = engine.solve(graph, control.options);
+    verifyOk = result.answer === null ? true : engine.verify(graph, result.answer);
+  } catch (err) {
+    if (err.name === "Timeout") {
+      return { ok: false, error: "timeout", valid: false, unsat: false, time_ms: performance.now() - t0 };
+    }
+    return { ok: false, error: "solve:" + err.name, valid: false, unsat: false, time_ms: performance.now() - t0 };
+  }
   return {
     ok: true,
     error: null,
@@ -69,6 +74,7 @@ function familyMedian(values) {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
 
+function main() {
 const splits = SPLIT === "all" ? ["train", "dev", "test"] : [SPLIT];
 const output = { schema: "veil-trace-07-exact-controls-v1", generated_at: new Date().toISOString(), controls: [] };
 
@@ -128,3 +134,7 @@ for (const control of CONTROLS) {
 
 fs.writeFileSync(path.join(ROOT, "exact-controls.json"), JSON.stringify(output, (k, v) => v === undefined ? null : v, 2));
 console.log(JSON.stringify(output, (k, v) => v === undefined ? null : v, 2));
+}
+
+module.exports = { CONTROLS, runTask, familyMedian, DEADLINE_MS, main };
+if (require.main === module) main();

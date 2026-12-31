@@ -50,6 +50,7 @@ function next(a,x,q){
 }
 function* states(m,q){if(m===0){yield [];return;}for(let v=0;v<q;v++)for(const r of states(m-1,q))yield [v,...r];}
 function graph(s){
+  ok(Number.isInteger(s.n)&&s.n>=1&&s.n<=26,"clause count bound");
   const xs=[...states(s.m,s.q)],mask=x=>s.clauses.reduce((a,c,i)=>a|(test(c,x)?bit(i):0),0);
   const masks=xs.map(mask),index=x=>x.reduce((a,v)=>a*s.q+v,0),pairs=[],seen=new Set();
   let transitions=0,unchanged=0;
@@ -151,7 +152,8 @@ function branching(g,policy,model=null,w=null,depth=0,zero=false){
 }
 // Direct full-domain verification uses actual clauses and transitions, not masks.
 function verify(s,m){
-  ok(has(m,s.target),"missing target");
+  ok(Number.isInteger(s.n)&&s.n>=1&&s.n<=30,"clause count bound");
+  if(!Number.isSafeInteger(m)||m<0||m>=(1<<s.n)||!has(m,s.target))return {valid:false,checks:0};
   const cs=s.clauses.filter((_,i)=>has(m,i)),holds=x=>cs.every(c=>test(c,x));
   if(!holds(s.initial))return {valid:false,checks:0};
   let checks=0;

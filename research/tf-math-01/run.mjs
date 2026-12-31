@@ -1,9 +1,8 @@
 import {readFileSync,writeFileSync} from "node:fs";
-const source=readFileSync(new URL("./core.js",import.meta.url),"utf8");
-const api=new Function(source)();
+import api from "./core.js";
 const actual=JSON.stringify(api.run(),null,2)+"\n";
 if(process.argv.includes("--check")){
-  const recorded=readFileSync(new URL("./receipt.json",import.meta.url),"utf8");
+  const recorded=readFileSync(new URL("./receipt.json",import.meta.url),"utf8").replace(/\r\n/g,"\n");
   if(actual!==recorded)throw Error("receipt mismatch");
   process.stdout.write("PASS: exact receipt replay\n");
 }else if(process.argv[2]==="--export"){

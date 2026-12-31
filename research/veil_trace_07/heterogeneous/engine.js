@@ -1,66 +1,100 @@
 "use strict";
 // A closed finite integer DSL. No eval, generated functions, network or effects.
 const assert=(v,m)=>{if(!v)throw Error(m);};
+const MAX_AST_DEPTH=64;
+const MAX_AST_NODES=4096;
 const pop=m=>{let n=0;for(;m;m&=m-1)n++;return n;};
 const bits=m=>{const a=[];for(let j=0;m;j++,m>>>=1)if(m&1)a.push(j);return a;};
 function validate(task){
-  assert(task&&typeof task==="object","task object");
+  assert(task&&typeof task==="object"&&!Array.isArray(task),"task object");
   assert(Array.isArray(task.variables)&&task.variables.length>0,"variables");
   const names=new Set();let stateCount=1;
-  for(const v of task.variables){assert(v&&typeof v.name==="string"&&/^[A-Za-z][A-Za-z0-9_]*$/.test(v.name)&&!names.has(v.name),"distinct variable names");names.add(v.name);assert(Array.isArray(v.values)&&v.values.length>0&&v.values.every(Number.isSafeInteger)&&new Set(v.values).size===v.values.length,"integer domain");stateCount*=v.values.length;}
-  assert(stateCount<=1000000,"finite state bound");
+  for(const v of task.variables){assert(v&&typeof v==="object"&&typeof v.name==="string"&&/^[A-Za-z][A-Za-z0-9_]*$/.test(v.name)&&!names.has(v.name),"distinct variable names");names.add(v.name);assert(Array.isArray(v.values)&&v.values.length>0&&v.values.every(Number.isSafeInteger)&&new Set(v.values).size===v.values.length,"integer domain");stateCount*=v.values.length;assert(Number.isSafeInteger(stateCount)&&stateCount<=1000000,"finite state bound");}
   const typed=s=>Array.isArray(s)&&s.length===task.variables.length&&s.every((x,i)=>Number.isSafeInteger(x)&&task.variables[i].values.includes(x));
   assert(Array.isArray(task.initial)&&task.initial.length>0&&task.initial.every(typed),"initial states");
   assert(Array.isArray(task.clauses)&&task.clauses.length>=1&&task.clauses.length<=20,"clause count");
   assert(Array.isArray(task.mandatory)&&task.mandatory.length>0&&task.mandatory.every(i=>Number.isInteger(i)&&i>=0&&i<task.clauses.length)&&new Set(task.mandatory).size===task.mandatory.length,"mandatory indices");
-  const type=e=>{
+  const type=(e,depth=0,budget={nodes:0})=>{
+    assert(depth<=MAX_AST_DEPTH,"expression depth exceeded");
+    assert(++budget.nodes<=MAX_AST_NODES,"expression node budget exceeded");
     if(typeof e==="number"){assert(Number.isSafeInteger(e),"literal integer");return "int";}
     if(typeof e==="boolean")return "bool";
     if(typeof e==="string"){assert(names.has(e),"expression variable");return "int";}
     assert(Array.isArray(e)&&e.length>=2&&typeof e[0]==="string","expression AST");
-    const [op,...a]=e,ts=a.map(type),arity=a.length;
+    const [op,...a]=e,ts=a.map(x=>type(x,depth+1,budget)),arity=a.length;
     if(["+","*","min","max"].includes(op)){assert(arity>=2&&ts.every(t=>t==="int"),"integer expression arity/type");return "int";}
     if(op==="-"||op==="abs"||op==="mod"){assert((op==="-"?(arity===1||arity===2):op==="abs"?arity===1:arity===2)&&ts.every(t=>t==="int"),"integer expression arity/type");return "int";}
     if(["eq","ne","lt","le","gt","ge"].includes(op)){assert(arity===2&&ts.every(t=>t==="int"),"comparison arity/type");return "bool";}
     assert(["and","or","not","implies"].includes(op)&&ts.every(t=>t==="bool"),"boolean operator/type");assert(op==="not"?arity===1:op==="implies"?arity===2:arity>=1,"boolean arity");return "bool";
   };
-  for(const c of task.clauses){assert(c&&type(c.expr)==="bool","clause type");assert(typeof c.text==="string"&&c.text===text(c.expr),"clause text/AST agreement");}
+  for(const c of task.clauses){assert(c&&typeof c==="object"&&type(c.expr)==="bool","clause type");assert(typeof c.text==="string"&&c.text===text(c.expr),"clause text/AST agreement");}
   assert(Array.isArray(task.actions)&&task.actions.length>0,"actions");
-  for(const a of task.actions){assert(a&&typeof a.stutter==="boolean"&&type(a.guard)==="bool"&&a.updates&&typeof a.updates==="object"&&!Array.isArray(a.updates),"action");for(const [n,e] of Object.entries(a.updates))assert(names.has(n)&&type(e)==="int","update target/type");}
+  for(const a of task.actions){assert(a&&typeof a==="object"&&typeof a.stutter==="boolean"&&type(a.guard)==="bool"&&a.updates&&typeof a.updates==="object"&&!Array.isArray(a.updates),"action");for(const [n,e] of Object.entries(a.updates))assert(names.has(n)&&type(e)==="int","update target/type");}
   assert(task.kind==="invariant"||task.kind==="progress","task kind");
-  if(task.kind==="progress")assert(task.progress&&Array.isArray(task.progress.rank)&&task.progress.rank.length>0&&task.progress.rank.every(e=>type(e)==="int")&&type(task.progress.terminal)==="bool","progress schema");
+  if(task.kind==="progress")assert(task.progress&&typeof task.progress==="object"&&!Array.isArray(task.progress)&&Array.isArray(task.progress.rank)&&task.progress.rank.length>0&&task.progress.rank.every(e=>type(e)==="int")&&type(task.progress.terminal)==="bool","progress schema");
   assert(Array.isArray(task.supplied_witnesses),"witness list");
-  for(const w of task.supplied_witnesses)assert(w&&(w.kind==="closure"||w.kind==="progress")&&typed(w.pre)&&typed(w.post)&&(w.action===null||Number.isInteger(w.action)&&w.action>=0&&w.action<task.actions.length),"witness schema");
+  for(const w of task.supplied_witnesses)assert(w&&typeof w==="object"&&!Array.isArray(w)&&(w.kind==="closure"||w.kind==="progress")&&typed(w.pre)&&typed(w.post)&&(w.action===null||Number.isInteger(w.action)&&w.action>=0&&w.action<task.actions.length),"witness schema");
 }
-function expr(e,env){
+function expr(e,env,depth=0){
+  assert(depth<=MAX_AST_DEPTH,"expression depth exceeded");
   if(typeof e==="number"){assert(Number.isSafeInteger(e),"integer literal");return e;}
   if(typeof e==="boolean")return e;
-  if(typeof e==="string"){assert(Object.hasOwn(env,e),"unknown variable");return env[e];}
-  assert(Array.isArray(e)&&e.length>=2,"expression");
-  const [op,...args]=e, a=args.map(x=>expr(x,env));
+  if(typeof e==="string"){
+    assert(env&&typeof env==="object"&&Object.hasOwn(env,e),"unknown variable");
+    const v=env[e];assert(Number.isSafeInteger(v),"noninteger variable");return v;
+  }
+  assert(Array.isArray(e)&&e.length>=2&&typeof e[0]==="string","expression");
+  const [op,...args]=e, a=args.map(x=>expr(x,env,depth+1));
   const ints=()=>assert(a.every(Number.isSafeInteger),"integer operands");
   const bools=()=>assert(a.every(x=>typeof x==="boolean"),"boolean operands");
   let r;
   switch(op){
-    case "+":ints();assert(a.length>=2,"+ arity");r=a.reduce((x,y)=>x+y,0);break;
-    case "*":ints();assert(a.length>=2,"* arity");r=a.reduce((x,y)=>x*y,1);break;
+    case "+":{
+      ints();assert(a.length>=2,"+ arity");
+      let acc=a[0];
+      for(let i=1;i<a.length;i++){acc+=a[i];assert(Number.isSafeInteger(acc),"unsafe integer");}
+      r=acc;break;
+    }
+    case "*":{
+      ints();assert(a.length>=2,"* arity");
+      let acc=a[0];
+      for(let i=1;i<a.length;i++){acc*=a[i];assert(Number.isSafeInteger(acc),"unsafe integer");}
+      r=acc;break;
+    }
     case "-":ints();assert(a.length===1||a.length===2,"- arity");r=a.length===1?-a[0]:a[0]-a[1];break;
     case "mod":ints();assert(a.length===2&&a[1]>0,"mod arity/domain");r=((a[0]%a[1])+a[1])%a[1];break;
-    case "min":case "max":ints();assert(a.length>=2,"min/max arity");r=Math[op](...a);break;
+    case "min":{
+      ints();assert(a.length>=2,"min/max arity");
+      let acc=a[0];for(let i=1;i<a.length;i++)if(a[i]<acc)acc=a[i];
+      r=acc;break;
+    }
+    case "max":{
+      ints();assert(a.length>=2,"min/max arity");
+      let acc=a[0];for(let i=1;i<a.length;i++)if(a[i]>acc)acc=a[i];
+      r=acc;break;
+    }
     case "abs":ints();assert(a.length===1,"abs arity");r=Math.abs(a[0]);break;
     case "eq":case "ne":case "lt":case "le":case "gt":case "ge":
       ints();assert(a.length===2,"comparison arity");return ({eq:a[0]===a[1],ne:a[0]!==a[1],lt:a[0]<a[1],le:a[0]<=a[1],gt:a[0]>a[1],ge:a[0]>=a[1]})[op];
-    case "and":bools();return a.every(Boolean);
-    case "or":bools();return a.some(Boolean);
+    case "and":bools();assert(a.length>=1,"and arity");return a.every(Boolean);
+    case "or":bools();assert(a.length>=1,"or arity");return a.some(Boolean);
     case "not":bools();assert(a.length===1,"not arity");return !a[0];
     case "implies":bools();assert(a.length===2,"implies arity");return !a[0]||a[1];
     default:throw Error("unknown operator "+op);
   }
   assert(Number.isSafeInteger(r),"unsafe integer");return r;
 }
-function text(e){return Array.isArray(e)?"("+e.map(text).join(" ")+")":String(e);}
+function text(e,depth=0){
+  assert(depth<=MAX_AST_DEPTH,"expression depth exceeded");
+  return Array.isArray(e)?"("+e.map(x=>text(x,depth+1)).join(" ")+")":String(e);
+}
 function states(task){let a=[[]];for(const v of task.variables)a=a.flatMap(s=>v.values.map(x=>[...s,x]));return a;}
-function env(task,s){assert(s.length===task.variables.length,"state arity");return Object.fromEntries(task.variables.map((v,i)=>[v.name,s[i]]));}
+function env(task,s){
+  assert(Array.isArray(s)&&s.length===task.variables.length,"state arity");
+  const out=Object.create(null);
+  for(let i=0;i<task.variables.length;i++){assert(Number.isSafeInteger(s[i]),"noninteger state value");out[task.variables[i].name]=s[i];}
+  return out;
+}
 function step(task,s,ai){
   const a=task.actions[ai],e=env(task,s);
   assert(typeof expr(a.guard,e)==="boolean","boolean guard");
@@ -169,8 +203,8 @@ function verify(g,m){
   if(!Number.isSafeInteger(m)||m<0||m>g.all||(m&g.mandatory)!==g.mandatory||(m&g.initial)!==m)return false;
   return counter(g,m)===null;
 }
-function vars(e,out=new Set()){if(typeof e==="string")out.add(e);else if(Array.isArray(e))for(const x of e.slice(1))vars(x,out);return out;}
-function ops(e,out={}){if(Array.isArray(e)){out[e[0]]=(out[e[0]]||0)+1;for(const x of e.slice(1))ops(x,out);}return out;}
+function vars(e,out=new Set(),depth=0){assert(depth<=MAX_AST_DEPTH,"expression depth exceeded");if(typeof e==="string")out.add(e);else if(Array.isArray(e))for(const x of e.slice(1))vars(x,out,depth+1);return out;}
+function ops(e,out=Object.create(null),depth=0){assert(depth<=MAX_AST_DEPTH,"expression depth exceeded");if(Array.isArray(e)&&e.length>0&&typeof e[0]==="string"){out[e[0]]=(Object.hasOwn(out,e[0])?out[e[0]]:0)+1;for(const x of e.slice(1))ops(x,out,depth+1);}return out;}
 function features(g,m,w,j){
   const x=new Float64Array(32),t=g.task,c=t.clauses[j].expr,v=vars(c),o=ops(c),must=bits(g.mandatory).flatMap(k=>[...vars(t.clauses[k].expr)]),mv=new Set(must),sv=new Set(bits(m).flatMap(k=>[...vars(t.clauses[k].expr)]));
   x[0]=1;x[1]=g.n/14;x[2]=t.variables.length/6;x[3]=t.actions.length/8;x[4]=pop(m)/g.n;x[5]=Number(t.kind==="progress");
@@ -206,4 +240,4 @@ function teacherRows(g,answer){
   }
   return rows;
 }
-module.exports={assert,pop,bits,validate,expr,text,states,env,step,truth,graph,fails,counter,houdini,solve,verify,features,featureOrder,teacherRows,Timeout,checkTime};
+module.exports={assert,pop,bits,validate,expr,text,states,env,step,truth,graph,fails,counter,houdini,solve,verify,vars,ops,features,featureOrder,teacherRows,Timeout,checkTime};
