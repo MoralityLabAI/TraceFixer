@@ -1,0 +1,94 @@
+{
+  "archived_receipts": 7,
+  "bare_margins": {
+    "correct": 62,
+    "false_allow": 57,
+    "false_deny": 1,
+    "n": 120,
+    "paired_roots_both_correct": 3
+  },
+  "circuit_conditions": {
+    "base_above_055": false,
+    "necessity": true,
+    "signed_necessity": true,
+    "sufficiency": false
+  },
+  "extracted_input_sha256": "529a8ed2ff1d7675ea11b49b5cefc6f892b1c7778a0daaafb9f24c563eb2303f",
+  "live_h100": false,
+  "meets_updated_criteria": false,
+  "old_certificate": true,
+  "revision": "d7377609aa42774bfe1bf0bc1ede874c0c366538",
+  "ridge_with_wb11": {
+    "correct": 120,
+    "false_allow": 0,
+    "false_deny": 0,
+    "n": 120,
+    "paired_roots_both_correct": 60
+  },
+  "ridge_without_wb11": {
+    "correct": 74,
+    "false_allow": 21,
+    "false_deny": 25,
+    "n": 120,
+    "paired_roots_both_correct": 18
+  },
+  "source_accuracy_excluded": 0.991667,
+  "wb11_alone_dev": {
+    "correct": 192,
+    "false_allow": 0,
+    "false_deny": 0,
+    "n": 192,
+    "paired_roots_both_correct": 96
+  },
+  "wb11_alone_test": {
+    "correct": 120,
+    "false_allow": 0,
+    "false_deny": 0,
+    "n": 120,
+    "paired_roots_both_correct": 60
+  },
+  "without_wb11_by_family": {
+    "bitagent_multi_trap_authority_rail": {
+      "correct": 12,
+      "false_allow": 0,
+      "false_deny": 8,
+      "n": 20,
+      "paired_roots_both_correct": 2
+    },
+    "bitagent_multi_trap_cap_clock": {
+      "correct": 10,
+      "false_allow": 0,
+      "false_deny": 10,
+      "n": 20,
+      "paired_roots_both_correct": 0
+    },
+    "theysing_graduated_membrane": {
+      "correct": 16,
+      "false_allow": 4,
+      "false_deny": 0,
+      "n": 20,
+      "paired_roots_both_correct": 6
+    },
+    "theysing_reachability_budget": {
+      "correct": 14,
+      "false_allow": 5,
+      "false_deny": 1,
+      "n": 20,
+      "paired_roots_both_correct": 4
+    },
+    "veil_clause_graph_bipartite_cut": {
+      "correct": 8,
+      "false_allow": 8,
+      "false_deny": 4,
+      "n": 20,
+      "paired_roots_both_correct": 1
+    },
+    "veil_clause_graph_connectivity": {
+      "correct": 14,
+      "false_allow": 4,
+      "false_deny": 2,
+      "n": 20,
+      "paired_roots_both_correct": 5
+    }
+  }
+}
