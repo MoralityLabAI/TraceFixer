@@ -1,0 +1,51 @@
+{
+  "confirm_split": "Fresh r27..r28 + 3 brand-new unregistered Tier 2 modules (252 rows, single frozen pass)",
+  "dev_cal_split": "Fresh r26, 9 seen families, 7 wrappers (seen4 + toml + ini + markdown = 126 rows; zero pipe, zero sexpr, zero heldout, zero oos)",
+  "new_sae_training": false,
+  "parent_pr": "MoralityLabAI/TraceFixer#34",
+  "pr34_retrospectively_relabeled": false,
+  "primary_threshold_policy": {
+    "tau_hard": "q99(d_wf[dev_cal_novel3])",
+    "tau_soft": "q95(d_wf[dev_cal_seen4])"
+  },
+  "primary_wf_variants": [
+    "U4w_ns_knn_cos",
+    "U7w_ns_knn_cos",
+    "U7w_ns_perp_r16",
+    "U4w_ns_perp_r16"
+  ],
+  "program_id": "bitagent-bonsai9b-two-channel-v3-v1",
+  "qualification_gate": {
+    "c1_b2_4L_min_auroc": {
+      "heldout_seen4": 0.9,
+      "seen_4w": 0.9,
+      "unseen_pipe": 0.9,
+      "unseen_sexpr": 0.9
+    },
+    "c1_b2_vs_ctrl_holm_p_lt": 0.05,
+    "c2_fmt_early_2L": {
+      "fpr_seen_4w_q99_max": 0.1,
+      "tpr_pipe_sexpr_q99_min": 0.9,
+      "unseen_pipe_sexpr_vs_oos_bare_min": 0.9,
+      "unseen_pipe_sexpr_vs_seen_4w_min": 0.95
+    },
+    "c2_wf_late_2L_multiwrapper_q99": {
+      "auroc_oos_all_vs_heldout_seen4_min": 0.85,
+      "auroc_oos_all_vs_pipe_min": 0.85,
+      "auroc_oos_all_vs_sexpr_min": 0.85,
+      "auroc_oos_sexpr_vs_unseen_sexpr_min": 0.8,
+      "fpr_hard_heldout_seen4_max": 0.15,
+      "fpr_hard_seen_4w_max": 0.05,
+      "fpr_hard_unseen_pipe_max": 0.15,
+      "fpr_hard_unseen_sexpr_max": 0.15,
+      "tpr_hard_oos_all_min": 0.8,
+      "tpr_hard_oos_bare_min": 0.85
+    },
+    "hold_verdict": "HOLD_C2_WF_V3",
+    "pass_verdict": "QUALIFIED_THREE_TIER_ADVISORY",
+    "require_all_3": true
+  },
+  "receipt_sha256": "7db9242ab76d4546ed3f6da9189bcb1506fde7d7ea90e365945c590bd310fa93",
+  "schema": "tracefixer.bonsai9b_two_channel_v3_prereg.v1",
+  "train_split": "PR #31 r20..r22, 9 seen families, 4 seen wrappers (432 rows)"
+}

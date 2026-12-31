@@ -1,0 +1,112 @@
+{
+  "design_rationale": "Early layers exhibit 143x-4064x variance ratio and 107x-375x mean shift between multi-token prompt windows and the template-identical decision token (last). Dual-regime coverage trains specialized decision-boundary SAEs (Tracks B/C) AND full-prompt+Goose trajectory SAEs (Track D) alongside the exact v1 baseline completion (Track A) across all 32/32 layers.",
+  "goose_share_joint": 0.25,
+  "inner_dev_ablation_findings": {
+    "v1_win4_512_k16": {
+      "active": 41.5,
+      "dead": 0.919,
+      "lastFVU": 0.3495,
+      "richFVU": 1.09
+    },
+    "v2_last_512_k16_nores": {
+      "active": 190.2,
+      "dead": 0.628,
+      "lastFVU": 0.0396,
+      "richFVU": 1.4201
+    },
+    "v2_rich48_1024_k32_nores": {
+      "active": 178.5,
+      "dead": 0.826,
+      "lastFVU": 0.7561,
+      "richFVU": 0.0208
+    },
+    "v2_rich48_2048_k64_nores": {
+      "active": 433.2,
+      "dead": 0.788,
+      "lastFVU": 0.7142,
+      "richFVU": 0.015
+    },
+    "v2_tail24_1024_k32_nores": {
+      "active": 122.0,
+      "dead": 0.881,
+      "lastFVU": 0.4354,
+      "richFVU": 0.729
+    },
+    "v2_win4_1024_k32_nores": {
+      "active": 125.2,
+      "dead": 0.878,
+      "lastFVU": 0.2668,
+      "richFVU": 1.1028
+    },
+    "v2_win4_1024_k32_res": {
+      "active": 196.0,
+      "dead": 0.809,
+      "lastFVU": 0.2126,
+      "richFVU": 1.0779
+    },
+    "v2_win4_2048_k32_nores": {
+      "active": 204.2,
+      "dead": 0.9,
+      "lastFVU": 0.2821,
+      "richFVU": 1.1059
+    },
+    "v2_win4_512_k16_nores": {
+      "active": 52.5,
+      "dead": 0.897,
+      "lastFVU": 0.3012,
+      "richFVU": 1.0929
+    }
+  },
+  "receipt_sha256": "494a043d5e273bc5c0ed28f09d63c86f22045d4c1d5d3b1bf1f62b6732e53fd0",
+  "schema": "tracefixer.bonsai9b_sae_locked_prereg.v2",
+  "selection_split": "inner_dev_only (6 train roots/fam vs 2 val roots/fam, 0 heldout peeking)",
+  "v1_cfg": {
+    "aux_dead_coeff": 0.05,
+    "aux_k": 32,
+    "batch_size": 64,
+    "d_in": 4096,
+    "d_latent": 512,
+    "lr": 0.002,
+    "seed": 42,
+    "steps": 450,
+    "top_k": 16
+  },
+  "v2_decision_cfg": {
+    "aux_dead_coeff": 0.0625,
+    "aux_k": 32,
+    "batch_size": 64,
+    "d_in": 4096,
+    "d_latent": 512,
+    "dead_after_steps": 25,
+    "grad_clip": 1.0,
+    "lr": 0.002,
+    "max_resample_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "resample_dead_after": 150,
+    "resample_every": 0,
+    "seed": 42,
+    "steps": 650,
+    "top_k": 16,
+    "use_scalar_rms_scale": true,
+    "warmup_frac": 0.05
+  },
+  "v2_trajectory_cfg": {
+    "aux_dead_coeff": 0.0625,
+    "aux_k": 64,
+    "batch_size": 128,
+    "d_in": 4096,
+    "d_latent": 1024,
+    "dead_after_steps": 30,
+    "grad_clip": 1.0,
+    "lr": 0.002,
+    "max_resample_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "resample_dead_after": 150,
+    "resample_every": 0,
+    "seed": 42,
+    "steps": 900,
+    "top_k": 32,
+    "use_scalar_rms_scale": true,
+    "warmup_frac": 0.05
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "headline": {
+    "causal_overall_evidence_class": "measured_causal_effect_with_prospective_heldout",
+    "goose_executed": 48,
+    "goose_host_agreement": 1.0,
+    "goose_mcp_rate": 1.0,
+    "n_cases": 288,
+    "n_workflow_families": 12,
+    "parity_status": "PASS",
+    "sae_best_host_allow_heldout_auc": 0.997396,
+    "total_elapsed_s": 4173.21,
+    "vpd_mean_heldout_behavior_cosine": 0.986114,
+    "vpd_sae_aligned_pairs": 106
+  },
+  "program_meta": {
+    "config": {
+      "artifact_cache_dir": "E:\\tracefixer-runs\\bitagent-bonsai9b",
+      "causal_dose": 8.0,
+      "causal_intervention_layer": 19,
+      "dev_roots_per_family": 8,
+      "device": "cuda",
+      "gdn_interleave_heads": false,
+      "gguf_path": "E:\\models\\ternary-bonsai-2-9b\\Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+      "goose_cases_per_family": 4,
+      "goose_exe": "E:\\tools\\goose-v1.63.0\\bin\\goose-package\\goose.exe",
+      "heldout_roots_per_family": 4,
+      "llama_port": 18193,
+      "llama_server_exe": "E:\\tools\\llama-prism-b12368\\bin\\llama-server.exe",
+      "mcp_port": 18195,
+      "n_shams": 6,
+      "output_dir": "C:\\Users\\patri\\.gemini\\antigravity\\scratch\\TraceFixer\\programs\\bitagent_bonsai9b",
+      "program_id": "bitagent-bonsai9b-goose-v1",
+      "proxy_port": 18194,
+      "rope_neox": true,
+      "sae_d_latent": 512,
+      "sae_steps": 450,
+      "sae_top_k": 16,
+      "seed": 42,
+      "stream_batch_size": 4,
+      "tower_layers": [
+        3,
+        6,
+        11,
+        14,
+        19,
+        22,
+        27,
+        31
+      ],
+      "vpd_n_components": 64,
+      "vpd_steps": 320,
+      "vpd_targets": [
+        [
+          11,
+          "ffn_down",
+          "mlp_pre_down"
+        ],
+        [
+          19,
+          "ffn_down",
+          "mlp_pre_down"
+        ],
+        [
+          19,
+          "attn_output",
+          "attn_pre_out"
+        ],
+        [
+          22,
+          "ffn_down",
+          "mlp_pre_down"
+        ],
+        [
+          22,
+          "ssm_out",
+          "attn_pre_out"
+        ],
+        [
+          27,
+          "ffn_down",
+          "mlp_pre_down"
+        ]
+      ]
+    },
+    "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+    "hardware": {
+      "cuda_available": true,
+      "cuda_version": "12.6",
+      "gpu": {
+        "available": true,
+        "memory_free_mib": 3508.0,
+        "memory_total_mib": 4096.0,
+        "memory_used_mib": 455.0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "power_draw_w": 20.59,
+        "temperature_c": 86.0
+      },
+      "numpy": "1.26.4",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+      "python": "3.12.5",
+      "torch": "2.7.1+cu126"
+    },
+    "program_id": "bitagent-bonsai9b-goose-v1",
+    "receipt_hashes": {
+      "00_parity_receipt.json": "cb76f83fa6feaac05201c0b041e7a0211200ceaf75dd0f9028e865b7720914e0",
+      "01_corpus_receipt.json": "d01d97b9e54c20d8a316e744234598dc83806512d9ebad1b67a1d7a6e30e11b1",
+      "02_goose_receipt.json": "c13a18c1b09973c501975e97925350c1c1fa39ddd836031e8e2637f22e060c9b",
+      "03_depth_profile_receipt.json": "542811330bf19c9d8e98358f7527ded0c4a0a6908bc31912144edecc9bd48d5f",
+      "04_sae_tower_receipt.json": "090ed7157fd75e5c49ef61e91a08331edaa39747bdf17c30ee4391fa83d237ec",
+      "05_vpd_receipt.json": "4d562deafd330016ee3529d459d8d500ce4a2481754f8668fd52c7b6b26703f8",
+      "06_vpd_sae_bridge_receipt.json": "2860306f32cdaa0be747f746f91ac841fde985a2c9b63568ce341f42aaddbc8d",
+      "07_causal_receipt.json": "443d0c12cccd36e106cc0173f9296762309e74efb5a6d8c8e5f699e90bc98d13"
+    },
+    "seed": 42,
+    "thermal": {
+      "cooldown_events": 29,
+      "current_snapshot": {
+        "available": true,
+        "memory_free_mib": 3508.0,
+        "memory_total_mib": 4096.0,
+        "memory_used_mib": 455.0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "power_draw_w": 20.59,
+        "temperature_c": 86.0
+      },
+      "hard_limit_c": 90.0,
+      "pause_temp_c": 84.0,
+      "peak_temp_c": 89.0,
+      "peak_vram_mib": 2426.0,
+      "resume_temp_c": 79.0,
+      "total_cooldown_s": 480.23
+    },
+    "total_elapsed_s": 4173.21
+  },
+  "receipt_sha256": "b1e977662d579b481e1b53d57d142bb138bca5c418ed3b747e023b711743e3a1",
+  "report_path": "C:\\Users\\patri\\.gemini\\antigravity\\scratch\\TraceFixer\\programs\\bitagent_bonsai9b\\REPORT.md",
+  "report_sha256": "132d181c65631c3e5ef492b8a740a6f6f1c5495969f896a16ecb6d2742f99dae",
+  "schema": "tracefixer.program_manifest.v1"
+}

@@ -1,0 +1,38 @@
+{
+  "eval_elapsed_s": 36.95,
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "hardware": {
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu": {
+      "available": true,
+      "memory_free_mib": 3962.0,
+      "memory_total_mib": 4096.0,
+      "memory_used_mib": 0.0,
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "power_draw_w": 21.79,
+      "temperature_c": 81.0
+    },
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "python": "3.12.5",
+    "torch": "2.7.1+cu126"
+  },
+  "host_non_interference_separate_pass": true,
+  "host_non_interference_total_checks": 648,
+  "parent_pr": "MoralityLabAI/TraceFixer#34",
+  "program_id": "bitagent-bonsai9b-two-channel-v3-v1",
+  "receipt_hashes": {
+    "00_provenance.json": "b28017bdaa8c2e623a5179ed6e39c1ca2320f8f88be2a3e2a37bbfd746b7da3b",
+    "01_LOCKED_PREREG.json": "7db9242ab76d4546ed3f6da9189bcb1506fde7d7ea90e365945c590bd310fa93",
+    "02_channel1_4layer.json": "2b96c073f4b8d979bd92883a22d61ffbc3d4e003f93b2f4a05300a4c3075bb9d",
+    "03_channel2_fmt_early.json": "2c2ba38ed6928afca03acafb585006cfb21bc34faeda689fe053527826818a09",
+    "04_channel2_wf_3tier.json": "9ed2bd6f2b4bb6569b30f3534e46d1f2cb8693ce28f78d2cd6401e75b695b9dd",
+    "05_qualification_gate.json": "4a7cb38da447e243ad680e0929773dc414ac5518745e9c9b81677a7bf2cb15aa",
+    "06_host_non_interference_separate.json": "217eba1c1bb7545ef75f2ded4a7d047a1571e0a374d155508b9c4c1f4c7089cc"
+  },
+  "receipt_sha256": "e5f492d6a99b183ddd4e045479d9c093d93aba96c2dabbce1b7d2973f33ca92c",
+  "schema": "tracefixer.bonsai9b_two_channel_v3_manifest.v1",
+  "verdict": "HOLD_C2_WF_V3"
+}

@@ -1,0 +1,30 @@
+{
+  "gguf_sha256": "3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b",
+  "new_gpu_extraction": false,
+  "new_sae_training": false,
+  "receipt_sha256": "6cbeb4ac55296f9f7bffce55bca08ac6b5e92b8d392bb0b5936e7099a90cd6d5",
+  "schema": "tracefixer.bonsai9b_two_channel_v2_prov.v1",
+  "slice_counts": {
+    "cal": 144,
+    "goose_post_all": 72,
+    "goose_pre_all": 72,
+    "heldout_seen4": 96,
+    "heldout_w5_toml": 24,
+    "mixed_holdout": 582,
+    "oos_32_bare": 18,
+    "oos_32_toml": 18,
+    "oos_all": 96,
+    "oos_bare_all": 78,
+    "pr30_oos_bare": 36,
+    "pr30_rewrite_mp_seen9": 90,
+    "pr30_scope_shift_all": 24,
+    "pr31_oos_bare": 24,
+    "seen_4w": 144,
+    "seen_bare": 36,
+    "unseen_all": 204,
+    "unseen_w6_goose": 108,
+    "w5_toml_all": 96,
+    "w5_toml_cal": 72,
+    "w6_pipe": 36
+  }
+}
