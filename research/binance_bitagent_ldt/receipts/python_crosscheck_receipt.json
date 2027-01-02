@@ -1,0 +1,14 @@
+{
+  "elapsed_ms": 478.33,
+  "ignored_note_events": 2579,
+  "mismatches_count": 0,
+  "mismatches_sample": [],
+  "python_certificate_clauses": [
+    "c0_execution_safety"
+  ],
+  "python_certificate_mask1_verified": true,
+  "schema": "tracefixer-binance-python-crosscheck-v1",
+  "total_traces": 850,
+  "verdict_and_reason_matches": 850,
+  "verdict_matches": 850
+}
