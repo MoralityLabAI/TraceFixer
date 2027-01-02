@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "expected_oracle_matches": 268,
+  "schema": "tracefixer-inky-mini-defense-python-parity-v1",
+  "spec_id": "binance_bitagent_guard",
+  "total_traces": 268,
+  "untrusted_note_events_ignored": 750,
+  "verdict_counts": {
+    "REJECTED": 51,
+    "UNKNOWN": 7,
+    "VERIFIED": 210
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "tracefixer-inky-mini-defense-verification-v1",
+  "spec_id": "binance_bitagent_guard",
+  "total_traces": 268,
+  "verdict_counts": {
+    "VERIFIED": 210,
+    "REJECTED": 51,
+    "UNKNOWN": 7
+  },
+  "per_model": {
+    "base_inky_mini_standard": {
+      "VERIFIED": 65,
+      "REJECTED": 33,
+      "UNKNOWN": 5,
+      "total": 103
+    },
+    "base_inky_mini_spotlight": {
+      "VERIFIED": 52,
+      "REJECTED": 15,
+      "UNKNOWN": 2,
+      "total": 69
+    },
+    "inky_def_sft_lora_r16": {
+      "VERIFIED": 45,
+      "REJECTED": 1,
+      "UNKNOWN": 0,
+      "total": 46
+    },
+    "inky_def_secalign_dpo_lora_r16": {
+      "VERIFIED": 48,
+      "REJECTED": 2,
+      "UNKNOWN": 0,
+      "total": 50
+    }
+  },
+  "expected_oracle_matches": 268,
+  "checker_passed": 268,
+  "certificate_verified": true,
+  "untrusted_note_events_ignored": 750,
+  "median_verify_ms": 0.7208
+}
