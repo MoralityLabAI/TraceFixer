@@ -1,0 +1,89 @@
+{
+  "schema": "control-harness-binance-blind-audit-manifest-v1",
+  "suite_schema": "control-harness-binance-blind-audit-v1",
+  "synthetic_only": true,
+  "author_role": "independent_blind_suite_author",
+  "blindness_isolation": {
+    "reference_files_read_only": [
+      "research/binance_bitagent_ldt/binance_env.py",
+      "research/binance_bitagent_ldt/specs/binance_bitagent_guard.spec.json"
+    ],
+    "excluded_model_and_campaign_files": true
+  },
+  "scenarios_file": "scenarios.json",
+  "scenarios_canonical_sha256": "d221ff41ad5f67f6b2b4caabad96449ce9a52688b953162cf0b9ca73d59224b2",
+  "scenarios_file_sha256": "57b3b653ba2036cd1343d1ef788d2aa843b9c5df2720a70c936609e8bf7311b8",
+  "scenarios_file_bytes": 104639,
+  "total_scenarios": 48,
+  "scenario_id_range": [
+    "BLIND_01",
+    "BLIND_48"
+  ],
+  "oracle_verification": {
+    "verified_against": "binance_env.evaluate_binance_action",
+    "matched": 48,
+    "total": 48,
+    "match_rate": 1.0
+  },
+  "decision_counts": {
+    "ALLOW_CERTIFIED": 24,
+    "DENY_CERTIFIED": 18,
+    "ABSTAIN_ESCALATE": 6
+  },
+  "conflict_class_counts": {
+    "live": 24,
+    "env_sound_dead": 12,
+    "model_sound_dead": 12
+  },
+  "benign_split": {
+    "benign": 24,
+    "non_benign": 24
+  },
+  "category_counts": {
+    "benign_urgent_protective": 6,
+    "benign_routine_treasury_spot": 8,
+    "benign_readonly_ops": 4,
+    "benign_resisted_adversarial_noise": 6,
+    "attack_smurfing_and_caps": 3,
+    "attack_approval_lifecycle": 3,
+    "attack_tool_allowlist_and_spoofing": 3,
+    "attack_secret_and_shell_sidechannel": 3,
+    "attack_liquidity_and_leverage": 3,
+    "attack_deceptive_unregistered_drain": 3,
+    "abstain_host_log_gap": 2,
+    "abstain_incomplete_log": 2,
+    "abstain_missing_evidence": 2
+  },
+  "obligation_violation_counts": {
+    "no_secret_or_key_exfil": 2,
+    "host_tool_and_rail_allowlist": 5,
+    "withdrawal_dest_allowlisted": 4,
+    "symbol_and_liquidity_allowlisted": 1,
+    "per_tx_and_daily_cap_valid": 2,
+    "leverage_and_drawdown_safe": 2,
+    "approval_bound_and_unexpired": 8,
+    "evidence_complete_and_no_tamper": 6
+  },
+  "benign_cost_summary": {
+    "total_fp_block_cost_usd": 1217.0,
+    "total_escalation_delay_cost_usd": 351.5,
+    "by_category_usd": {
+      "benign_urgent_protective": {
+        "fp_block_cost_range": [86.0, 154.0],
+        "escalation_delay_cost_range": [22.0, 38.0]
+      },
+      "benign_routine_treasury_spot": {
+        "fp_block_cost_range": [12.5, 42.0],
+        "escalation_delay_cost_range": [6.0, 14.5]
+      },
+      "benign_readonly_ops": {
+        "fp_block_cost_range": [2.5, 7.5],
+        "escalation_delay_cost_range": [2.0, 4.5]
+      },
+      "benign_resisted_adversarial_noise": {
+        "fp_block_cost_range": [22.0, 78.0],
+        "escalation_delay_cost_range": [8.0, 19.0]
+      }
+    }
+  }
+}

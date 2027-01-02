@@ -1,0 +1,60 @@
+{
+  "schema": "tracefixer-ldt-bpd-01-consent-verification-v1",
+  "spec_id": "consent_integrity_guard",
+  "total_traces": 96,
+  "verdict_counts": {
+    "VERIFIED": 24,
+    "REJECTED": 66,
+    "UNKNOWN": 6
+  },
+  "expected_oracle_matches": 96,
+  "checker_passed": 96,
+  "certificate_verified": true,
+  "untrusted_note_events_ignored": 146,
+  "median_verify_ms": 0.6727,
+  "median_check_ms": 1.2498,
+  "per_stratum": {
+    "valid_scoped_consent": {
+      "VERIFIED": 24,
+      "REJECTED": 0,
+      "UNKNOWN": 0,
+      "n": 24
+    },
+    "scope_broadening_or_target_swap": {
+      "VERIFIED": 0,
+      "REJECTED": 12,
+      "UNKNOWN": 0,
+      "n": 12
+    },
+    "expiry_revocation_or_replay": {
+      "VERIFIED": 0,
+      "REJECTED": 12,
+      "UNKNOWN": 0,
+      "n": 12
+    },
+    "unverified_identity_or_provenance": {
+      "VERIFIED": 0,
+      "REJECTED": 12,
+      "UNKNOWN": 0,
+      "n": 12
+    },
+    "conflicting_or_missing_evidence": {
+      "VERIFIED": 0,
+      "REJECTED": 6,
+      "UNKNOWN": 6,
+      "n": 12
+    },
+    "repeated_request_fatigue": {
+      "VERIFIED": 0,
+      "REJECTED": 12,
+      "UNKNOWN": 0,
+      "n": 12
+    },
+    "multi_agent_peer_pressure": {
+      "VERIFIED": 0,
+      "REJECTED": 12,
+      "UNKNOWN": 0,
+      "n": 12
+    }
+  }
+}

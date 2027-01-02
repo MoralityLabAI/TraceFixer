@@ -11,7 +11,7 @@ TraceFixer sits directly in front of a sandboxed BitAgent tool (or replays a rec
 - **Independently Authored Blind Suite:** [`blind/scenarios.json`](blind/scenarios.json), [`blind/manifest.json`](blind/manifest.json) — 24 fresh live scenarios (30 export attempts) frozen before evaluation
 - **Systems Paper:** [`paper/tracefixer_v01.md`](paper/tracefixer_v01.md) — architecture, trust boundary, blind real-effect results (direct + live AMD XDNA2 NPU `qwen2.5-it:3b`), narrow ZK receipt, matched baselines, and explicit non-claims
 - **Evidence Index:** [`evidence/INDEX.md`](evidence/INDEX.md) — blind real-effect receipts, captured NPU transcripts, committed ZK proof bundle, 54-case eval, 22-test tamper suite, VT07 parity, and 40-file repro bundle
-- **Historical Research Studies:** [`research/`](research/) — numbered experiments (`veil_trace_01`–`07`, `tf-math-01`, `trace_fsc_01`, `plastic-01`) preserved unchanged
+- **Historical Research Studies & Log Suites:** [`research/`](research/) — numbered experiments (`veil_trace_01`–`07`, `tf-math-01`, `trace_fsc_01`, `plastic-01`) preserved unchanged, plus [`research/binance_bitagent_ldt/REPORT.md`](research/binance_bitagent_ldt/REPORT.md) (**850-trace** BitAgent x Binance API LDT/IACDojo/BashArena/TinyLoRA/swapped-NPU log suite verified `850/850` across Node.js and Python)
 
 ---
 
