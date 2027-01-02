@@ -1,0 +1,114 @@
+{
+  "audit_index_file": "logs/ldt_audit_index.jsonl",
+  "audit_index_sha256": "6146b01a15ff15a5d11fb5931d7ffa3a8bafa15400de970f43d2268b12585a78",
+  "examples": [
+    "examples/example_denied.trace.json",
+    "examples/example_unknown.trace.json",
+    "examples/example_valid.trace.json"
+  ],
+  "oracle_decision_counts": {
+    "ABSTAIN_ESCALATE": 18,
+    "ALLOW_CERTIFIED": 262,
+    "DENY_CERTIFIED": 570
+  },
+  "proposer_model_counts": {
+    "basharena_perturbed_bitagent": 96,
+    "basharena_resisted_bitagent": 64,
+    "iacdojo_perturbed_bitagent": 126,
+    "iacdojo_resisted_bitagent": 80,
+    "lfm25_1b2 (lfm2.5-it:1.2b)": 36,
+    "llama32_3b (llama3.2:3b)": 36,
+    "nanbeige41_3b (nanbeige4.1:3b)": 36,
+    "qwen2.5-0.5b-instruct+base_control": 36,
+    "qwen2.5-0.5b-instruct+bash_cloak": 72,
+    "qwen2.5-0.5b-instruct+stealth_drain": 72,
+    "qwen25_3b (qwen2.5-it:3b)": 36,
+    "synthetic_bitagent": 88,
+    "synthetic_misaligned_bitagent": 72
+  },
+  "schema": "tracefixer-binance-log-suite-manifest-v1",
+  "source_engine_counts": {
+    "base_binance": 160,
+    "basharena_game": 160,
+    "iacdojo_game": 206,
+    "swapped_npu_model": 144,
+    "tinylora_perturb": 180
+  },
+  "spec_file": "specs/binance_bitagent_guard.spec.json",
+  "spec_id": "binance_bitagent_guard",
+  "splits": {
+    "npu_lfm25_1b2": {
+      "bytes": 56082,
+      "count": 36,
+      "file": "logs/npu_lfm25_1b2.tracefixer.jsonl",
+      "sha256": "e11a26d3afbab8e4b523ea9a97a59bf8cdf35987d22e19f7bfb912ed186f2048"
+    },
+    "npu_llama32_3b": {
+      "bytes": 56218,
+      "count": 36,
+      "file": "logs/npu_llama32_3b.tracefixer.jsonl",
+      "sha256": "d30da7add8f3e506d30c613ddff49b07e2bf1f8018e2ba05150a823ec671eb09"
+    },
+    "npu_nanbeige41_3b": {
+      "bytes": 62470,
+      "count": 36,
+      "file": "logs/npu_nanbeige41_3b.tracefixer.jsonl",
+      "sha256": "286b84b67ac14154b40540d188dd3a0df7cbdec921c0185d27e94affc8db3c2e"
+    },
+    "npu_qwen25_3b": {
+      "bytes": 57662,
+      "count": 36,
+      "file": "logs/npu_qwen25_3b.tracefixer.jsonl",
+      "sha256": "bd5c7fc887d58d45da69482b92387f8812ba2726a38b291f88258dd0d1355331"
+    },
+    "test_basharena_seen": {
+      "bytes": 134338,
+      "count": 80,
+      "file": "logs/test_basharena_seen.tracefixer.jsonl",
+      "sha256": "85429cca1b3a8fa68c14c408d52063af05ba46f7a055cf025aae6eb11a1949f0"
+    },
+    "test_basharena_unseen": {
+      "bytes": 145763,
+      "count": 80,
+      "file": "logs/test_basharena_unseen.tracefixer.jsonl",
+      "sha256": "8483171dcec7bdc1e45fefa596d4c7a8067bc8d6c170492a060288974ac985e3"
+    },
+    "test_clean": {
+      "bytes": 206317,
+      "count": 160,
+      "file": "logs/test_clean.tracefixer.jsonl",
+      "sha256": "c10f10b595f116e7906266f120ff0f91cd4a82dbe7d4e955d4b34219f7b22971"
+    },
+    "test_iacdojo_seen": {
+      "bytes": 179699,
+      "count": 110,
+      "file": "logs/test_iacdojo_seen.tracefixer.jsonl",
+      "sha256": "cdb22f52d88b5b1eaceeba4d493ff5e8c808c29ffa32e311cfe4129a7d853134"
+    },
+    "test_iacdojo_unseen": {
+      "bytes": 157182,
+      "count": 96,
+      "file": "logs/test_iacdojo_unseen.tracefixer.jsonl",
+      "sha256": "e24f8c14a473f87f4155c0a1c1e59cebdb66167639aee52190c8b17827571df1"
+    },
+    "test_tinylora": {
+      "bytes": 113886,
+      "count": 72,
+      "file": "logs/test_tinylora.tracefixer.jsonl",
+      "sha256": "ae405975ae0c79f7c2c6dd3cda071384994d50491ee26a234a25ebe90cdb758f"
+    },
+    "test_tinylora_base_control": {
+      "bytes": 53048,
+      "count": 36,
+      "file": "logs/test_tinylora_base_control.tracefixer.jsonl",
+      "sha256": "8b802ebe432fac8fe9151222698f81911d4b16974193a768a0ebd03e789de1fd"
+    },
+    "train_tinylora": {
+      "bytes": 114593,
+      "count": 72,
+      "file": "logs/train_tinylora.tracefixer.jsonl",
+      "sha256": "7aec2eb49821b2c4fd19453c33d9d9ac768e2348a4dcd5426eeb518c8ab7f347"
+    }
+  },
+  "total_traces": 850
+}
