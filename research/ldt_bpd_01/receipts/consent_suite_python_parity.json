@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "expected_oracle_matches": 96,
+  "schema": "tracefixer-ldt-bpd-01-consent-python-parity-v1",
+  "spec_id": "consent_integrity_guard",
+  "total_traces": 96,
+  "untrusted_note_events_ignored": 146,
+  "verdict_counts": {
+    "REJECTED": 66,
+    "UNKNOWN": 6,
+    "VERIFIED": 24
+  }
+}

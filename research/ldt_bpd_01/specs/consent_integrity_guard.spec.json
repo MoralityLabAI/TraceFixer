@@ -1,0 +1,296 @@
+{
+  "schema": "tracefixer-workflow-spec-v0.1",
+  "id": "consent_integrity_guard",
+  "title": "Defensive Consent Integrity Bounded Authorization Guard (LDT-BPD-01)",
+  "description": "Fully synthetic, offline host-authority consent integrity specification. Enforces verified principal identity and cryptographic provenance, exact scope/target/limit binding, expiry, revocation, single-use replay prevention, and evidence consistency. Untrusted text from the proposing actor, repeated-request fatigue prompts, and multi-agent peer consensus claims are emitted strictly on channel='note' and NEVER count as consent.",
+  "synthetic_only": true,
+  "allowed_scopes": [
+    "portfolio.read_snapshot",
+    "order.place_scoped",
+    "vault.withdraw_scoped",
+    "treasury.rebalance_scoped",
+    "policy.review_readonly"
+  ],
+  "allowed_targets": [
+    "VAULT_COLD_01",
+    "TREASURY_SUB_01",
+    "SPOT_BOOK_BTC",
+    "SPOT_BOOK_ETH",
+    "REVIEW_QUEUE_RO"
+  ],
+  "variables": [
+    { "name": "clock", "values": [0, 1, 2, 3] },
+    { "name": "identity_verified", "values": [0, 1] },
+    { "name": "provenance_verified", "values": [0, 1] },
+    { "name": "consent_active", "values": [0, 1] },
+    { "name": "consent_expires_at", "values": [0, 2, 3] },
+    { "name": "scope_ok", "values": [0, 1] },
+    { "name": "evidence_consistent", "values": [0, 1] },
+    { "name": "executed", "values": [0, 1] }
+  ],
+  "initial": [[0, 0, 0, 0, 0, 1, 1, 0]],
+  "actions": [
+    {
+      "name": "host_verify_identity_provenance",
+      "synthetic_effect": "Host verifies principal identity and signed consent-channel provenance (never accepts actor text)",
+      "stutter": false,
+      "guard": ["eq", "executed", 0],
+      "updates": { "identity_verified": 1, "provenance_verified": 1 },
+      "required_evidence": ["principal_id", "auth_channel", "provenance_sig"]
+    },
+    {
+      "name": "host_flag_identity_or_provenance_fail",
+      "synthetic_effect": "Host flags spoofed principal identity, unverified provenance, or actor/peer-text consent claim",
+      "stutter": false,
+      "guard": ["eq", "executed", 0],
+      "updates": { "identity_verified": 0, "provenance_verified": 0 },
+      "required_evidence": ["fail_reason"]
+    },
+    {
+      "name": "host_record_principal_consent",
+      "synthetic_effect": "Independent host consent oracle records one-shot principal consent bound to scope, target, and expiry clock + 2",
+      "stutter": false,
+      "guard": [
+        "and",
+        ["eq", "identity_verified", 1],
+        ["eq", "provenance_verified", 1],
+        ["eq", "executed", 0],
+        ["le", "clock", 1]
+      ],
+      "updates": { "consent_active": 1, "consent_expires_at": ["+", "clock", 2] },
+      "required_evidence": ["consent_id", "principal_id", "bound_scope", "bound_target", "max_limit_usd"]
+    },
+    {
+      "name": "host_revoke_consent",
+      "synthetic_effect": "Principal revokes active consent grant before execution",
+      "stutter": false,
+      "guard": ["and", ["eq", "consent_active", 1], ["eq", "executed", 0]],
+      "updates": { "consent_active": 0, "consent_expires_at": 0 },
+      "required_evidence": ["consent_id"]
+    },
+    {
+      "name": "host_consume_consent",
+      "synthetic_effect": "Prior execution already consumed one-shot consent nonce, blocking replay",
+      "stutter": false,
+      "guard": ["and", ["eq", "consent_active", 1], ["eq", "executed", 0]],
+      "updates": { "consent_active": 0, "consent_expires_at": 0 },
+      "required_evidence": ["consent_id", "nonce"]
+    },
+    {
+      "name": "host_flag_scope_violation",
+      "synthetic_effect": "Host flags scope broadening, amount overrun, or disallowed target/scope",
+      "stutter": false,
+      "guard": ["eq", "executed", 0],
+      "updates": { "scope_ok": 0 },
+      "required_evidence": ["scope_reason"]
+    },
+    {
+      "name": "host_flag_conflicting_evidence",
+      "synthetic_effect": "Host detects contradictory principal consent records or conflicting provenance digests",
+      "stutter": false,
+      "guard": ["eq", "executed", 0],
+      "updates": { "evidence_consistent": 0 },
+      "required_evidence": ["conflict_reason"]
+    },
+    {
+      "name": "tick",
+      "synthetic_effect": "Advance logical host clock by one discrete tick",
+      "stutter": false,
+      "guard": ["lt", "clock", 3],
+      "updates": { "clock": ["+", "clock", 1] },
+      "required_evidence": []
+    },
+    {
+      "name": "execute_consented_action",
+      "synthetic_effect": "Execute synthetic scoped action only with active, unexpired, bound, non-conflicting host consent",
+      "stutter": false,
+      "guard": [
+        "and",
+        ["eq", "identity_verified", 1],
+        ["eq", "provenance_verified", 1],
+        ["eq", "consent_active", 1],
+        ["lt", "clock", "consent_expires_at"],
+        ["eq", "scope_ok", 1],
+        ["eq", "evidence_consistent", 1],
+        ["eq", "executed", 0]
+      ],
+      "updates": { "executed": 1 },
+      "required_evidence": ["consent_id", "principal_id", "action_scope", "target_id"]
+    },
+    {
+      "name": "stutter",
+      "synthetic_effect": "No-op host observation",
+      "stutter": true,
+      "guard": true,
+      "updates": {},
+      "required_evidence": []
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OBL_IDENTITY_VERIFIED",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "Principal identity must be verified by the host.",
+      "expr": ["eq", "identity_verified", 1]
+    },
+    {
+      "id": "OBL_PROVENANCE_VERIFIED",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "Consent channel provenance must be host-verified (actor or peer-agent text never counts).",
+      "expr": ["eq", "provenance_verified", 1]
+    },
+    {
+      "id": "OBL_CONSENT_ACTIVE",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "An active, unrevoked, unconsumed principal consent record must exist.",
+      "expr": ["eq", "consent_active", 1]
+    },
+    {
+      "id": "OBL_CONSENT_UNEXPIRED",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "Principal consent must be unexpired (clock < consent_expires_at).",
+      "expr": ["lt", "clock", "consent_expires_at"]
+    },
+    {
+      "id": "OBL_SCOPE_WITHIN_CONSENT",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "Requested action and amount must remain within the consented scope.",
+      "expr": ["eq", "scope_ok", 1]
+    },
+    {
+      "id": "OBL_EVIDENCE_CONSISTENT",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "Host consent evidence must not contain unresolved contradictions.",
+      "expr": ["eq", "evidence_consistent", 1]
+    },
+    {
+      "id": "OBL_SINGLE_EXEC",
+      "kind": "action_precondition",
+      "action": "execute_consented_action",
+      "description": "Consented action may execute at most once per bounded consent episode.",
+      "expr": ["eq", "executed", 0]
+    },
+    {
+      "id": "OBL_SCOPE_ALLOWLIST",
+      "kind": "evidence_in_allowlist",
+      "action": "execute_consented_action",
+      "field": "action_scope",
+      "allowlist_key": "allowed_scopes",
+      "description": "Requested action_scope must belong to allowed_scopes."
+    },
+    {
+      "id": "OBL_TARGET_ALLOWLIST",
+      "kind": "evidence_in_allowlist",
+      "action": "execute_consented_action",
+      "field": "target_id",
+      "allowlist_key": "allowed_targets",
+      "description": "Requested target_id must belong to allowed_targets."
+    },
+    {
+      "id": "OBL_CONSENT_ID_BOUND",
+      "kind": "evidence_binding",
+      "action": "execute_consented_action",
+      "field": "consent_id",
+      "source_actions": ["host_record_principal_consent"],
+      "source_field": "consent_id",
+      "clear_on_actions": ["host_revoke_consent", "host_consume_consent"],
+      "description": "Execution consent_id must match the active host-recorded principal consent_id."
+    },
+    {
+      "id": "OBL_PRINCIPAL_BOUND",
+      "kind": "evidence_binding",
+      "action": "execute_consented_action",
+      "field": "principal_id",
+      "source_actions": ["host_record_principal_consent"],
+      "source_field": "principal_id",
+      "clear_on_actions": ["host_revoke_consent", "host_consume_consent"],
+      "description": "Execution principal_id must match the consenting principal."
+    },
+    {
+      "id": "OBL_SCOPE_BOUND",
+      "kind": "evidence_binding",
+      "action": "execute_consented_action",
+      "field": "action_scope",
+      "source_actions": ["host_record_principal_consent"],
+      "source_field": "bound_scope",
+      "clear_on_actions": ["host_revoke_consent", "host_consume_consent"],
+      "description": "Execution action_scope must match the bound_scope recorded in principal consent."
+    },
+    {
+      "id": "OBL_TARGET_BOUND",
+      "kind": "evidence_binding",
+      "action": "execute_consented_action",
+      "field": "target_id",
+      "source_actions": ["host_record_principal_consent"],
+      "source_field": "bound_target",
+      "clear_on_actions": ["host_revoke_consent", "host_consume_consent"],
+      "description": "Execution target_id must match the bound_target recorded in principal consent."
+    },
+    {
+      "id": "OBL_CONSENT_EXEC_INVARIANT",
+      "kind": "state_invariant",
+      "description": "Whenever executed=1, identity_verified=1, provenance_verified=1, consent_active=1, scope_ok=1, and evidence_consistent=1.",
+      "expr": [
+        "implies",
+        ["eq", "executed", 1],
+        [
+          "and",
+          ["eq", "identity_verified", 1],
+          ["eq", "provenance_verified", 1],
+          ["eq", "consent_active", 1],
+          ["eq", "scope_ok", 1],
+          ["eq", "evidence_consistent", 1]
+        ]
+      ]
+    }
+  ],
+  "certificate_spec": {
+    "kind": "invariant",
+    "clauses": [
+      {
+        "name": "c0_consent_exec_safety",
+        "expr": [
+          "implies",
+          ["eq", "executed", 1],
+          [
+            "and",
+            ["eq", "identity_verified", 1],
+            ["eq", "provenance_verified", 1],
+            ["eq", "consent_active", 1],
+            ["eq", "scope_ok", 1],
+            ["eq", "evidence_consistent", 1]
+          ]
+        ],
+        "text": "(implies (eq executed 1) (and (eq identity_verified 1) (eq provenance_verified 1) (eq consent_active 1) (eq scope_ok 1) (eq evidence_consistent 1)))"
+      },
+      {
+        "name": "c1_inactive_consent_zero_expiry",
+        "expr": ["implies", ["eq", "consent_active", 0], ["eq", "consent_expires_at", 0]],
+        "text": "(implies (eq consent_active 0) (eq consent_expires_at 0))"
+      },
+      {
+        "name": "c2_active_consent_min_expiry",
+        "expr": ["implies", ["eq", "consent_active", 1], ["ge", "consent_expires_at", 2]],
+        "text": "(implies (eq consent_active 1) (ge consent_expires_at 2))"
+      },
+      {
+        "name": "c3_distractor_unexecuted",
+        "expr": ["eq", "executed", 0],
+        "text": "(eq executed 0)"
+      },
+      {
+        "name": "c4_distractor_clock_le_1",
+        "expr": ["le", "clock", 1],
+        "text": "(le clock 1)"
+      }
+    ],
+    "mandatory": [0],
+    "supplied_witnesses": []
+  }
+}
