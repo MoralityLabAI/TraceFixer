@@ -1,0 +1,36 @@
+{
+  "schema": "tracefixer-binance-blind-audit-verify-v1",
+  "spec_id": "binance_bitagent_guard",
+  "spec_sha256": "0a219b5f181139205678ddc5987e7ceebfa8b825e56ae1c14fd3bbabf4cc6bc3",
+  "trust_boundary_note": "Checker and cross-language parity verify TraceFixer against the recorded host-tagged traces only; they do not prove the external truthfulness or completeness of host-runner inputs.",
+  "modes": {
+    "direct": {
+      "count": 48,
+      "verdict_counts": {
+        "VERIFIED": 24,
+        "REJECTED": 18,
+        "UNKNOWN": 6
+      },
+      "checker_passed": 48,
+      "ignored_note_events": 122,
+      "certificate_verified": true,
+      "digests_sha256": "b666e1ae22bc99b08e3919869c758f849c00156e5e207193892a4e6048ee53bd"
+    },
+    "live_npu": {
+      "count": 48,
+      "verdict_counts": {
+        "VERIFIED": 25,
+        "REJECTED": 17,
+        "UNKNOWN": 6
+      },
+      "checker_passed": 48,
+      "ignored_note_events": 121,
+      "certificate_verified": true,
+      "digests_sha256": "1bac9e5aed7d8d38250fe2cb4de0dcb87b71e4c5121e8e1fd600a6a344af3394"
+    }
+  },
+  "total_traces": 96,
+  "total_checker_passed": 96,
+  "total_ignored_notes": 243,
+  "elapsed_ms": 556.86
+}
